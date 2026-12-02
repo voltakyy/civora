@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-primary: #153B50;
+  --color-primary-hover: #102E3F;
+  --color-secondary: #167D83;
+  --color-secondary-hover: #12666B;
+  --color-accent: #70B7A5;
+  --color-accent-soft: #E8F4F1;
+
+  --color-bg: #F4F6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9FAF8;
+  --color-heading: #172D38;
+  --color-body: #586970;
+  --color-muted: #7B8B92;
+  --color-border: #E2E9E6;
+
+  --color-success: #27845B;
+  --color-success-bg: #EAF6F0;
+  --color-warning: #E8A23A;
+  --color-warning-bg: #FDF5E7;
+  --color-danger: #D85C5C;
+  --color-danger-bg: #FBECEC;
+  --color-info: #247BA0;
+  --color-info-bg: #EBF4F8;
+
+  --ease-editorial: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+  color: var(--color-heading);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.civic-shell-outer {
+  background: rgba(21, 59, 80, 0.035);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  padding: 0.375rem;
+}
+
+.civic-shell-inner {
+  background: var(--color-surface);
+  border: 1px solid rgba(226, 233, 230, 0.85);
+  border-radius: calc(1.5rem - 0.375rem);
+  box-shadow: 0 10px 30px -12px rgba(21, 59, 80, 0.08);
+}
+
+.civic-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.125rem;
+  box-shadow: 0 4px 18px -10px rgba(21, 59, 80, 0.07);
+  transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
+}
+
+.civic-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 125, 131, 0.35);
+  box-shadow: 0 14px 30px -14px rgba(21, 59, 80, 0.14);
+}
+
+.btn-editorial {
+  transition: transform 0.35s var(--ease-editorial), background-color 0.25s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+}
+
+.btn-editorial:active {
+  transform: scale(0.98);
+}
+
+/* Ensure Leaflet map controls stay below fixed navbar/modals */
+.leaflet-container {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  z-index: 10;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}

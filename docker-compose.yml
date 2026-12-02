@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: civora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-civora}
+      POSTGRES_USER: ${POSTGRES_USER:-civora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-civora_local_pass}
+    volumes:
+      - civora_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-civora} -d ${POSTGRES_DB:-civora}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: civora-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      DB_DRIVER: "postgres"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-civora}:${POSTGRES_PASSWORD:-civora_local_pass}@postgres:5432/${POSTGRES_DB:-civora}?sslmode=disable"
+      JWT_SECRET: ${JWT_SECRET:-dev_only_change_in_production_civora_secret_2027}
+      UPLOAD_DIR: "/app/data/uploads"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      COOKIE_SECURE: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      - civora_uploads:/app/data/uploads
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: civora-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8080}
+    ports:
+      - "3000:3000"
+
+volumes:
+  civora_pg_data:
+  civora_uploads:

@@ -1,0 +1,15 @@
+[Unit]
+Description=CIVORA Go Echo API Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/civora/apps/api
+EnvironmentFile=/opt/civora/.env
+ExecStart=/opt/civora/apps/api/bin/civora-api
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
