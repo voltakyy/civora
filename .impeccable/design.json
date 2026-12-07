@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T03:15:00Z",
+  "title": "Design System: CIVORA (Gotong Royong)",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Gotong Royong Green",
+        "canonical": "#1F6F54",
+        "tonalRamp": ["#0E3327", "#175540", "#1F6F54", "#2D8A6B", "#4CAE8D", "#83CEB3", "#CDE7D8", "#E9F5EE"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Forest Charcoal",
+        "canonical": "#1C2B24",
+        "tonalRamp": ["#111A16", "#1C2B24", "#2C4137", "#43544B", "#55685E", "#6D8276", "#A4B6AC", "#DCE4DB"]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Harvest Orange",
+        "canonical": "#F28C38",
+        "tonalRamp": ["#5E2E04", "#9A4F0C", "#C96917", "#E07B28", "#F28C38", "#F6A866", "#FBC99D", "#FDF2E6"]
+      },
+      "canvas-bg": {
+        "role": "neutral",
+        "displayName": "Warm Cream Canvas",
+        "canonical": "#FAF8F3",
+        "tonalRamp": ["#1C2B24", "#43544B", "#55685E", "#6D8276", "#DCE4DB", "#F5F2EA", "#FAF8F3", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage hero H1 statement." },
+      "headline": { "displayName": "Headline", "purpose": "Major section headings." },
+      "title": { "displayName": "Title", "purpose": "Card and module panel headings." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, prose, and form guidance." },
+      "label": { "displayName": "Label", "purpose": "Badges, tracking codes, and KPI captions." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 4px 18px -10px rgba(28, 43, 36, 0.07)", "purpose": "Subtle resting separation on white cards." },
+      { "name": "card-hover", "value": "0 14px 30px -14px rgba(28, 43, 36, 0.14)", "purpose": "Interactive hover elevation on clickable cards." },
+      { "name": "shell-inner", "value": "0 12px 32px -14px rgba(28, 43, 36, 0.1)", "purpose": "Inner frame elevation inside double-bezel showcase shells." }
+    ],
+    "motion": [
+      { "name": "ease-editorial", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Smooth deceleration for hover and border transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary civic action button in Gotong Royong Green.",
+      "html": "<button class=\"ds-btn-primary\">Laporkan Permasalahan</button>",
+      "css": ".ds-btn-primary { background: #1F6F54; color: #FFFFFF; border: none; border-radius: 9999px; padding: 12px 24px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background-color 0.2s; } .ds-btn-primary:hover { background: #175540; } .ds-btn-primary:focus-visible { outline: 2px solid #1F6F54; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dark Anchor Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Structural anchor button in Forest Charcoal.",
+      "html": "<button class=\"ds-btn-secondary\">Buka Peta &amp; Filter</button>",
+      "css": ".ds-btn-secondary { background: #1C2B24; color: #FFFFFF; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background-color 0.2s; } .ds-btn-secondary:hover { background: #2C4137; } .ds-btn-secondary:focus-visible { outline: 2px solid #1F6F54; outline-offset: 2px; }"
+    },
+    {
+      "name": "Double-Bezel Showcase Shell",
+      "kind": "card",
+      "refersTo": "card-shell",
+      "description": "Signature nested frame reserved for Live Ecosystem Pulse and Before/After impact proof.",
+      "html": "<div class=\"ds-shell-outer\"><div class=\"ds-shell-inner\">Live Ecosystem Pulse</div></div>",
+      "css": ".ds-shell-outer { background: rgba(28, 43, 36, 0.035); border: 1px solid #DCE4DB; border-radius: 24px; padding: 6px; } .ds-shell-inner { background: #FFFFFF; border: 1px solid rgba(220, 228, 219, 0.95); border-radius: 18px; padding: 24px; box-shadow: 0 12px 32px -14px rgba(28, 43, 36, 0.1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Civic Proof Ledger (Gotong Royong)",
+    "overview": "CIVORA uses the Gotong Royong visual system to make community mobilization, citizen problem reporting, and municipal transparency warm, energetic, and distinctly Indonesian.",
+    "keyCharacteristics": [
+      "Warm communal green (#1F6F54) and harvest orange (#F28C38) over warm cream paper (#FAF8F3).",
+      "Self-hosted Plus Jakarta Sans + Inter typography with tabular numerals.",
+      "Double-bezel signature containers reserved for proof artifacts."
+    ],
+    "rules": [
+      { "name": "The Accessible Orange Rule", "body": "Never pair white text on #F28C38; always use #1C2B24 dark text on Harvest Orange.", "section": "colors" },
+      { "name": "The Accessible Ink Rule", "body": "Never use pale grey below #55685E for readable captions on white or cream.", "section": "colors" },
+      { "name": "The Earned Accent Rule", "body": "Reserve #F28C38 and double-bezel frames for focal actions and Before/After proof.", "section": "colors" }
+    ],
+    "dos": [
+      "Do pair #F28C38 buttons strictly with #1C2B24 dark ink for 6.04:1 contrast.",
+      "Do mark all demonstration records honestly with Simulasi Pilot and show real loading/empty/API-offline recovery states."
+    ],
+    "donts": [
+      "Don't place eyebrow pill badges above h1 headings or stack decorative sparkles on every button.",
+      "Don't nest button elements inside Link tags."
+    ]
+  }
+}

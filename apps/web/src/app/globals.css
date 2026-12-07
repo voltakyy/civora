@@ -4,95 +4,598 @@
   --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-primary: #153B50;
-  --color-primary-hover: #102E3F;
-  --color-secondary: #167D83;
-  --color-secondary-hover: #12666B;
-  --color-accent: #70B7A5;
-  --color-accent-soft: #E8F4F1;
+  /* Gotong Royong Palette */
+  --color-primary: #1F6F54;
+  --color-primary-hover: #175540;
+  --color-secondary: #1C2B24;
+  --color-secondary-hover: #2C4137;
+  --color-accent: #F28C38;
+  --color-accent-hover: #E07B28;
+  --color-accent-soft: #CDE7D8;
+  --color-accent-wash: #E9F5EE;
 
-  --color-bg: #F4F6F2;
+  --color-bg: #FAF8F3;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F9FAF8;
-  --color-heading: #172D38;
-  --color-body: #586970;
-  --color-muted: #7B8B92;
-  --color-border: #E2E9E6;
+  --color-surface-subtle: #F5F2EA;
+  --color-heading: #1C2B24;
+  --color-body: #43544B;
+  --color-muted: #55685E;
+  --color-border: #DCE4DB;
+  --color-border-strong: #6D8276;
 
-  --color-success: #27845B;
-  --color-success-bg: #EAF6F0;
-  --color-warning: #E8A23A;
-  --color-warning-bg: #FDF5E7;
-  --color-danger: #D85C5C;
+  --color-success: #1F6F54;
+  --color-success-bg: #E9F5EE;
+  --color-warning: #9A4F0C;
+  --color-warning-bg: #FDF2E6;
+  --color-danger: #A93232;
   --color-danger-bg: #FBECEC;
-  --color-info: #247BA0;
-  --color-info-bg: #EBF4F8;
+  --color-info: #1D5B6B;
+  --color-info-bg: #EAF3F5;
 
-  --ease-editorial: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-studio: cubic-bezier(0.62, 0.05, 0.01, 0.99);
 }
 
-html,
-body {
-  overflow-x: clip;
-  background-color: var(--color-bg);
-  color: var(--color-body);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scrollbar-color: #6D8276 #FAF8F3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-primary);
+  }
+
+  ::selection {
+    background-color: rgba(205, 231, 216, 0.72);
+    color: var(--color-heading);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+    color: var(--color-heading);
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    accent-color: var(--color-primary);
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
-  color: var(--color-heading);
-  font-style: normal;
-  overflow-wrap: anywhere;
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.15s ease-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.civic-shell-outer {
-  background: rgba(21, 59, 80, 0.035);
-  border: 1px solid var(--color-border);
+/* =========================================================
+   CIVORA NON-BOXY SHAPE LANGUAGE (Gotong Royong Studio)
+   ========================================================= */
+
+/* Subtle organic Gotong Royong leaf silhouettes */
+.shape-leaf {
+  border-radius: 2.25rem 0.65rem 2.25rem 2.25rem;
+}
+
+.shape-leaf-flip {
+  border-radius: 0.65rem 2.25rem 2.25rem 2.25rem;
+}
+
+.shape-arch {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+.shape-arch-soft {
+  border-radius: 4.5rem 4.5rem 1.5rem 1.5rem;
+}
+
+/* Architectural diagonal chamfer bevel cut */
+.shape-chamfer {
+  clip-path: polygon(
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%,
+    0 22px
+  );
+}
+
+.shape-chamfer-lg {
+  clip-path: polygon(
+    32px 0,
+    100% 0,
+    100% calc(100% - 32px),
+    calc(100% - 32px) 100%,
+    0 100%,
+    0 32px
+  );
+}
+
+.shape-diagonal-tab {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+/* Perforated civic event ticket silhouette */
+.shape-ticket {
+  position: relative;
   border-radius: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid rgba(220, 228, 219, 0.9);
+  box-shadow: 0 14px 36px -22px rgba(28, 43, 36, 0.14);
+}
+
+.shape-ticket::before,
+.shape-ticket::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--color-bg);
+  border: 1px solid rgba(220, 228, 219, 0.9);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .shape-ticket::before {
+    top: -11px;
+    left: 66%;
+  }
+  .shape-ticket::after {
+    bottom: -11px;
+    left: 66%;
+  }
+}
+
+@media (max-width: 767px) {
+  .shape-ticket::before {
+    left: -11px;
+    top: 62%;
+  }
+  .shape-ticket::after {
+    right: -11px;
+    top: 62%;
+  }
+}
+
+/* Warm architectural cushions kept selective */
+.civic-cushion {
+  background: var(--color-surface);
+  border-radius: 2rem 0.75rem 2rem 2rem;
+  border: 1px solid rgba(220, 228, 219, 0.78);
+  box-shadow: 0 18px 44px -22px rgba(28, 43, 36, 0.1);
+}
+
+.civic-cushion-soft {
+  background: var(--color-surface-subtle);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
+  border: 1px solid rgba(220, 228, 219, 0.78);
+}
+
+.civic-stage-dark {
+  background: var(--color-secondary);
+  color: #FAF8F3;
+  border-radius: 2.5rem 0.85rem 2.5rem 2.5rem;
+}
+
+.civic-shell-outer {
+  background: rgba(28, 43, 36, 0.035);
+  border: 1px solid rgba(220, 228, 219, 0.85);
+  border-radius: 2rem 0.75rem 2rem 2rem;
   padding: 0.375rem;
 }
 
 .civic-shell-inner {
   background: var(--color-surface);
-  border: 1px solid rgba(226, 233, 230, 0.85);
-  border-radius: calc(1.5rem - 0.375rem);
-  box-shadow: 0 10px 30px -12px rgba(21, 59, 80, 0.08);
+  border: 1px solid rgba(220, 228, 219, 0.9);
+  border-radius: calc(2rem - 0.375rem) 0.5rem calc(2rem - 0.375rem) calc(2rem - 0.375rem);
+  box-shadow: 0 16px 38px -18px rgba(28, 43, 36, 0.11);
 }
 
 .civic-card {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 1.125rem;
-  box-shadow: 0 4px 18px -10px rgba(21, 59, 80, 0.07);
-  transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s var(--ease-editorial), border-color 0.35s var(--ease-editorial);
+  border: 1px solid rgba(220, 228, 219, 0.82);
+  border-radius: 1.75rem 0.6rem 1.75rem 1.75rem;
+  box-shadow: 0 8px 24px -14px rgba(28, 43, 36, 0.07);
+  transition: border-color 0.25s var(--ease-studio), box-shadow 0.35s var(--ease-studio);
+}
+
+/* Open zero-box ruled editorial row with left indicator sweep */
+.civic-ruled-row {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.3s var(--ease-studio), padding-left 0.35s var(--ease-studio);
+}
+
+.civic-ruled-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-studio);
+}
+
+.civic-ruled-row:hover::before,
+.civic-ruled-row:focus-within::before,
+.civic-ruled-row[data-active="true"]::before {
+  transform: scaleY(1);
+}
+
+.civic-ruled-row:hover,
+.civic-ruled-row[data-active="true"] {
+  background-color: rgba(205, 231, 216, 0.22);
+}
+
+/* Smooth CSS Grid Accordion */
+.shape-accord-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s var(--ease-studio), opacity 0.3s var(--ease-editorial);
+  opacity: 0;
+}
+
+.shape-accord-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.shape-accord-inner {
+  overflow: hidden;
+}
+
+/* Interactive cursor spotlight & subtle elevation */
+@media (prefers-reduced-motion: no-preference) {
+  .civic-card {
+    transition: transform 0.35s var(--ease-studio), box-shadow 0.35s var(--ease-studio), border-color 0.25s var(--ease-studio);
+  }
+
+  .civic-card-hover:hover {
+    transform: translateY(-4px);
+  }
+
+  .btn-editorial:active {
+    transform: scale(0.97);
+  }
+
+  .civic-page-mount {
+    animation: civic-page-sweep 0.38s var(--ease-editorial) both;
+  }
+
+  @keyframes civic-page-sweep {
+    from {
+      opacity: 0.72;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes civic-radar-ring {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.75;
+    }
+    70% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  .civic-beacon-ring {
+    animation: civic-radar-ring 2.6s var(--ease-editorial) infinite;
+  }
+
+  @keyframes civic-float-gentle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .civic-float-slow {
+    animation: civic-float-gentle 5.5s ease-in-out infinite;
+  }
 }
 
 .civic-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(22, 125, 131, 0.35);
-  box-shadow: 0 14px 30px -14px rgba(21, 59, 80, 0.14);
+  border-color: rgba(31, 111, 84, 0.48);
+  box-shadow: 0 22px 44px -18px rgba(28, 43, 36, 0.14);
 }
 
 .btn-editorial {
-  transition: transform 0.35s var(--ease-editorial), background-color 0.25s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+  transition: background-color 0.22s var(--ease-studio), border-color 0.22s var(--ease-studio), color 0.22s var(--ease-studio), box-shadow 0.28s var(--ease-studio);
 }
 
-.btn-editorial:active {
-  transform: scale(0.98);
+/* Hatypo Kinetic Dual-Layer Rolling Button */
+.civic-kinetic-label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.42;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
 }
 
-/* Ensure Leaflet map controls stay below fixed navbar/modals */
+.civic-kinetic-text {
+  display: block;
+  transition: transform 0.42s var(--ease-studio);
+}
+
+.civic-kinetic-text-twin {
+  position: absolute;
+  inset: 0;
+  padding-block: 0.08em;
+  display: block;
+  transform: translateY(125%);
+  transition: transform 0.42s var(--ease-studio);
+}
+
+.civic-kinetic:hover .civic-kinetic-text,
+.civic-kinetic:focus-visible .civic-kinetic-text {
+  transform: translateY(-125%);
+}
+
+.civic-kinetic:hover .civic-kinetic-text-twin,
+.civic-kinetic:focus-visible .civic-kinetic-text-twin {
+  transform: translateY(0);
+}
+
+.civic-kinetic-circle {
+  transition: transform 0.42s var(--ease-studio);
+}
+
+.civic-kinetic:hover .civic-kinetic-circle,
+.civic-kinetic:focus-visible .civic-kinetic-circle {
+  transform: rotate(-45deg) scale(1.08);
+}
+
+/* Kinetic underline link */
+.civic-studio-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.civic-studio-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.34s var(--ease-studio);
+}
+
+.civic-studio-link:hover::after,
+.civic-studio-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Smooth Hatypo Marquee Ticker with Hover & Button Pause */
+@keyframes civic-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.civic-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: civic-marquee-scroll 30s linear infinite;
+}
+
+.civic-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: civic-marquee-scroll 36s linear infinite reverse;
+}
+
+.civic-marquee-wrap:hover .civic-marquee-track,
+.civic-marquee-wrap:hover .civic-marquee-track-reverse,
+.civic-marquee-wrap:focus-within .civic-marquee-track,
+.civic-marquee-wrap:focus-within .civic-marquee-track-reverse,
+.civic-marquee-wrap[data-paused="true"] .civic-marquee-track,
+.civic-marquee-wrap[data-paused="true"] .civic-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Carousel Slide Effects for mobile/horizontal tracks */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes civic-carousel-focus {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.95);
+        opacity: 0.78;
+      }
+    }
+
+    .civic-carousel-card {
+      animation: civic-carousel-focus auto linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+/* Reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .civic-kinetic-text,
+  .civic-kinetic-text-twin,
+  .civic-kinetic-circle,
+  .civic-studio-link::after,
+  .civic-marquee-track,
+  .civic-marquee-track-reverse,
+  .civic-beacon-ring,
+  .civic-float-slow,
+  .civic-page-mount,
+  .civic-ruled-row::before,
+  .civic-carousel-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .shape-accord-panel {
+    transition: none !important;
+  }
+}
+
+/* Native <dialog> modal entry & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  transition: opacity 0.25s var(--ease-editorial), transform 0.28s var(--ease-editorial), display 0.28s allow-discrete, overlay 0.28s allow-discrete;
+}
+
+@starting-style {
+  dialog:modal {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(28, 43, 36, 0.56);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Custom accessible range styling for Before/After comparison */
+.civora-compare-range {
+  appearance: none;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.civora-compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+.civora-compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+/* Hide scrollbars cleanly where custom controls are shown */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .leaflet-container {
   font-family: var(--font-sans), system-ui, sans-serif;
   z-index: 10;

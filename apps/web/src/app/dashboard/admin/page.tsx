@@ -40,11 +40,9 @@ export default function AdminGovernancePage() {
   const [auditLogs, setAuditLogs] = useState<AuditLogRow[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Create category form
   const [catName, setCatName] = useState("");
   const [catScope, setCatScope] = useState("report");
 
-  // Create service form
   const [svcCatId, setSvcCatId] = useState("");
   const [svcRegId, setSvcRegId] = useState("");
   const [svcName, setSvcName] = useState("");
@@ -52,7 +50,7 @@ export default function AdminGovernancePage() {
   const [svcSummary, setSvcSummary] = useState("");
   const [svcReqs, setSvcReqs] = useState("");
   const [svcProcs, setSvcProcs] = useState("");
-  const [svcHours, setSvcHours] = useState("Senin–Jumat 08.00–15.00 WIB");
+  const [svcHours, setSvcHours] = useState("Senin sampai Jumat 08.00 sampai 15.00 WIB");
   const [svcAddress, setSvcAddress] = useState("");
   const [svcContact, setSvcContact] = useState("");
   const [svcSource, setSvcSource] = useState("");
@@ -87,10 +85,10 @@ export default function AdminGovernancePage() {
   if (user && user.system_role !== "admin") {
     return (
       <DashboardShell title="Panel Admin" subtitle="Akses terbatas untuk Administrator platform.">
-        <div className="civic-card p-8 text-center space-y-2">
-          <ShieldAlert className="w-8 h-8 text-[#D85C5C] mx-auto" />
-          <div className="text-base font-bold text-[#172D38]">Akses Ditolak</div>
-          <p className="text-sm text-[#586970]">
+        <div className="civic-cushion p-10 text-center space-y-2">
+          <ShieldAlert className="w-8 h-8 text-[#A93232] mx-auto" aria-hidden="true" />
+          <div className="text-base font-bold text-[#1C2B24]">Akses Ditolak</div>
+          <p className="text-sm text-[#55685E]">
             Halaman ini hanya tersedia untuk akun dengan peran Administrator.
           </p>
         </div>
@@ -172,73 +170,90 @@ export default function AdminGovernancePage() {
       subtitle="Kelola pengguna, taksonomi kategori, kurasi layanan publik, dan audit log sistem."
     >
       {notice && (
-        <div className="rounded-xl border border-[#27845B]/40 bg-[#EAF6F0] px-4 py-3 text-xs font-medium text-[#172D38] flex items-center justify-between">
+        <div className="rounded-2xl border border-[#1F6F54]/30 bg-[#E9F5EE] px-5 py-3 text-xs font-semibold text-[#1C2B24] flex items-center justify-between gap-3">
           <span>{notice}</span>
-          <button onClick={() => setNotice(null)} className="underline font-semibold cursor-pointer">
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="underline font-bold text-[#1F6F54]"
+          >
             Tutup
           </button>
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant={tab === "users" ? "secondary" : "outline"} onClick={() => setTab("users")}>
-          <Users className="w-4 h-4" />
-          Pengguna ({users.length})
-        </Button>
-        <Button size="sm" variant={tab === "categories" ? "secondary" : "outline"} onClick={() => setTab("categories")}>
-          <Tags className="w-4 h-4" />
-          Kategori ({categories.length})
-        </Button>
-        <Button size="sm" variant={tab === "services" ? "secondary" : "outline"} onClick={() => setTab("services")}>
-          <BookOpen className="w-4 h-4" />
-          Tambah Layanan Publik
-        </Button>
-        <Button size="sm" variant={tab === "audit" ? "secondary" : "outline"} onClick={() => setTab("audit")}>
-          <History className="w-4 h-4" />
-          Log Audit ({auditLogs.length})
-        </Button>
+      <div
+        role="tablist"
+        aria-label="Bagian tata kelola admin"
+        className="flex flex-wrap gap-2 border-b border-[#DCE4DB] pb-3.5"
+      >
+        {[
+          { id: "users" as const, label: `Pengguna (${users.length})`, icon: Users },
+          { id: "categories" as const, label: `Kategori (${categories.length})`, icon: Tags },
+          { id: "services" as const, label: "Tambah Layanan", icon: BookOpen },
+          { id: "audit" as const, label: `Log Audit (${auditLogs.length})`, icon: History },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(item.id)}
+              className={`shape-diagonal-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+                active ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+              {item.label}
+            </button>
+          );
+        })}
       </div>
 
       {tab === "users" && (
-        <div className="civic-card overflow-x-auto">
+        <div className="shape-leaf bg-white border border-[#DCE4DB] overflow-x-auto civic-page-mount">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F9FAF8] border-b border-[#E2E9E6] text-xs text-[#586970]">
+            <thead className="bg-[#FAF8F3] border-b border-[#DCE4DB] text-xs font-bold text-[#55685E]">
               <tr>
-                <th className="px-4 py-3">Pengguna</th>
-                <th className="px-4 py-3">Role</th>
-                <th className="px-4 py-3 tabular-nums">Laporan</th>
-                <th className="px-4 py-3 tabular-nums">Relawan</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+                <th className="px-5 py-4">Pengguna</th>
+                <th className="px-5 py-4">Role</th>
+                <th className="px-5 py-4 tabular-nums">Laporan</th>
+                <th className="px-5 py-4 tabular-nums">Relawan</th>
+                <th className="px-5 py-4">Status</th>
+                <th className="px-5 py-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E9E6]">
+            <tbody className="divide-y divide-[#DCE4DB]">
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td className="px-4 py-3">
-                    <div className="font-semibold text-[#172D38]">{u.full_name}</div>
-                    <div className="text-xs text-[#586970]">{u.email}</div>
+                  <td className="px-5 py-3.5">
+                    <div className="font-bold text-[#1C2B24]">{u.full_name}</div>
+                    <div className="text-xs text-[#55685E]">{u.email}</div>
                   </td>
-                  <td className="px-4 py-3 text-xs font-semibold uppercase text-[#153B50]">
+                  <td className="px-5 py-3.5 text-xs font-bold uppercase text-[#1F6F54]">
                     {u.system_role}
                   </td>
-                  <td className="px-4 py-3 tabular-nums">{u.reports_count}</td>
-                  <td className="px-4 py-3 tabular-nums">{u.volunteer_count}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-5 py-3.5 tabular-nums">{u.reports_count}</td>
+                  <td className="px-5 py-3.5 tabular-nums">{u.volunteer_count}</td>
+                  <td className="px-5 py-3.5">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        u.is_active ? "bg-[#EAF6F0] text-[#27845B]" : "bg-[#FBECEC] text-[#B53D3D]"
+                      className={`rounded-full px-3 py-0.5 text-xs font-bold ${
+                        u.is_active ? "bg-[#E9F5EE] text-[#1F6F54]" : "bg-[#FBECEC] text-[#A93232]"
                       }`}
                     >
                       {u.is_active ? "Aktif" : "Nonaktif"}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-5 py-3.5 text-right">
                     {u.id !== user?.id && (
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => toggleUserActive(u)}
+                        className="rounded-full"
                       >
                         {u.is_active ? "Nonaktifkan" : "Aktifkan"}
                       </Button>
@@ -252,25 +267,31 @@ export default function AdminGovernancePage() {
       )}
 
       {tab === "categories" && (
-        <div className="space-y-4">
-          <form onSubmit={handleCreateCategory} className="civic-card p-5 flex flex-wrap gap-3 items-end">
-            <div className="flex-1 min-w-[200px] space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Nama Kategori Baru</label>
+        <div className="space-y-5">
+          <form onSubmit={handleCreateCategory} className="civic-cushion p-6 flex flex-wrap gap-3 items-end">
+            <div className="flex-1 min-w-[200px] space-y-1.5">
+              <label htmlFor="cat-new" className="text-xs font-bold text-[#1C2B24] block">
+                Nama Kategori Baru
+              </label>
               <input
+                id="cat-new"
                 type="text"
                 required
                 value={catName}
                 onChange={(e) => setCatName(e.target.value)}
                 placeholder="Contoh: Sanitasi & Air Bersih"
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               />
             </div>
-            <div className="w-44 space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Modul (Scope)</label>
+            <div className="w-48 space-y-1.5">
+              <label htmlFor="cat-scope" className="text-xs font-bold text-[#1C2B24] block">
+                Modul (Scope)
+              </label>
               <select
+                id="cat-scope"
                 value={catScope}
                 onChange={(e) => setCatScope(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 <option value="report">Report</option>
                 <option value="proposal">Voice (Proposal)</option>
@@ -278,40 +299,43 @@ export default function AdminGovernancePage() {
                 <option value="service">Public Service</option>
               </select>
             </div>
-            <Button type="submit">
-              <PlusCircle className="w-4 h-4" />
+            <Button type="submit" className="rounded-full">
+              <PlusCircle className="w-4 h-4" aria-hidden="true" />
               Tambah Kategori
             </Button>
           </form>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
             {categories.map((c) => (
-              <div key={c.id} className="civic-card p-4 flex items-center justify-between gap-3">
+              <li key={c.id} className="civic-ruled-row py-4 px-4 flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-xs font-bold uppercase text-[#167D83]">{c.scope}</div>
-                  <div className="text-sm font-bold text-[#172D38]">{c.name}</div>
+                  <div className="text-xs font-bold uppercase text-[#1F6F54]">{c.scope}</div>
+                  <div className="text-sm font-extrabold text-[#1C2B24]">{c.name}</div>
                 </div>
-                <Button size="sm" variant="outline" onClick={() => toggleCategory(c)}>
+                <Button size="sm" variant="outline" onClick={() => toggleCategory(c)} className="rounded-full">
                   {c.is_active ? "Aktif (Nonaktifkan)" : "Nonaktif (Aktifkan)"}
                 </Button>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
       {tab === "services" && (
-        <form onSubmit={handleCreateService} className="civic-card p-6 space-y-4 max-w-3xl">
-          <h2 className="text-base font-bold text-[#153B50]">
+        <form onSubmit={handleCreateService} className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-10 space-y-4 max-w-3xl civic-page-mount">
+          <h2 className="text-lg font-bold text-[#1C2B24]">
             Tambah Entri Direktori Layanan Publik (CIVORA Service)
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Kategori</label>
+              <label htmlFor="svc-cat" className="text-xs font-bold text-[#1C2B24]">
+                Kategori
+              </label>
               <select
+                id="svc-cat"
                 value={svcCatId}
                 onChange={(e) => setSvcCatId(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {categories
                   .filter((c) => c.scope === "service")
@@ -323,11 +347,14 @@ export default function AdminGovernancePage() {
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Wilayah</label>
+              <label htmlFor="svc-reg" className="text-xs font-bold text-[#1C2B24]">
+                Wilayah
+              </label>
               <select
+                id="svc-reg"
                 value={svcRegId}
                 onChange={(e) => setSvcRegId(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -337,106 +364,157 @@ export default function AdminGovernancePage() {
               </select>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              type="text"
-              required
-              value={svcName}
-              onChange={(e) => setSvcName(e.target.value)}
-              placeholder="Nama Layanan"
-              className="h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
-            />
-            <input
-              type="text"
-              required
-              value={svcAgency}
-              onChange={(e) => setSvcAgency(e.target.value)}
-              placeholder="Instansi Penyelenggara"
-              className="h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <label htmlFor="svc-name" className="text-xs font-bold text-[#1C2B24]">
+                Nama Layanan
+              </label>
+              <input
+                id="svc-name"
+                type="text"
+                required
+                value={svcName}
+                onChange={(e) => setSvcName(e.target.value)}
+                placeholder="Contoh: Aktivasi Identitas Kependudukan Digital"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="svc-agency" className="text-xs font-bold text-[#1C2B24]">
+                Instansi Penyelenggara
+              </label>
+              <input
+                id="svc-agency"
+                type="text"
+                required
+                value={svcAgency}
+                onChange={(e) => setSvcAgency(e.target.value)}
+                placeholder="Contoh: Disdukcapil Kota Semarang"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
           </div>
-          <textarea
-            required
-            rows={2}
-            value={svcSummary}
-            onChange={(e) => setSvcSummary(e.target.value)}
-            placeholder="Ringkasan layanan..."
-            className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-1">
+            <label htmlFor="svc-summary" className="text-xs font-bold text-[#1C2B24]">
+              Ringkasan Layanan
+            </label>
             <textarea
-              rows={3}
-              value={svcReqs}
-              onChange={(e) => setSvcReqs(e.target.value)}
-              placeholder="Persyaratan (1 baris per poin)"
-              className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
-            />
-            <textarea
-              rows={3}
-              value={svcProcs}
-              onChange={(e) => setSvcProcs(e.target.value)}
-              placeholder="Prosedur (1 baris per langkah)"
-              className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
+              id="svc-summary"
+              required
+              rows={2}
+              value={svcSummary}
+              onChange={(e) => setSvcSummary(e.target.value)}
+              placeholder="Ringkasan tujuan layanan..."
+              className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1">
+              <label htmlFor="svc-reqs" className="text-xs font-bold text-[#1C2B24]">
+                Persyaratan (1 baris per poin)
+              </label>
+              <textarea
+                id="svc-reqs"
+                rows={3}
+                value={svcReqs}
+                onChange={(e) => setSvcReqs(e.target.value)}
+                className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="svc-procs" className="text-xs font-bold text-[#1C2B24]">
+                Prosedur (1 baris per langkah)
+              </label>
+              <textarea
+                id="svc-procs"
+                rows={3}
+                value={svcProcs}
+                onChange={(e) => setSvcProcs(e.target.value)}
+                className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1">
+              <label htmlFor="svc-hours" className="text-xs font-bold text-[#1C2B24]">
+                Jam Operasional
+              </label>
+              <input
+                id="svc-hours"
+                type="text"
+                required
+                value={svcHours}
+                onChange={(e) => setSvcHours(e.target.value)}
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="svc-addr" className="text-xs font-bold text-[#1C2B24]">
+                Alamat Lokasi
+              </label>
+              <input
+                id="svc-addr"
+                type="text"
+                required
+                value={svcAddress}
+                onChange={(e) => setSvcAddress(e.target.value)}
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="svc-contact" className="text-xs font-bold text-[#1C2B24]">
+                Kontak Resmi
+              </label>
+              <input
+                id="svc-contact"
+                type="text"
+                value={svcContact}
+                onChange={(e) => setSvcContact(e.target.value)}
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="svc-source" className="text-xs font-bold text-[#1C2B24]">
+              Sumber Validasi Resmi (Wajib)
+            </label>
             <input
+              id="svc-source"
               type="text"
               required
-              value={svcHours}
-              onChange={(e) => setSvcHours(e.target.value)}
-              placeholder="Jam Operasional"
-              className="h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
-            />
-            <input
-              type="text"
-              required
-              value={svcAddress}
-              onChange={(e) => setSvcAddress(e.target.value)}
-              placeholder="Alamat Lokasi"
-              className="h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
-            />
-            <input
-              type="text"
-              value={svcContact}
-              onChange={(e) => setSvcContact(e.target.value)}
-              placeholder="Kontak Resmi"
-              className="h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+              value={svcSource}
+              onChange={(e) => setSvcSource(e.target.value)}
+              placeholder="Contoh: Portal Resmi Pemkot Semarang"
+              className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
-          <input
-            type="text"
-            required
-            value={svcSource}
-            onChange={(e) => setSvcSource(e.target.value)}
-            placeholder="Sumber Validasi Resmi (Wajib)"
-            className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
-          />
-          <Button type="submit">Simpan Layanan Publik</Button>
+          <Button type="submit" className="rounded-full">
+            Simpan Layanan Publik
+          </Button>
         </form>
       )}
 
       {tab === "audit" && (
-        <div className="civic-card divide-y divide-[#E2E9E6]">
+        <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB] civic-page-mount">
           {auditLogs.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[#586970]">Belum ada catatan audit.</div>
+            <li className="p-8 text-center text-sm text-[#55685E]">Belum ada catatan audit.</li>
           ) : (
             auditLogs.map((l) => (
-              <div key={l.id} className="p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <li key={l.id} className="civic-ruled-row py-4 px-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="font-bold text-[#153B50]">{l.action}</span>{" "}
-                  <span className="text-[#586970]">
-                    ({l.entity_type} · {l.entity_id.slice(0, 8)}…)
+                  <span className="font-bold text-[#1C2B24]">{l.action}</span>{" "}
+                  <span className="text-[#55685E]">
+                    ({l.entity_type} · {l.entity_id.slice(0, 8)}...)
                   </span>
-                  <div className="text-[#7B8B92] mt-0.5">
+                  <div className="text-[#55685E] mt-0.5">
                     Oleh: {l.actor_name || l.actor_email || l.actor_user_id}
                   </div>
                 </div>
-                <span className="text-[#7B8B92] tabular-nums">{formatDateTime(l.created_at)}</span>
-              </div>
+                <span className="text-[#55685E] tabular-nums">{formatDateTime(l.created_at)}</span>
+              </li>
             ))
           )}
-        </div>
+        </ul>
       )}
     </DashboardShell>
   );

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ClipboardCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardCheck, Compass } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { ActionabilityBadge, Button, StatusBadge } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
@@ -109,73 +109,92 @@ export default function DashboardReportsPage() {
   return (
     <DashboardShell
       title="Kelola & Verifikasi Laporan"
-      subtitle="Lacak laporan Anda atau tinjau serta klasifikasikan antrean laporan masuk."
+      subtitle="Lacak laporan pribadi Anda atau verifikasi serta pilah jalur tindak lanjut laporan masuk."
     >
-      <div className="flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant={tab === "mine" ? "secondary" : "outline"}
+      <div
+        role="tablist"
+        aria-label="Filter tampilan daftar laporan"
+        className="flex flex-wrap gap-2 border-b border-[#DCE4DB] pb-3.5"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "mine"}
           onClick={() => setTab("mine")}
+          className={`shape-diagonal-tab px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+            tab === "mine" ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+          }`}
         >
           Laporan Saya ({myReports.length})
-        </Button>
+        </button>
         {canModerate && (
-          <Button
-            size="sm"
-            variant={tab === "queue" ? "secondary" : "outline"}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "queue"}
             onClick={() => setTab("queue")}
+            className={`shape-diagonal-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+              tab === "queue" ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+            }`}
           >
-            <ClipboardCheck className="w-4 h-4" />
-            Antrean Verifikasi &amp; Tindak Lanjut ({allReports.length})
-          </Button>
+            <ClipboardCheck className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+            Antrean Verifikasi ({allReports.length})
+          </button>
         )}
       </div>
 
-      <div className="space-y-3">
+      <div>
         {list.length === 0 ? (
-          <div className="civic-card p-8 text-center text-sm text-[#586970]">
+          <div className="shape-leaf bg-white border border-[#DCE4DB] p-10 text-center text-sm text-[#55685E]">
             Belum ada data laporan pada tab ini.
           </div>
         ) : (
-          list.map((rep) => (
-            <div
-              key={rep.id}
-              className="civic-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-[#167D83] tabular-nums">
-                    {rep.tracking_code}
-                  </span>
-                  <StatusBadge status={rep.status} />
-                  <ActionabilityBadge actionability={rep.actionability} />
+          <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+            {list.map((rep) => (
+              <li
+                key={rep.id}
+                className="civic-ruled-row py-5 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+              >
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="shape-diagonal-tab bg-[#1C2B24] px-3 py-0.5 text-xs font-bold text-[#F28C38] tabular-nums">
+                      {rep.tracking_code}
+                    </span>
+                    <StatusBadge status={rep.status} />
+                    <ActionabilityBadge actionability={rep.actionability} />
+                  </div>
+                  <Link
+                    href={`/issues/${rep.id}`}
+                    className="text-base font-extrabold text-[#1C2B24] hover:text-[#1F6F54] block truncate transition-colors"
+                  >
+                    {rep.title}
+                  </Link>
+                  <div className="text-xs text-[#55685E] tabular-nums">
+                    {rep.address_text} · {formatDate(rep.created_at)}
+                  </div>
                 </div>
-                <Link
-                  href={`/issues/${rep.id}`}
-                  className="text-base font-bold text-[#172D38] hover:text-[#167D83] block truncate"
-                >
-                  {rep.title}
-                </Link>
-                <div className="text-xs text-[#586970]">
-                  {rep.address_text} · {formatDate(rep.created_at)}
-                </div>
-              </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <Link href={`/issues/${rep.id}`}>
-                  <Button size="sm" variant="outline">
-                    Detail <ArrowRight className="w-3.5 h-3.5" />
-                  </Button>
-                </Link>
-                {canModerate && rep.status !== "resolved" && (
-                  <Button size="sm" variant="primary" onClick={() => openTransition(rep)}>
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Update Status
-                  </Button>
-                )}
-              </div>
-            </div>
-          ))
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link href={`/issues/${rep.id}`}>
+                    <Button size="sm" variant="outline" className="rounded-full">
+                      Detail <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Button>
+                  </Link>
+                  {canModerate && rep.status !== "resolved" && (
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      onClick={() => openTransition(rep)}
+                      className="rounded-full"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      Update Status
+                    </Button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
@@ -188,19 +207,22 @@ export default function DashboardReportsPage() {
         {editing && (
           <form onSubmit={handleTransition} className="space-y-4">
             {error && (
-              <div className="rounded-xl border border-[#D85C5C]/40 bg-[#FBECEC] px-3.5 py-2.5 text-xs text-[#B53D3D]">
+              <div
+                role="alert"
+                className="rounded-2xl border border-[#A93232]/35 bg-[#FBECEC] px-4 py-3 text-xs font-semibold text-[#A93232]"
+              >
                 {error}
               </div>
             )}
 
             {triageHint && (
-              <div className="rounded-xl border border-[#70B7A5]/60 bg-[#E8F4F1]/75 p-3 space-y-1.5 text-xs">
+              <div className="rounded-2xl border border-[#1F6F54]/25 bg-[#E9F5EE] p-4 space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-[#153B50] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#167D83]" />
+                  <span className="font-bold text-[#1C2B24] flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                     Rekomendasi Triage Sistem (Alat Bantu)
                   </span>
-                  <span className="font-bold text-[#153B50] tabular-nums">
+                  <span className="font-bold text-[#1C2B24] tabular-nums">
                     Skor {triageHint.priority_score}/100
                   </span>
                 </div>
@@ -210,21 +232,24 @@ export default function DashboardReportsPage() {
                   <button
                     type="button"
                     onClick={() => setActionability(triageHint.actionability)}
-                    className="text-[#167D83] font-semibold underline cursor-pointer"
+                    className="text-[#1F6F54] font-bold underline"
                   >
                     Terapkan
                   </button>
                 </div>
-                <p className="text-[11px] text-[#586970]">{triageHint.disclaimer}</p>
+                <p className="text-[11px] text-[#55685E]">{triageHint.disclaimer}</p>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#172D38]">Status Berikutnya</label>
+              <label htmlFor="mod-next-status" className="text-xs font-bold text-[#1C2B24] block">
+                Status Berikutnya
+              </label>
               <select
+                id="mod-next-status"
                 value={toStatus}
                 onChange={(e) => setToStatus(e.target.value as ReportStatus)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {allowedNext.map((st) => (
                   <option key={st} value={st}>
@@ -235,13 +260,14 @@ export default function DashboardReportsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#172D38]">
-                Klasifikasi Jalur Penyelesaian (Actionability)
+              <label htmlFor="mod-actionability" className="text-xs font-bold text-[#1C2B24] block">
+                Klasifikasi Jalur Penyelesaian
               </label>
               <select
+                id="mod-actionability"
                 value={actionability}
                 onChange={(e) => setActionability(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 <option value="community_solvable">
                   Aksi Komunitas (Tampil di Action Network)
@@ -257,14 +283,15 @@ export default function DashboardReportsPage() {
 
             {toStatus === "forwarded_to_authority" && (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#172D38]">
+                <label htmlFor="mod-org" className="text-xs font-bold text-[#1C2B24] block">
                   Instansi Mitra Terverifikasi
                 </label>
                 <select
+                  id="mod-org"
                   required
                   value={assignedOrgId}
                   onChange={(e) => setAssignedOrgId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm"
+                  className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
                 >
                   {authorities.map((org) => (
                     <option key={org.id} value={org.id}>
@@ -276,25 +303,26 @@ export default function DashboardReportsPage() {
             )}
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[#172D38]">
+              <label htmlFor="mod-note" className="text-xs font-bold text-[#1C2B24] block">
                 Catatan Audit Trail (Wajib, tampil di Transparansi Publik)
               </label>
               <textarea
+                id="mod-note"
                 required
                 minLength={4}
                 rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Tuliskan hasil verifikasi atau tindak lanjut yang dilakukan..."
-                className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               />
             </div>
 
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => setEditing(null)}>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setEditing(null)} className="rounded-full">
                 Batal
               </Button>
-              <Button type="submit" disabled={saving || allowedNext.length === 0}>
+              <Button type="submit" disabled={saving || allowedNext.length === 0} className="rounded-full">
                 {saving ? "Menyimpan..." : "Simpan & Catat Log"}
               </Button>
             </div>

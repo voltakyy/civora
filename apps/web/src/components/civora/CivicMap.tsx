@@ -6,8 +6,11 @@ import type { MapMarkerPoint } from "./CivicMapInner";
 const CivicMapInner = dynamic(() => import("./CivicMapInner"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[380px] rounded-xl border border-[#E2E9E6] bg-[#E8F4F1]/60 flex items-center justify-center text-sm text-[#586970]">
-      Memuat peta geospasial OpenStreetMap...
+    <div
+      role="status"
+      className="w-full h-[380px] rounded-xl border border-[#DCE4DB] bg-[#E9F5EE]/75 flex flex-col items-center justify-center gap-2 text-sm text-[#43544B]"
+    >
+      <span>Memuat peta geospasial OpenStreetMap...</span>
     </div>
   ),
 });

@@ -82,33 +82,33 @@ export default function DashboardOrganizationsPage() {
   return (
     <DashboardShell
       title="Organisasi & Verifikasi Mitra"
-      subtitle="Daftarkan komunitas, kampus, atau instansi mitra. Admin memverifikasi kredensial sebelum akses aksi dibuka."
+      subtitle="Daftarkan komunitas, kampus, atau instansi mitra. Administrator memverifikasi kredensial sebelum akses aksi dibuka."
       actions={
-        <Button size="sm" onClick={() => setCreateOpen(true)}>
-          <PlusCircle className="w-4 h-4" />
+        <Button size="sm" onClick={() => setCreateOpen(true)} className="rounded-full">
+          <PlusCircle className="w-4 h-4" aria-hidden="true" />
           Daftarkan Organisasi
         </Button>
       }
     >
-      <div className="space-y-3">
+      <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
         {orgs.map((org) => (
-          <div
+          <li
             key={org.id}
-            className="civic-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            className="civic-ruled-row py-6 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#167D83]">
-                  <Building2 className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1F6F54]">
+                  <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {ORG_TYPE_LABELS[org.type] || org.type}
                 </span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  className={`shape-diagonal-tab px-3 py-0.5 text-xs font-bold ${
                     org.verification_status === "verified"
-                      ? "bg-[#EAF6F0] text-[#27845B]"
+                      ? "bg-[#1F6F54] text-white"
                       : org.verification_status === "rejected"
-                      ? "bg-[#FBECEC] text-[#B53D3D]"
-                      : "bg-[#FDF5E7] text-[#9A6212]"
+                      ? "bg-[#FBECEC] text-[#A93232]"
+                      : "bg-[#F28C38] text-[#1C2B24]"
                   }`}
                 >
                   {org.verification_status === "verified"
@@ -120,10 +120,10 @@ export default function DashboardOrganizationsPage() {
                 <SimulationBadge isSimulated={org.is_simulated} />
               </div>
 
-              <h3 className="text-base font-bold text-[#172D38]">{org.name}</h3>
-              <p className="text-xs text-[#586970] max-w-2xl">{org.description}</p>
+              <h2 className="text-lg font-extrabold text-[#1C2B24]">{org.name}</h2>
+              <p className="text-xs sm:text-sm text-[#43544B] max-w-2xl">{org.description}</p>
               {org.verification_note && (
-                <div className="text-[11px] text-[#7B8B92]">
+                <div className="text-xs text-[#55685E]">
                   Catatan verifikasi: {org.verification_note}
                 </div>
               )}
@@ -135,23 +135,25 @@ export default function DashboardOrganizationsPage() {
                   size="sm"
                   variant="primary"
                   onClick={() => handleVerify(org.id, "verified")}
+                  className="rounded-full"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Setujui
                 </Button>
                 <Button
                   size="sm"
                   variant="danger"
                   onClick={() => handleVerify(org.id, "rejected")}
+                  className="rounded-full"
                 >
-                  <XCircle className="w-3.5 h-3.5" />
+                  <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   Tolak
                 </Button>
               </div>
             )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <Modal
         open={createOpen}
@@ -161,26 +163,32 @@ export default function DashboardOrganizationsPage() {
       >
         <form onSubmit={handleCreateOrg} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Nama Organisasi</label>
+            <label htmlFor="org-name" className="text-xs font-bold text-[#1C2B24]">
+              Nama Organisasi
+            </label>
             <input
+              id="org-name"
               type="text"
               required
               minLength={3}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Komunitas Peduli Lingkungan Tembalang"
-              className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Tipe Organisasi</label>
+              <label htmlFor="org-type" className="text-xs font-bold text-[#1C2B24]">
+                Tipe Organisasi
+              </label>
               <select
+                id="org-type"
                 value={type}
                 onChange={(e) =>
                   setType(e.target.value as "community" | "educational" | "authority")
                 }
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 <option value="community">Komunitas Warga / Sosial</option>
                 <option value="educational">Institusi Pendidikan / UKM</option>
@@ -188,11 +196,14 @@ export default function DashboardOrganizationsPage() {
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Wilayah Fokus</label>
+              <label htmlFor="org-reg" className="text-xs font-bold text-[#1C2B24]">
+                Wilayah Fokus
+              </label>
               <select
+                id="org-reg"
                 value={regionId}
                 onChange={(e) => setRegionId(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -203,27 +214,33 @@ export default function DashboardOrganizationsPage() {
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Email Kontak Resmi</label>
+            <label htmlFor="org-email" className="text-xs font-bold text-[#1C2B24]">
+              Email Kontak Resmi
+            </label>
             <input
+              id="org-email"
               type="email"
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="kontak@komunitas.org"
-              className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Deskripsi &amp; Fokus Aksi</label>
+            <label htmlFor="org-desc" className="text-xs font-bold text-[#1C2B24]">
+              Deskripsi &amp; Fokus Aksi
+            </label>
             <textarea
+              id="org-desc"
               required
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
-          <Button type="submit" className="w-full" disabled={saving}>
-            <ShieldCheck className="w-4 h-4" />
+          <Button type="submit" className="w-full rounded-full" disabled={saving}>
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             {saving ? "Mengirim Pengajuan..." : "Ajukan Verifikasi"}
           </Button>
         </form>

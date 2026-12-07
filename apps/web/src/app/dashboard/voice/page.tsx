@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Megaphone, PlusCircle } from "lucide-react";
+import { Megaphone, PlusCircle } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { Button } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
@@ -96,43 +96,47 @@ export default function DashboardVoicePage() {
 
   return (
     <DashboardShell
-      title="CIVORA Voice — Usulan Pembangunan"
-      subtitle="Sampaikan aspirasi pembangunan lingkungan dan pantau hasil evaluasi."
+      title="CIVORA Voice: Usulan Pembangunan"
+      subtitle="Sampaikan aspirasi pembangunan lingkungan dan pantau hasil evaluasi mitra."
       actions={
-        <Button size="sm" onClick={() => setCreateOpen(true)}>
-          <PlusCircle className="w-4 h-4" />
+        <Button size="sm" onClick={() => setCreateOpen(true)} className="rounded-full">
+          <PlusCircle className="w-4 h-4" aria-hidden="true" />
           Ajukan Usulan Baru
         </Button>
       }
     >
-      <div className="space-y-3">
-        {proposals.map((p) => (
-          <div
+      <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+        {proposals.map((p, idx) => (
+          <li
             key={p.id}
-            className="civic-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            className="civic-ruled-row py-5 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-full bg-[#E8F4F1] text-[#153B50] px-2.5 py-0.5 font-semibold">
+                <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-2.5 py-0.5 font-extrabold tabular-nums">
+                  #{String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="rounded-full bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 font-bold">
                   {p.category?.name}
                 </span>
-                <span className="rounded-full border border-[#E2E9E6] px-2.5 py-0.5 font-medium text-[#586970]">
+                <span className="rounded-full border border-[#DCE4DB] bg-white px-3 py-0.5 font-semibold text-[#43544B]">
                   {PROPOSAL_STATUS_LABELS[p.status] || p.status}
                 </span>
-                <span className="text-[#167D83] font-bold tabular-nums">
+                <span className="text-[#1F6F54] font-bold tabular-nums">
                   {p.support_count} dukungan
                 </span>
               </div>
-              <h3 className="text-base font-bold text-[#172D38]">{p.title}</h3>
-              <p className="text-xs text-[#586970]">{p.proposed_solution}</p>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#1C2B24]">{p.title}</h2>
+              <p className="text-xs sm:text-sm text-[#43544B]">{p.proposed_solution}</p>
             </div>
 
             {isReviewer && (
               <div className="flex items-center gap-2 shrink-0">
                 <select
+                  aria-label={`Ubah status usulan ${p.title}`}
                   value={p.status}
                   onChange={(e) => handleUpdateStatus(p.id, e.target.value)}
-                  className="h-9 px-2.5 rounded-lg border border-[#E2E9E6] bg-white text-xs font-medium"
+                  className="h-10 px-3.5 rounded-full border border-[#6D8276]/55 bg-white text-xs font-semibold text-[#1C2B24]"
                 >
                   <option value="open">Terbuka</option>
                   <option value="under_review">Ditinjau</option>
@@ -142,9 +146,9 @@ export default function DashboardVoicePage() {
                 </select>
               </div>
             )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <Modal
         open={createOpen}
@@ -155,11 +159,14 @@ export default function DashboardVoicePage() {
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Kategori</label>
+              <label htmlFor="v-cat" className="text-xs font-bold text-[#1C2B24]">
+                Kategori
+              </label>
               <select
+                id="v-cat"
                 value={catId}
                 onChange={(e) => setCatId(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -169,11 +176,14 @@ export default function DashboardVoicePage() {
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Wilayah</label>
+              <label htmlFor="v-reg" className="text-xs font-bold text-[#1C2B24]">
+                Wilayah
+              </label>
               <select
+                id="v-reg"
                 value={regId}
                 onChange={(e) => setRegId(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -185,66 +195,81 @@ export default function DashboardVoicePage() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Judul Usulan</label>
+            <label htmlFor="v-title" className="text-xs font-bold text-[#1C2B24]">
+              Judul Usulan
+            </label>
             <input
+              id="v-title"
               type="text"
               required
               minLength={5}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Contoh: Penambahan Lampu Jalan Tenaga Surya di Gang Melati"
-              className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Latar Belakang Masalah</label>
+            <label htmlFor="v-context" className="text-xs font-bold text-[#1C2B24]">
+              Latar Belakang Masalah
+            </label>
             <textarea
+              id="v-context"
               required
               rows={2}
               value={problemContext}
               onChange={(e) => setProblemContext(e.target.value)}
-              className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-[#172D38]">Solusi yang Diusulkan</label>
+            <label htmlFor="v-sol" className="text-xs font-bold text-[#1C2B24]">
+              Solusi yang Diusulkan
+            </label>
             <textarea
+              id="v-sol"
               required
               minLength={10}
               rows={3}
               value={proposedSolution}
               onChange={(e) => setProposedSolution(e.target.value)}
-              className="w-full p-3 rounded-xl border border-[#E2E9E6] text-sm"
+              className="w-full p-3.5 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Lokasi Usulan</label>
+              <label htmlFor="v-addr" className="text-xs font-bold text-[#1C2B24]">
+                Lokasi Usulan
+              </label>
               <input
+                id="v-addr"
                 type="text"
                 required
                 value={addressText}
                 onChange={(e) => setAddressText(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-[#172D38]">Dampak Diharapkan</label>
+              <label htmlFor="v-impact" className="text-xs font-bold text-[#1C2B24]">
+                Dampak Diharapkan
+              </label>
               <input
+                id="v-impact"
                 type="text"
                 required
                 value={expectedImpact}
                 onChange={(e) => setExpectedImpact(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
               />
             </div>
           </div>
 
-          <Button type="submit" className="w-full" disabled={saving}>
-            <Megaphone className="w-4 h-4" />
+          <Button type="submit" className="w-full rounded-full" disabled={saving}>
+            <Megaphone className="w-4 h-4" aria-hidden="true" />
             {saving ? "Mengirim..." : "Publikasikan Usulan"}
           </Button>
         </form>

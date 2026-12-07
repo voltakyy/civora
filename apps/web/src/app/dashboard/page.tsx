@@ -2,13 +2,77 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, CheckCircle2, ClipboardList, HandHeart, Megaphone, PlusCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  ClipboardList,
+  Clock,
+  HandHeart,
+  Megaphone,
+} from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { ActionabilityBadge, Button, StatusBadge } from "@/components/ui/primitives";
+import { CountUpValue, RevealStage } from "@/components/ui/motion";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { ActionNetworkItem, AnalyticsOverview, Organization, Report } from "@/lib/types";
+
+function DashboardGauge({ percent }: { percent: number | null }) {
+  const clamped = percent === null ? 0 : Math.max(0, Math.min(100, percent));
+  const r = 52;
+  const c = Math.PI * r;
+  const offset = c - (clamped / 100) * c;
+
+  return (
+    <svg
+      viewBox="0 0 132 78"
+      className="w-36 h-22 overflow-visible shrink-0"
+      role="img"
+      aria-label={
+        percent === null
+          ? "Memuat tingkat penyelesaian kota"
+          : `Tingkat penyelesaian kota ${percent} persen`
+      }
+    >
+      <path
+        d="M 14 66 A 52 52 0 0 1 118 66"
+        fill="none"
+        stroke="#CDE7D8"
+        strokeWidth="11"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 14 66 A 52 52 0 0 1 118 66"
+        fill="none"
+        stroke="#1F6F54"
+        strokeWidth="11"
+        strokeLinecap="round"
+        strokeDasharray={c}
+        strokeDashoffset={offset}
+        style={{ transition: "stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1)" }}
+      />
+      <text
+        x="66"
+        y="55"
+        textAnchor="middle"
+        className="fill-[#1C2B24] font-extrabold text-[20px] tabular-nums"
+        style={{ fontFamily: "var(--font-heading)" }}
+      >
+        {percent === null ? "..." : `${percent}%`}
+      </text>
+      <text
+        x="66"
+        y="71"
+        textAnchor="middle"
+        className="fill-[#55685E] text-[8.5px] font-semibold uppercase tracking-wider"
+      >
+        Resolusi Kota
+      </text>
+    </svg>
+  );
+}
 
 export default function DashboardOverviewPage() {
   const { user, memberships } = useAuth();
@@ -39,166 +103,218 @@ export default function DashboardOverviewPage() {
 
   return (
     <DashboardShell
-      title={`Selamat datang, ${user?.full_name || ""}`}
-      subtitle="Ringkasan aktivitas Anda dan kondisi ekosistem CIVORA saat ini."
-      actions={
-        <Link href="/dashboard/reports/new">
-          <Button variant="primary" size="sm">
-            <PlusCircle className="w-4 h-4" />
-            Buat Laporan
-          </Button>
-        </Link>
-      }
+      title={`Selamat datang, ${user?.full_name || "Rekan Sipil"}`}
+      subtitle="Ringkasan aktivitas Anda serta kondisi penyelesaian kolaboratif ekosistem CIVORA saat ini."
     >
-      {/* Role Summary Banner */}
-      <div className="civic-card p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#167D83]">
-            Peran Aktif Anda
+      {/* Top heal.me Open Inline Telemetry Leaf + Solara Focal Gauge Arch */}
+      <RevealStage variant="curtain" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <section className="lg:col-span-8 shape-leaf bg-white border border-[#DCE4DB] p-6 sm:p-8 flex flex-col justify-between gap-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#1F6F54]">
+                Peran Aktif Ruang Kerja
+              </div>
+              <div className="text-xl font-extrabold text-[#1C2B24]">
+                {user?.system_role === "admin"
+                  ? "Administrator Platform CIVORA"
+                  : verifiedOrgs.length > 0
+                  ? verifiedOrgs.map((m) => m.organization?.name).join(" · ")
+                  : "Warga & Relawan (Citizen)"}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/dashboard/action-network"
+                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full bg-[#FAF8F3] border border-[#DCE4DB] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
+              >
+                <HandHeart className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
+                Action Network
+              </Link>
+              <Link
+                href="/dashboard/voice"
+                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full bg-[#FAF8F3] border border-[#DCE4DB] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
+              >
+                <Megaphone className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                CIVORA Voice
+              </Link>
+            </div>
           </div>
-          <div className="text-base font-bold text-[#153B50]">
-            {user?.system_role === "admin"
-              ? "Administrator Platform CIVORA"
-              : verifiedOrgs.length > 0
-              ? verifiedOrgs.map((m) => m.organization?.name).join(" · ")
-              : "Warga & Relawan (Citizen)"}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/dashboard/action-network">
-            <Button variant="outline" size="sm">
-              <HandHeart className="w-4 h-4 text-[#167D83]" />
-              Action Network
-            </Button>
-          </Link>
-          <Link href="/dashboard/voice">
-            <Button variant="outline" size="sm">
-              <Megaphone className="w-4 h-4 text-[#167D83]" />
-              CIVORA Voice
-            </Button>
-          </Link>
-        </div>
-      </div>
 
-      {/* KPI Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
-        <div className="civic-card p-4">
-          <div className="text-xs text-[#586970]">Laporan Saya</div>
-          <div className="text-2xl font-extrabold text-[#153B50] mt-1">{myReports.length}</div>
-        </div>
-        <div className="civic-card p-4">
-          <div className="text-xs text-[#586970]">Peluang Action Network</div>
-          <div className="text-2xl font-extrabold text-[#167D83] mt-1">{actionItems.length}</div>
-        </div>
-        <div className="civic-card p-4">
-          <div className="text-xs text-[#586970]">Tingkat Penyelesaian Kota</div>
-          <div className="text-2xl font-extrabold text-[#27845B] mt-1">
-            {kpis ? `${kpis.resolution_rate_percent}%` : "—"}
+          {/* Open Vertical-Rule Divided Metrics (Zero Inner Grey Boxes!) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-5 border-t border-[#DCE4DB] sm:divide-x sm:divide-[#DCE4DB] tabular-nums">
+            <div className="flex items-center gap-4">
+              <div className="shape-leaf w-11 h-11 bg-[#FAF8F3] border border-[#DCE4DB] flex items-center justify-center text-[#1C2B24] shrink-0">
+                <ClipboardList className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs text-[#55685E]">Laporan Saya</div>
+                <div className="text-3xl font-extrabold text-[#1C2B24]">
+                  <CountUpValue value={myReports.length} />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 sm:pl-6">
+              <div className="shape-chamfer w-11 h-11 bg-[#E9F5EE] flex items-center justify-center text-[#1F6F54] shrink-0">
+                <HandHeart className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs text-[#55685E]">Terbuka Aksi</div>
+                <div className="text-3xl font-extrabold text-[#1F6F54]">
+                  <CountUpValue value={actionItems.length} />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 sm:pl-6">
+              <div className="rounded-full w-11 h-11 bg-[#FDF2E6] flex items-center justify-center text-[#9A4F0C] shrink-0">
+                <Clock className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="text-xs text-[#55685E]">Jam Relawan</div>
+                <div className="text-3xl font-extrabold text-[#1C2B24]">
+                  {kpis ? (
+                    <CountUpValue value={kpis.total_volunteer_hours} decimals={1} suffix="j" />
+                  ) : (
+                    "..."
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="civic-card p-4">
-          <div className="text-xs text-[#586970]">Total Jam Relawan</div>
-          <div className="text-2xl font-extrabold text-[#153B50] mt-1">
-            {kpis ? `${kpis.total_volunteer_hours}j` : "—"}
+        </section>
+
+        {/* Soft Sage Arch Performance Showcase */}
+        <section className="lg:col-span-4 shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-7 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between pt-1">
+            <h2 className="text-base font-extrabold text-[#1C2B24]">Kinerja Ekosistem</h2>
+            <Link
+              href="/transparency"
+              className="civic-studio-link text-xs font-bold text-[#1F6F54]"
+            >
+              Audit Publik
+            </Link>
           </div>
-        </div>
-      </div>
+
+          <div className="flex items-center gap-4">
+            <DashboardGauge percent={kpis ? kpis.resolution_rate_percent : null} />
+            <div className="space-y-1 text-xs text-[#43544B]">
+              <div className="font-bold text-[#1C2B24] text-sm tabular-nums">
+                {kpis ? `${kpis.resolved_reports}/${kpis.verified_reports} tuntas` : "Menghitung..."}
+              </div>
+              <p className="leading-relaxed">
+                Median waktu selesai{" "}
+                <strong className="text-[#1C2B24] tabular-nums">
+                  {kpis ? `${kpis.median_resolution_hours} jam` : "..."}
+                </strong>
+                .
+              </p>
+            </div>
+          </div>
+
+          <div className="shape-chamfer bg-[#1C2B24] text-white px-4 py-3 flex items-center justify-between gap-2 text-xs">
+            <span className="text-[#D8E6DD]">Kontribusi Kota</span>
+            <span className="font-bold text-[#F28C38] tabular-nums">
+              {kpis ? `${kpis.volunteer_attendances} kehadiran relawan` : "Aktif"}
+            </span>
+          </div>
+        </section>
+      </RevealStage>
 
       {user?.system_role === "admin" && pendingOrgs.length > 0 && (
-        <div className="rounded-xl border border-[#E8A23A]/50 bg-[#FDF5E7] p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-sm text-[#172D38]">
-            <Building2 className="w-5 h-5 text-[#9A6212]" />
+        <div className="shape-leaf border border-[#9A4F0C]/35 bg-[#FDF2E6] p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-sm text-[#1C2B24]">
+            <Building2 className="w-5 h-5 text-[#9A4F0C]" aria-hidden="true" />
             <span>
               Ada <strong>{pendingOrgs.length} organisasi</strong> menunggu verifikasi administrator.
             </span>
           </div>
           <Link href="/dashboard/organizations">
-            <Button size="sm" variant="secondary">
+            <Button size="sm" variant="secondary" className="rounded-full">
               Tinjau Sekarang
             </Button>
           </Link>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* My Recent Reports */}
-        <section className="civic-card p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#153B50] flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-[#167D83]" />
+      {/* Zero-Box Ruled Split Columns Below */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 pt-2">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4DB]">
+            <h2 className="text-base font-extrabold text-[#1C2B24] flex items-center gap-2">
+              <ClipboardList className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
               Laporan Terbaru Saya
             </h2>
-            <Link href="/dashboard/reports" className="text-xs font-semibold text-[#167D83] hover:underline">
+            <Link href="/dashboard/reports" className="civic-studio-link text-xs font-bold text-[#1F6F54]">
               Lihat semua
             </Link>
           </div>
           {myReports.length === 0 ? (
-            <p className="text-sm text-[#586970]">
-              Anda belum mengirim laporan. Gunakan tombol Buat Laporan untuk mulai berpartisipasi.
-            </p>
+            <div className="shape-leaf bg-[#FFFFFF] border border-[#DCE4DB] p-5 text-sm text-[#43544B] space-y-2">
+              <p>Anda belum mengirim laporan. Tandai titik masalah di lingkungan sekitar untuk mulai berkontribusi.</p>
+              <Link href="/dashboard/reports/new" className="civic-studio-link font-bold text-[#1F6F54] text-xs">
+                Mulai laporkan isu lingkungan
+              </Link>
+            </div>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-[#DCE4DB]">
               {myReports.map((rep) => (
                 <Link
                   key={rep.id}
                   href={`/issues/${rep.id}`}
-                  className="block rounded-xl border border-[#E2E9E6] p-3.5 hover:border-[#167D83] transition-colors"
+                  className="civic-ruled-row group block py-3.5 px-3 transition-all"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-xs font-bold text-[#167D83] tabular-nums">
+                    <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
                       {rep.tracking_code}
                     </span>
                     <StatusBadge status={rep.status} />
                   </div>
-                  <div className="text-sm font-semibold text-[#172D38] line-clamp-1">
+                  <div className="text-sm font-bold text-[#1C2B24] group-hover:text-[#1F6F54] line-clamp-1">
                     {rep.title}
                   </div>
-                  <div className="text-xs text-[#7B8B92] mt-1">{formatDate(rep.created_at)}</div>
+                  <div className="text-xs text-[#55685E] mt-1 tabular-nums">{formatDate(rep.created_at)}</div>
                 </Link>
               ))}
             </div>
           )}
         </section>
 
-        {/* Action Network Opportunities */}
-        <section className="civic-card p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#153B50] flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#27845B]" />
+        <section className="space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4DB]">
+            <h2 className="text-base font-extrabold text-[#1C2B24] flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
               Terbuka di Action Network
             </h2>
             <Link
               href="/dashboard/action-network"
-              className="text-xs font-semibold text-[#167D83] hover:underline"
+              className="civic-studio-link text-xs font-bold text-[#1F6F54]"
             >
               Kelola aksi
             </Link>
           </div>
           {actionItems.length === 0 ? (
-            <p className="text-sm text-[#586970]">Belum ada isu komunitas terbuka saat ini.</p>
+            <p className="text-sm text-[#55685E]">Belum ada isu komunitas terbuka saat ini.</p>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-[#DCE4DB]">
               {actionItems.map((item) => (
-                <div
-                  key={item.report.id}
-                  className="rounded-xl border border-[#E2E9E6] p-3.5 space-y-2"
-                >
+                <div key={item.report.id} className="civic-ruled-row py-3.5 px-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#167D83] tabular-nums">
+                    <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
                       {item.report.tracking_code}
                     </span>
                     <ActionabilityBadge actionability={item.report.actionability} />
                   </div>
-                  <div className="text-sm font-semibold text-[#172D38] line-clamp-1">
+                  <div className="text-sm font-bold text-[#1C2B24] line-clamp-1">
                     {item.report.title}
                   </div>
-                  <div className="flex items-center justify-between text-xs text-[#586970]">
+                  <div className="flex items-center justify-between text-xs text-[#55685E]">
                     <span className="truncate">{item.report.region?.name}</span>
                     <Link
                       href={`/issues/${item.report.id}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#153B50] hover:text-[#167D83]"
+                      className="civic-studio-link gap-1 font-bold text-[#1C2B24]"
                     >
-                      Buka <ArrowRight className="w-3 h-3" />
+                      Buka <ArrowRight className="w-3 h-3" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

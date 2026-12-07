@@ -15,7 +15,7 @@ import {
 import { AnalyticsOverview } from "@/lib/types";
 import { STATUS_LABELS } from "@/lib/format";
 
-const OCEAN_COLORS = ["#153B50", "#167D83", "#70B7A5", "#247BA0", "#27845B", "#E8A23A"];
+const GOTONG_ROYONG_COLORS = ["#1F6F54", "#F28C38", "#1C2B24", "#2D8A6B", "#9A4F0C", "#6D8276"];
 
 export function AnalyticsCharts({ data }: { data: AnalyticsOverview }) {
   const statusData = (data.by_status || []).map((s) => ({
@@ -25,11 +25,11 @@ export function AnalyticsCharts({ data }: { data: AnalyticsOverview }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="civic-card p-6">
-        <div className="mb-4">
-          <h3 className="text-base font-bold text-[#172D38]">Distribusi Laporan per Kategori</h3>
-          <p className="text-xs text-[#586970]">
-            Menunjukkan konsentrasi kebutuhan wilayah berdasarkan laporan warga.
+      <div className="civic-cushion p-6 sm:p-7">
+        <div className="mb-5">
+          <h3 className="text-base font-bold text-[#1C2B24]">Distribusi Laporan per Kategori</h3>
+          <p className="text-xs text-[#55685E]">
+            Konsentrasi kebutuhan wilayah berdasarkan laporan yang tervalidasi.
           </p>
         </div>
         <div className="h-72 w-full">
@@ -39,25 +39,26 @@ export function AnalyticsCharts({ data }: { data: AnalyticsOverview }) {
               layout="vertical"
               margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E9E6" horizontal={false} />
-              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#586970" }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#DCE4DB" horizontal={false} />
+              <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#55685E" }} />
               <YAxis
                 type="category"
                 dataKey="name"
                 width={150}
-                tick={{ fontSize: 11, fill: "#172D38" }}
+                tick={{ fontSize: 11, fill: "#1C2B24" }}
               />
               <Tooltip
                 contentStyle={{
                   backgroundColor: "#FFFFFF",
-                  borderColor: "#E2E9E6",
-                  borderRadius: "12px",
+                  borderColor: "#DCE4DB",
+                  borderRadius: "16px",
                   fontSize: "12px",
+                  color: "#1C2B24",
                 }}
               />
-              <Bar dataKey="count" name="Jumlah Laporan" radius={[0, 6, 6, 0]}>
+              <Bar dataKey="count" name="Jumlah Laporan" radius={[0, 8, 8, 0]} isAnimationActive={false}>
                 {(data.by_category || []).map((_, index) => (
-                  <Cell key={index} fill={OCEAN_COLORS[index % OCEAN_COLORS.length]} />
+                  <Cell key={index} fill={GOTONG_ROYONG_COLORS[index % GOTONG_ROYONG_COLORS.length]} />
                 ))}
               </Bar>
             </BarChart>
@@ -65,11 +66,11 @@ export function AnalyticsCharts({ data }: { data: AnalyticsOverview }) {
         </div>
       </div>
 
-      <div className="civic-card p-6">
-        <div className="mb-4">
-          <h3 className="text-base font-bold text-[#172D38]">Tren Laporan &amp; Penyelesaian</h3>
-          <p className="text-xs text-[#586970]">
-            Perbandingan laporan masuk vs. diselesaikan per bulan.
+      <div className="civic-cushion p-6 sm:p-7">
+        <div className="mb-5">
+          <h3 className="text-base font-bold text-[#1C2B24]">Tren Laporan &amp; Penyelesaian</h3>
+          <p className="text-xs text-[#55685E]">
+            Perbandingan laporan masuk dan penyelesaian kolaboratif per bulan.
           </p>
         </div>
         <div className="h-72 w-full">
@@ -78,40 +79,69 @@ export function AnalyticsCharts({ data }: { data: AnalyticsOverview }) {
               data={data.monthly_trend || []}
               margin={{ top: 8, right: 16, left: -12, bottom: 4 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E9E6" vertical={false} />
-              <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#586970" }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#586970" }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#DCE4DB" vertical={false} />
+              <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#55685E" }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "#55685E" }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: "#FFFFFF",
-                  borderColor: "#E2E9E6",
-                  borderRadius: "12px",
+                  borderColor: "#DCE4DB",
+                  borderRadius: "16px",
                   fontSize: "12px",
+                  color: "#1C2B24",
                 }}
               />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
-              <Bar dataKey="submitted" name="Laporan Masuk" fill="#153B50" radius={[6, 6, 0, 0]} />
-              <Bar dataKey="resolved" name="Selesai" fill="#27845B" radius={[6, 6, 0, 0]} />
+              <Legend wrapperStyle={{ fontSize: "12px", color: "#43544B" }} />
+              <Bar dataKey="submitted" name="Laporan Masuk" fill="#1C2B24" radius={[8, 8, 0, 0]} isAnimationActive={false} />
+              <Bar dataKey="resolved" name="Selesai" fill="#1F6F54" radius={[8, 8, 0, 0]} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="civic-card p-6 lg:col-span-2">
-        <div className="mb-4">
-          <h3 className="text-base font-bold text-[#172D38]">Komposisi Status Penanganan</h3>
-          <p className="text-xs text-[#586970]">
-            Status terbuka secara real-time di CIVORA Transparency.
-          </p>
+      <div className="lg:col-span-2 pt-4 border-t border-[#DCE4DB]">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div>
+            <h3 className="text-base font-bold text-[#1C2B24]">Spektrum Status Penanganan</h3>
+            <p className="text-xs text-[#55685E]">
+              Distribusi terbuka laporan di jalur verifikasi, aksi komunitas, dan penyelesaian akhir.
+            </p>
+          </div>
+          <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
+            Total {statusData.reduce((acc, i) => acc + i.count, 0)} laporan tercatat
+          </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {statusData.map((item) => (
-            <div
-              key={item.name}
-              className="rounded-xl border border-[#E2E9E6] bg-[#F9FAF8] p-3.5 text-center"
-            >
-              <div className="text-2xl font-bold text-[#153B50] tabular-nums">{item.count}</div>
-              <div className="text-xs text-[#586970] mt-1 leading-snug">{item.name}</div>
+
+        {/* Continuous multi-segment proportional bar instead of 7 boxes */}
+        <div className="h-4 w-full rounded-full bg-[#ECE8DE] overflow-hidden flex gap-0.5 p-0.5 mb-5">
+          {statusData.map((item, idx) => {
+            const total = Math.max(1, statusData.reduce((acc, s) => acc + s.count, 0));
+            const pct = Math.max(4, (item.count / total) * 100);
+            return (
+              <div
+                key={item.name}
+                style={{
+                  width: `${pct}%`,
+                  backgroundColor: GOTONG_ROYONG_COLORS[idx % GOTONG_ROYONG_COLORS.length],
+                }}
+                title={`${item.name}: ${item.count}`}
+                className="h-full rounded-full transition-all duration-700"
+              />
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-4 gap-x-6 pt-2">
+          {statusData.map((item, idx) => (
+            <div key={item.name} className="space-y-1">
+              <div className="inline-flex items-center gap-2">
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: GOTONG_ROYONG_COLORS[idx % GOTONG_ROYONG_COLORS.length] }}
+                />
+                <span className="text-2xl font-extrabold text-[#1C2B24] tabular-nums">{item.count}</span>
+              </div>
+              <div className="text-xs text-[#55685E] leading-snug">{item.name}</div>
             </div>
           ))}
         </div>

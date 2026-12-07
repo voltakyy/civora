@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, List, Map as MapIcon, MapPin, PlusCircle, Search, ThumbsUp } from "lucide-react";
+import { ArrowRight, List, Map as MapIcon, MapPin, Search, ThumbsUp } from "lucide-react";
 import { PublicNavbar } from "@/components/civora/PublicNavbar";
 import { Footer } from "@/components/civora/Footer";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
@@ -10,15 +10,26 @@ import {
   ActionabilityBadge,
   Button,
   EmptyState,
+  KineticLink,
   SimulationBadge,
   SimulationBanner,
   StatusBadge,
+  StudioSectionHead,
   UrgencyBadge,
 } from "@/components/ui/primitives";
+import { CountUpValue, MaskedHeadline, RevealStage } from "@/components/ui/motion";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { Category, Region, Report } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
+
+const STATUS_CHIPS = [
+  { value: "", label: "Semua Status" },
+  { value: "verified", label: "Terverifikasi" },
+  { value: "in_progress", label: "Dalam Penanganan" },
+  { value: "forwarded_to_authority", label: "Diteruskan" },
+  { value: "resolved", label: "Selesai" },
+];
 
 export default function IssuesPage() {
   const { user } = useAuth();
@@ -32,6 +43,7 @@ export default function IssuesPage() {
   const [categoryId, setCategoryId] = useState("");
   const [regionId, setRegionId] = useState("");
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
+  const [hoveredReportId, setHoveredReportId] = useState<string | null>(null);
 
   const loadReports = useCallback(async () => {
     setLoading(true);
@@ -86,7 +98,7 @@ export default function IssuesPage() {
         )
       );
     } catch {
-      // ignore
+      // ignore network interruptions
     }
   };
 
@@ -101,83 +113,155 @@ export default function IssuesPage() {
     href: `/issues/${r.id}`,
   }));
 
+  const resolvedCount = reports.filter((r) => r.status === "resolved").length;
+  const activeActionCount = reports.filter(
+    (r) => r.actionability === "community_solvable" || r.actionability === "hybrid"
+  ).length;
+  const resolvedRatio = reports.length > 0 ? Math.round((resolvedCount / reports.length) * 100) : 0;
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F2]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
       <PublicNavbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167D83]">
-              Module 1 · CIVORA Report
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#153B50]">
-              Peta &amp; Daftar Permasalahan Publik
-            </h1>
-            <p className="text-sm text-[#586970] max-w-2xl">
-              Pantau setiap laporan warga secara terbuka, beri dukungan konfirmasi di lapangan, dan
-              ikuti progres hingga tuntas.
+      <main
+        id="main-content"
+        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+      >
+        <StudioSectionHead
+          index="M1"
+          label="CIVORA Report · Peta & Daftar Isu"
+          meta={`${reports.length} Laporan Tampil`}
+        />
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <MaskedHeadline
+              immediate
+              text="Peta & Ruang Pantau Laporan Publik"
+              as="h1"
+              className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
+            />
+            <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
+              Pantau seluruh laporan warga secara terbuka di atas daftar ledger tanpa sekat, beri
+              dukungan konfirmasi di lapangan, dan lacak titik koordinatnya langsung pada peta.
             </p>
           </div>
-          <Link href="/dashboard/reports/new" className="shrink-0">
-            <Button variant="primary">
-              <PlusCircle className="w-4 h-4" />
-              Buat Laporan Baru
-            </Button>
-          </Link>
+          <KineticLink href="/dashboard/reports/new" label="Buat Laporan Baru" tone="primary" size="lg" />
         </div>
+
+        {/* Chamfered Dark Telemetry Spectrum Bar */}
+        <RevealStage variant="curtain">
+          <div className="shape-chamfer bg-[#1C2B24] text-[#FAF8F3] px-6 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex flex-wrap items-center gap-8 tabular-nums">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
+                  Ditampilkan
+                </div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                  <CountUpValue value={reports.length} />
+                </div>
+              </div>
+              <div className="h-8 w-px bg-white/15" aria-hidden="true" />
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
+                  Peluang Komunitas
+                </div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#F28C38]">
+                  <CountUpValue value={activeActionCount} />
+                </div>
+              </div>
+              <div className="h-8 w-px bg-white/15" aria-hidden="true" />
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
+                  Tuntas
+                </div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                  <CountUpValue value={resolvedCount} />
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:w-72 space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[#D8E6DD] tabular-nums">
+                <span>Rasio Penuntasan Tampil</span>
+                <span className="font-bold text-[#F28C38]">{resolvedRatio}%</span>
+              </div>
+              <div className="h-2 rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[#F28C38] transition-all duration-700"
+                  style={{ width: `${Math.max(4, resolvedRatio)}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </RevealStage>
 
         <SimulationBanner compact />
 
-        {/* Filter Bar */}
-        <div className="civic-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div className="relative lg:col-span-2">
-            <Search className="w-4 h-4 text-[#7B8B92] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari judul, kode CVR-2027, atau alamat..."
-              className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E2E9E6] bg-white text-sm text-[#172D38] focus:outline-2 focus:outline-[#167D83]"
-            />
+        {/* Unboxed Airy Hairline Filter Toolbar */}
+        <div className="py-5 border-y border-[#DCE4DB] space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="relative lg:col-span-2">
+              <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Cari laporan publik"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Cari judul, kode CVR-2027, atau patokan alamat..."
+                className="w-full h-11 pl-10 pr-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E]"
+              />
+            </div>
+
+            <select
+              aria-label="Filter kategori laporan"
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+              className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+            >
+              <option value="">Semua Kategori</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Filter wilayah"
+              value={regionId}
+              onChange={(e) => setRegionId(e.target.value)}
+              className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+            >
+              <option value="">Semua Wilayah</option>
+              {regions.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
           </div>
-          <select
-            value={categoryId}
-            onChange={(e) => setCategoryId(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm text-[#172D38]"
-          >
-            <option value="">Semua Kategori</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={regionId}
-            onChange={(e) => setRegionId(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm text-[#172D38]"
-          >
-            <option value="">Semua Wilayah</option>
-            {regions.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm text-[#172D38]"
-          >
-            <option value="">Semua Status</option>
-            <option value="submitted">Dikirim</option>
-            <option value="under_review">Sedang Ditinjau</option>
-            <option value="verified">Terverifikasi</option>
-            <option value="forwarded_to_authority">Diteruskan ke Instansi</option>
-            <option value="in_progress">Dalam Penanganan</option>
-            <option value="resolved">Selesai</option>
-          </select>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Filter cepat status laporan">
+            {STATUS_CHIPS.map((chip) => {
+              const active = status === chip.value;
+              return (
+                <button
+                  key={chip.label}
+                  type="button"
+                  onClick={() => setStatus(chip.value)}
+                  aria-pressed={active}
+                  className={`shape-diagonal-tab min-h-9 px-4 text-xs font-semibold transition-all ${
+                    active
+                      ? "bg-[#1C2B24] text-[#F28C38] font-bold"
+                      : "bg-white text-[#43544B] hover:bg-[#E9F5EE] hover:text-[#1C2B24]"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Mobile View Switcher */}
@@ -185,122 +269,154 @@ export default function IssuesPage() {
           <Button
             variant={mobileView === "list" ? "secondary" : "outline"}
             size="sm"
-            className="flex-1"
+            className="flex-1 rounded-full"
             onClick={() => setMobileView("list")}
           >
-            <List className="w-4 h-4" />
+            <List className="w-4 h-4" aria-hidden="true" />
             Daftar ({reports.length})
           </Button>
           <Button
             variant={mobileView === "map" ? "secondary" : "outline"}
             size="sm"
-            className="flex-1"
+            className="flex-1 rounded-full"
             onClick={() => setMobileView("map")}
           >
-            <MapIcon className="w-4 h-4" />
+            <MapIcon className="w-4 h-4" aria-hidden="true" />
             Peta Sebaran
           </Button>
         </div>
 
-        {/* Split Feed + Map */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Unboxed Ruled Editorial Ledger + Sticky Leaf-Framed Map Observatory */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div
-            className={`lg:col-span-7 space-y-4 ${
+            className={`lg:col-span-7 ${
               mobileView === "map" ? "hidden lg:block" : "block"
             }`}
           >
             {loading ? (
-              <div className="civic-card p-8 text-center text-sm text-[#586970]">
+              <div className="py-12 text-center text-sm text-[#55685E]">
                 Memuat laporan publik...
               </div>
             ) : reports.length === 0 ? (
               <EmptyState
                 title="Tidak ada laporan sesuai filter"
-                description="Coba ubah filter pencarian atau jadilah yang pertama melaporkan isu di lokasi ini."
+                description="Coba ubah filter pencarian atau laporkan masalah baru di lokasi sekitar Anda."
+                action={<KineticLink href="/dashboard/reports/new" label="Laporkan Masalah" tone="primary" />}
               />
             ) : (
-              reports.map((rep) => (
-                <article key={rep.id} className="civic-card civic-card-hover p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold text-[#167D83] tabular-nums">
-                        {rep.tracking_code}
-                      </span>
-                      <StatusBadge status={rep.status} />
-                      <ActionabilityBadge actionability={rep.actionability} />
-                      <SimulationBadge isSimulated={rep.is_simulated} />
-                    </div>
-                    <UrgencyBadge urgency={rep.urgency} />
-                  </div>
+              <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+                {reports.map((rep, idx) => {
+                  const isHighlighted = hoveredReportId === rep.id;
+                  return (
+                    <li
+                      key={rep.id}
+                      data-active={isHighlighted ? "true" : "false"}
+                      onMouseEnter={() => setHoveredReportId(rep.id)}
+                      onMouseLeave={() => setHoveredReportId(null)}
+                      className="civic-ruled-row py-6 px-3 sm:px-5 transition-all"
+                    >
+                      <RevealStage variant="slide-up" delayMs={Math.min(idx * 45, 240)}>
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-3 py-0.5 text-xs font-bold tabular-nums">
+                                {rep.tracking_code}
+                              </span>
+                              <StatusBadge status={rep.status} />
+                              <ActionabilityBadge actionability={rep.actionability} />
+                              <SimulationBadge isSimulated={rep.is_simulated} />
+                            </div>
+                            <UrgencyBadge urgency={rep.urgency} />
+                          </div>
 
-                  <Link href={`/issues/${rep.id}`} className="block group">
-                    <h2 className="text-lg font-bold text-[#172D38] group-hover:text-[#167D83] transition-colors">
-                      {rep.title}
-                    </h2>
-                    <p className="text-sm text-[#586970] mt-1 line-clamp-2 leading-relaxed">
-                      {rep.description}
-                    </p>
-                  </Link>
+                          <Link href={`/issues/${rep.id}`} className="block group space-y-1.5">
+                            <h2 className="text-lg sm:text-xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
+                              {rep.title}
+                            </h2>
+                            <p className="text-sm text-[#43544B] line-clamp-2 leading-relaxed">
+                              {rep.description}
+                            </p>
+                          </Link>
 
-                  {rep.media && rep.media.length > 0 && (
-                    <div className="flex gap-2 overflow-x-auto pt-1">
-                      {rep.media.slice(0, 3).map((m) => (
-                        <img
-                          key={m.id}
-                          src={m.file_url}
-                          alt={m.caption || rep.title}
-                          className="w-28 h-20 rounded-lg object-cover border border-[#E2E9E6] shrink-0"
-                        />
-                      ))}
-                    </div>
-                  )}
+                          {rep.media && rep.media.length > 0 && (
+                            <div className="flex gap-2.5 overflow-x-auto pt-1">
+                              {rep.media.slice(0, 3).map((m) => (
+                                <img
+                                  key={m.id}
+                                  src={m.file_url}
+                                  alt={m.caption || rep.title}
+                                  width={120}
+                                  height={84}
+                                  className="shape-leaf w-32 h-22 object-cover border border-[#DCE4DB] shrink-0 transition-transform duration-300 hover:scale-[1.04]"
+                                />
+                              ))}
+                            </div>
+                          )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2E9E6] text-xs text-[#586970]">
-                    <div className="flex flex-wrap items-center gap-3 min-w-0">
-                      <span className="inline-flex items-center gap-1 truncate max-w-[260px]">
-                        <MapPin className="w-3.5 h-3.5 text-[#167D83] shrink-0" />
-                        {rep.address_text}
-                      </span>
-                      <span className="tabular-nums">{formatDate(rep.created_at)}</span>
-                    </div>
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-[#55685E]">
+                            <div className="flex flex-wrap items-center gap-3 min-w-0">
+                              <span className="inline-flex items-center gap-1.5 truncate max-w-[260px]">
+                                <MapPin className="w-3.5 h-3.5 text-[#F28C38] shrink-0" aria-hidden="true" />
+                                <span className="truncate">{rep.address_text}</span>
+                              </span>
+                              <span className="tabular-nums">{formatDate(rep.created_at)}</span>
+                            </div>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handleToggleSupport(rep.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-semibold tabular-nums transition-colors cursor-pointer ${
-                          rep.user_supported
-                            ? "bg-[#E8F4F1] border-[#167D83] text-[#153B50]"
-                            : "bg-white border-[#E2E9E6] text-[#586970] hover:border-[#167D83]"
-                        }`}
-                      >
-                        <ThumbsUp className="w-3.5 h-3.5" />
-                        {rep.support_count}
-                      </button>
-                      <Link href={`/issues/${rep.id}`}>
-                        <Button variant="ghost" size="sm">
-                          Detail <ArrowRight className="w-3.5 h-3.5" />
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))
+                            <div className="flex items-center gap-3">
+                              <button
+                                type="button"
+                                onClick={() => handleToggleSupport(rep.id)}
+                                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 min-h-9 text-xs font-semibold tabular-nums transition-all ${
+                                  rep.user_supported
+                                    ? "bg-[#CDE7D8] border-[#1F6F54] text-[#1C2B24] scale-105"
+                                    : "bg-white border-[#DCE4DB] text-[#43544B] hover:border-[#1F6F54]"
+                                }`}
+                              >
+                                <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                                <span>{rep.support_count}</span>
+                              </button>
+                              <Link
+                                href={`/issues/${rep.id}`}
+                                className="civic-studio-link gap-1 text-xs font-bold text-[#1C2B24] min-h-9"
+                              >
+                                <span>Detail Audit</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </RevealStage>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </div>
 
-          <div
-            className={`lg:col-span-5 lg:sticky lg:top-20 ${
+          <aside
+            className={`lg:col-span-5 lg:sticky lg:top-24 ${
               mobileView === "list" ? "hidden lg:block" : "block"
             }`}
           >
-            <div className="civic-card p-3 space-y-2.5">
-              <div className="px-1 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#172D38]">Peta Sebaran Titik Laporan</h3>
-                <span className="text-xs text-[#586970] tabular-nums">{markers.length} titik</span>
+            <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 space-y-4 shadow-[0_26px_60px_-28px_rgba(28,43,36,0.42)]">
+              <div className="px-1 flex items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-bold text-white">Peta Sebaran Titik Masalah</h2>
+                  <p className="text-xs text-[#CDE7D8]">
+                    {hoveredReportId
+                      ? `Menyorot ${reports.find((r) => r.id === hoveredReportId)?.tracking_code || "laporan"}`
+                      : "Klik pin untuk membuka audit laporan."}
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#F28C38] text-[#1C2B24] px-3 py-1 text-xs font-bold tabular-nums">
+                  {markers.length} titik
+                </span>
               </div>
-              <CivicMap markers={markers} heightClass="h-[520px]" />
+              <div className="shape-chamfer overflow-hidden bg-white">
+                <CivicMap markers={markers} heightClass="h-[530px]" />
+              </div>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
 

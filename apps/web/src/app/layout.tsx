@@ -11,7 +11,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 
 export const metadata: Metadata = {
-  title: "CIVORA — Connected Civic Ecosystem",
+  title: "CIVORA: Connected Civic Ecosystem",
   description:
     "Ekosistem kolaborasi sipil yang menghubungkan warga, pemerintah, komunitas, dan relawan dari laporan hingga aksi nyata yang terukur.",
 };
@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="min-h-screen antialiased selection:bg-[#70B7A5]/35 selection:text-[#172D38]">
+      <body className="min-h-screen antialiased">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

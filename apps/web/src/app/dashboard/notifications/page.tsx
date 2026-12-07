@@ -35,8 +35,8 @@ export default function NotificationsPage() {
       subtitle="Pembaruan status laporan, peluang Action Network, dan verifikasi organisasi."
       actions={
         items.some((i) => !i.read_at) && (
-          <Button size="sm" variant="outline" onClick={() => markRead("all")}>
-            <CheckCheck className="w-4 h-4" />
+          <Button size="sm" variant="outline" onClick={() => markRead("all")} className="rounded-full">
+            <CheckCheck className="w-4 h-4" aria-hidden="true" />
             Tandai Semua Dibaca
           </Button>
         )
@@ -44,28 +44,34 @@ export default function NotificationsPage() {
     >
       {items.length === 0 ? (
         <EmptyState
-          icon={<Bell className="w-5 h-5" />}
+          icon={<Bell className="w-5 h-5" aria-hidden="true" />}
           title="Belum ada notifikasi"
           description="Aktivitas terbaru terkait laporan dan kegiatan Anda akan muncul di sini."
         />
       ) : (
-        <div className="space-y-3">
+        <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
           {items.map((n) => {
             const unread = !n.read_at;
             return (
-              <div
+              <li
                 key={n.id}
-                className={`civic-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  unread ? "border-[#167D83] bg-[#E8F4F1]/40" : ""
+                data-active={unread ? "true" : "false"}
+                className={`civic-ruled-row py-5 px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
+                  unread ? "bg-[#E9F5EE]/50" : ""
                 }`}
               >
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    {unread && <span className="w-2 h-2 rounded-full bg-[#167D83]" />}
-                    <h3 className="text-sm font-bold text-[#172D38]">{n.title}</h3>
+                  <div className="flex items-center gap-2.5">
+                    {unread && (
+                      <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                        <span className="civic-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#F28C38]" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F28C38]" />
+                      </span>
+                    )}
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#1C2B24]">{n.title}</h2>
                   </div>
-                  <p className="text-xs text-[#586970]">{n.body}</p>
-                  <div className="text-[11px] text-[#7B8B92] tabular-nums">
+                  <p className="text-xs sm:text-sm text-[#43544B]">{n.body}</p>
+                  <div className="text-xs text-[#55685E] tabular-nums">
                     {formatDateTime(n.created_at)}
                   </div>
                 </div>
@@ -73,21 +79,26 @@ export default function NotificationsPage() {
                 <div className="flex items-center gap-2 shrink-0">
                   {n.reference_type === "report" && n.reference_id && (
                     <Link href={`/issues/${n.reference_id}`}>
-                      <Button size="sm" variant="outline">
+                      <Button size="sm" variant="outline" className="rounded-full">
                         Buka Laporan
                       </Button>
                     </Link>
                   )}
                   {unread && (
-                    <Button size="sm" variant="ghost" onClick={() => markRead(n.id)}>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => markRead(n.id)}
+                      className="rounded-full"
+                    >
                       Tandai Dibaca
                     </Button>
                   )}
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </DashboardShell>
   );

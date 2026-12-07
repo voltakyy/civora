@@ -2,10 +2,27 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Info, MapPin, Megaphone, MessageSquare, PlusCircle, Search, Send, ShieldCheck, ThumbsUp } from "lucide-react";
+import {
+  ChevronDown,
+  Info,
+  MapPin,
+  Megaphone,
+  MessageSquare,
+  Search,
+  Send,
+  ShieldCheck,
+  ThumbsUp,
+} from "lucide-react";
 import { PublicNavbar } from "@/components/civora/PublicNavbar";
 import { Footer } from "@/components/civora/Footer";
-import { Button, EmptyState, SimulationBadge } from "@/components/ui/primitives";
+import {
+  Button,
+  EmptyState,
+  KineticLink,
+  SimulationBadge,
+  StudioSectionHead,
+} from "@/components/ui/primitives";
+import { CountUpValue, MaskedHeadline, RevealStage } from "@/components/ui/motion";
 import { Modal } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatDateTime, PROPOSAL_STATUS_LABELS } from "@/lib/format";
@@ -18,6 +35,7 @@ export default function VoicePage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<{
     proposal: Proposal;
     comments: ProposalComment[];
@@ -95,56 +113,66 @@ export default function VoicePage() {
     await loadProposals();
   };
 
+  const sorted = [...proposals].sort((a, b) => b.support_count - a.support_count);
+  const featured = sorted[0] || null;
+  const rest = sorted.slice(1);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F2]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
       <PublicNavbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167D83]">
-              Module 2 · CIVORA Voice
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#153B50]">
-              Aspirasi &amp; Usulan Pembangunan Partisipatif
-            </h1>
-            <p className="text-sm text-[#586970] max-w-2xl">
-              Warga mengusulkan solusi pembangunan wilayah, memberi dukungan, dan berdiskusi secara
-              konstruktif bersama komunitas serta instansi mitra.
+      <main
+        id="main-content"
+        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+      >
+        <StudioSectionHead
+          index="M2"
+          label="CIVORA Voice · Musyawarah Digital"
+          meta={`${proposals.length} Usulan Warga`}
+        />
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <MaskedHeadline
+              immediate
+              text="Aspirasi & Usulan Pembangunan Warga"
+              as="h1"
+              className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
+            />
+            <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
+              Lembar aspirasi terbuka berperingkat: dukung gagasan paling mendesak atau bentangkan
+              rincian solusi tanpa hambatan.
             </p>
           </div>
-          <Link href="/dashboard/voice">
-            <Button variant="primary">
-              <PlusCircle className="w-4 h-4" />
-              Ajukan Usulan
-            </Button>
-          </Link>
+          <KineticLink href="/dashboard/voice" label="Ajukan Usulan Baru" tone="primary" size="lg" />
         </div>
 
-        <div className="rounded-xl border border-[#247BA0]/30 bg-[#EBF4F8] px-4 py-3 text-xs sm:text-sm text-[#172D38] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#247BA0] shrink-0 mt-0.5" />
+        <div className="shape-leaf-flip border border-[#1D5B6B]/25 bg-[#EAF3F5] px-5 py-3.5 text-xs sm:text-sm text-[#1C2B24] flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-[#1D5B6B] shrink-0 mt-0.5" aria-hidden="true" />
           <p>
             <strong>Catatan Tata Kelola:</strong> Dukungan warga di CIVORA Voice berfungsi sebagai
-            masukan partisipatif untuk peninjauan program/mitra, bukan keputusan otomatis mengenai
+            masukan partisipatif untuk peninjauan program mitra, bukan keputusan otomatis atas
             alokasi anggaran pemerintah.
           </p>
         </div>
 
-        <div className="civic-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="py-4 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative sm:col-span-2">
-            <Search className="w-4 h-4 text-[#7B8B92] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
-              type="text"
+              type="search"
+              aria-label="Cari usulan warga"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari usulan warga..."
-              className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E2E9E6] bg-white text-sm"
+              placeholder="Cari gagasan atau usulan warga..."
+              className="w-full h-11 pl-10 pr-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
             />
           </div>
           <select
+            aria-label="Filter kategori usulan"
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-[#E2E9E6] bg-white text-sm"
+            className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
           >
             <option value="">Semua Kategori Usulan</option>
             {categories.map((c) => (
@@ -157,66 +185,178 @@ export default function VoicePage() {
 
         {proposals.length === 0 ? (
           <EmptyState
-            icon={<Megaphone className="w-5 h-5" />}
+            icon={<Megaphone className="w-5 h-5" aria-hidden="true" />}
             title="Belum ada usulan yang cocok"
             description="Jadilah warga pertama yang menyampaikan usulan perbaikan lingkungan Anda."
+            action={<KineticLink href="/dashboard/voice" label="Tulis Usulan" tone="primary" />}
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {proposals.map((p) => (
-              <article key={p.id} className="civic-card civic-card-hover p-6 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#E8F4F1] text-[#153B50] px-2.5 py-0.5 text-xs font-semibold">
-                        {p.category?.name}
+          <div className="space-y-10">
+            {/* #01 Spotlight Proposal inside Soft Sage Arch-Top Showcase */}
+            {featured && (
+              <RevealStage variant="arch-unfold">
+                <article className="shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-8 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="shape-diagonal-tab bg-[#F28C38] text-[#1C2B24] px-3 py-0.5 text-xs font-extrabold">
+                        Prioritas #01 Dukungan Tertinggi
                       </span>
-                      <SimulationBadge isSimulated={p.is_simulated} />
+                      <span className="rounded-full bg-white text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
+                        {featured.category?.name || "Usulan Warga"}
+                      </span>
+                      <SimulationBadge isSimulated={featured.is_simulated} />
                     </div>
-                    <span className="rounded-full border border-[#E2E9E6] bg-[#F9FAF8] px-2.5 py-0.5 text-xs font-medium text-[#586970]">
-                      {PROPOSAL_STATUS_LABELS[p.status] || p.status}
-                    </span>
+                    <button type="button" onClick={() => openDetail(featured.id)} className="text-left group block">
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors">
+                        {featured.title}
+                      </h2>
+                    </button>
+                    <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
+                      {featured.proposed_solution}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                        {featured.address_text || featured.region?.name}
+                      </span>
+                      <span>Oleh {featured.author?.full_name || "Warga"}</span>
+                      <span className="tabular-nums">{formatDate(featured.created_at)}</span>
+                    </div>
                   </div>
 
-                  <button
-                    onClick={() => openDetail(p.id)}
-                    className="text-left block w-full cursor-pointer"
-                  >
-                    <h2 className="text-lg font-bold text-[#172D38] hover:text-[#167D83] transition-colors">
-                      {p.title}
-                    </h2>
-                  </button>
-
-                  <p className="text-sm text-[#586970] line-clamp-2">{p.proposed_solution}</p>
-
-                  <div className="text-xs text-[#586970] flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#167D83]" />
-                      {p.address_text || p.region?.name}
-                    </span>
-                    <span>Oleh {p.author?.full_name || "Warga"}</span>
-                    <span className="tabular-nums">{formatDate(p.created_at)}</span>
+                  <div className="lg:col-span-4 shape-leaf bg-[#1C2B24] text-white p-6 space-y-4">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#CDE7D8]">
+                        Suara Warga
+                      </span>
+                      <span className="text-xs font-semibold text-[#F28C38]">
+                        {PROPOSAL_STATUS_LABELS[featured.status] || featured.status}
+                      </span>
+                    </div>
+                    <div className="text-4xl font-extrabold text-white tabular-nums">
+                      <CountUpValue value={featured.support_count} />
+                      <span className="text-sm font-medium text-[#CDE7D8] ml-2">dukungan</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        size="sm"
+                        variant={featured.user_voted ? "accent" : "primary"}
+                        onClick={() => handleVote(featured.id)}
+                        className="rounded-full flex-1"
+                      >
+                        <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        {featured.user_voted ? "Didukung" : "Beri Dukungan"}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => openDetail(featured.id)}
+                        className="rounded-full"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                        {featured.comment_count ?? 0}
+                      </Button>
+                    </div>
                   </div>
-                </div>
+                </article>
+              </RevealStage>
+            )}
 
-                <div className="pt-3 border-t border-[#E2E9E6] flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <Button
-                      size="sm"
-                      variant={p.user_voted ? "secondary" : "outline"}
-                      onClick={() => handleVote(p.id)}
-                    >
-                      <ThumbsUp className="w-3.5 h-3.5" />
-                      <span className="tabular-nums">{p.support_count}</span> Dukungan
-                    </Button>
-                    <Button size="sm" variant="ghost" onClick={() => openDetail(p.id)}>
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      Diskusi ({p.comment_count ?? 0})
-                    </Button>
-                  </div>
-                </div>
-              </article>
-            ))}
+            {/* #02+ Unboxed Ranked Broadsheet Strips with Smooth Inline Accordion */}
+            {rest.length > 0 && (
+              <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+                {rest.map((p, idx) => {
+                  const isExpanded = expandedId === p.id;
+                  return (
+                    <li key={p.id} className="civic-ruled-row py-6 px-3 sm:px-5 transition-all">
+                      <RevealStage variant="slide-up" delayMs={idx * 65}>
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                          <div className="lg:col-span-8 space-y-2">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <span className="text-lg font-extrabold text-[#1F6F54] tabular-nums">
+                                #{String(idx + 2).padStart(2, "0")}
+                              </span>
+                              <span className="rounded-full bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
+                                {p.category?.name || "Usulan Warga"}
+                              </span>
+                              <span className="rounded-full border border-[#DCE4DB] bg-white px-3 py-0.5 text-xs font-semibold text-[#43544B]">
+                                {PROPOSAL_STATUS_LABELS[p.status] || p.status}
+                              </span>
+                              <SimulationBadge isSimulated={p.is_simulated} />
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => openDetail(p.id)}
+                              className="text-left block group"
+                            >
+                              <h2 className="text-xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
+                                {p.title}
+                              </h2>
+                            </button>
+
+                            <div className="text-xs text-[#55685E] flex flex-wrap items-center gap-4">
+                              <span className="inline-flex items-center gap-1.5">
+                                <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                                {p.address_text || p.region?.name}
+                              </span>
+                              <span>Oleh {p.author?.full_name || "Warga"}</span>
+                              <span className="tabular-nums">{formatDate(p.created_at)}</span>
+                            </div>
+
+                            <div className="shape-accord-panel" data-open={isExpanded ? "true" : "false"}>
+                              <div className="shape-accord-inner pt-3 space-y-2 text-sm text-[#43544B]">
+                                <p>
+                                  <strong className="text-[#1C2B24]">Solusi:</strong> {p.proposed_solution}
+                                </p>
+                                <p>
+                                  <strong className="text-[#1F6F54]">Dampak:</strong> {p.expected_impact}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant={p.user_voted ? "secondary" : "outline"}
+                              onClick={() => handleVote(p.id)}
+                              className="rounded-full"
+                            >
+                              <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span className="tabular-nums">{p.support_count}</span>
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setExpandedId(isExpanded ? null : p.id)}
+                              className="rounded-full"
+                            >
+                              <span>{isExpanded ? "Tutup Ringkasan" : "Ringkasan"}</span>
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                                  isExpanded ? "rotate-180" : ""
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="primary"
+                              onClick={() => openDetail(p.id)}
+                              className="rounded-full"
+                            >
+                              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                              Diskusi ({p.comment_count ?? 0})
+                            </Button>
+                          </div>
+                        </div>
+                      </RevealStage>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         )}
       </main>
@@ -224,7 +364,7 @@ export default function VoicePage() {
       <Modal
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
-        title={selected?.proposal.title || ""}
+        title={selected?.proposal.title || "Detail Usulan"}
         subtitle={`${selected?.proposal.region?.name || ""} · Status: ${
           PROPOSAL_STATUS_LABELS[selected?.proposal.status || ""] || ""
         }`}
@@ -232,89 +372,95 @@ export default function VoicePage() {
       >
         {selected && (
           <div className="space-y-5">
-            <div className="space-y-3 text-sm text-[#172D38]">
+            <div className="space-y-3.5 text-sm text-[#1C2B24]">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#586970]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#55685E]">
                   Latar Belakang Masalah
                 </div>
-                <p className="mt-1 text-[#586970]">{selected.proposal.problem_context}</p>
+                <p className="mt-1 text-[#43544B] leading-relaxed">{selected.proposal.problem_context}</p>
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#167D83]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#1F6F54]">
                   Solusi yang Diusulkan
                 </div>
-                <p className="mt-1">{selected.proposal.proposed_solution}</p>
+                <p className="mt-1 leading-relaxed">{selected.proposal.proposed_solution}</p>
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#27845B]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#9A4F0C]">
                   Dampak yang Diharapkan
                 </div>
-                <p className="mt-1 text-[#586970]">{selected.proposal.expected_impact}</p>
+                <p className="mt-1 text-[#43544B] leading-relaxed">{selected.proposal.expected_impact}</p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between py-3 border-y border-[#E2E9E6]">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-3.5 border-y border-[#DCE4DB]">
               <Button
                 size="sm"
                 variant={selected.user_voted ? "secondary" : "primary"}
                 onClick={() => handleVote(selected.proposal.id)}
+                className="rounded-full"
               >
-                <ThumbsUp className="w-4 h-4" />
+                <ThumbsUp className="w-4 h-4" aria-hidden="true" />
                 {selected.user_voted ? "Anda Mendukung" : "Dukung Usulan"} (
                 {selected.proposal.support_count})
               </Button>
-              <span className="text-xs text-[#7B8B92]">
-                Diusulkan oleh {selected.proposal.author?.full_name}
+              <span className="text-xs text-[#55685E]">
+                Diusulkan oleh {selected.proposal.author?.full_name || "Warga"}
               </span>
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-sm font-bold text-[#172D38]">
+              <h3 className="text-sm font-bold text-[#1C2B24]">
                 Diskusi &amp; Tanggapan ({selected.comments.length})
-              </h4>
+              </h3>
               {selected.comments.map((cm) => (
                 <div
                   key={cm.id}
-                  className={`rounded-xl border p-3.5 text-sm space-y-1 ${
+                  className={`rounded-2xl border p-3.5 text-sm space-y-1 ${
                     cm.is_official_response
-                      ? "bg-[#E8F4F1] border-[#167D83]/45"
-                      : "bg-[#F9FAF8] border-[#E2E9E6]"
+                      ? "bg-[#E9F5EE] border-[#1F6F54]/30"
+                      : "bg-[#FAF8F3] border-[#DCE4DB]"
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#172D38] inline-flex items-center gap-1.5">
-                      {cm.user?.full_name}
+                    <span className="font-bold text-[#1C2B24] inline-flex items-center gap-1.5">
+                      {cm.user?.full_name || "Warga"}
                       {cm.is_official_response && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#153B50] text-white px-2 py-0.5 text-[10px]">
-                          <ShieldCheck className="w-3 h-3 text-[#70B7A5]" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1C2B24] text-white px-2.5 py-0.5 text-[10px]">
+                          <ShieldCheck className="w-3 h-3 text-[#F28C38]" aria-hidden="true" />
                           Tanggapan Mitra
                         </span>
                       )}
                     </span>
-                    <span className="text-[#7B8B92] tabular-nums">
+                    <span className="text-[#55685E] tabular-nums">
                       {formatDateTime(cm.created_at)}
                     </span>
                   </div>
-                  <p className="text-[#172D38]">{cm.body}</p>
+                  <p className="text-[#1C2B24]">{cm.body}</p>
                 </div>
               ))}
 
               {user ? (
                 <form onSubmit={handleComment} className="flex gap-2 pt-2">
+                  <label htmlFor="voice-comment" className="visually-hidden">
+                    Tulis masukan atau pertanyaan
+                  </label>
                   <input
+                    id="voice-comment"
                     type="text"
                     value={commentBody}
                     onChange={(e) => setCommentBody(e.target.value)}
                     placeholder="Tulis masukan atau pertanyaan..."
-                    className="flex-1 h-10 px-3 rounded-xl border border-[#E2E9E6] text-sm"
+                    className="flex-1 h-11 px-4 rounded-full border border-[#DCE4DB] bg-[#FAF8F3] text-sm focus:bg-white"
                   />
-                  <Button type="submit" size="md" disabled={!commentBody.trim()}>
-                    <Send className="w-4 h-4" />
+                  <Button type="submit" size="md" disabled={!commentBody.trim()} className="rounded-full">
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span className="visually-hidden">Kirim masukan</span>
                   </Button>
                 </form>
               ) : (
-                <p className="text-xs text-[#586970]">
-                  <Link href="/login" className="text-[#167D83] font-semibold underline">
+                <p className="text-xs text-[#55685E]">
+                  <Link href="/login" className="text-[#1F6F54] font-bold underline">
                     Masuk
                   </Link>{" "}
                   untuk ikut berdiskusi.
