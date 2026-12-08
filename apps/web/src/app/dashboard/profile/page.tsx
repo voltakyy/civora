@@ -150,7 +150,7 @@ export default function ProfilePage() {
                 <Award className="w-5 h-5 text-[#F28C38]" aria-hidden="true" />
                 <h2 className="text-lg font-extrabold text-white">Paspor Kontribusi Sipil</h2>
               </div>
-              <span className="shape-diagonal-tab bg-[#CDE7D8] px-3.5 py-1 text-xs font-bold text-[#1C2B24]">
+              <span className="shape-dossier-tag bg-[#CDE7D8] pl-3 py-1 text-xs font-bold text-[#1C2B24]">
                 Terverifikasi Sistem
               </span>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 function prefersReducedMotion() {
@@ -18,45 +19,72 @@ export function ScrollProgressRail({
 }) {
   const barRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>(waypoints?.[0]?.id || "");
+  const activeIdRef = useRef<string>(waypoints?.[0]?.id || "");
+  const metricsRef = useRef<{ total: number; vh: number; wpTops: { id: string; top: number }[] }>({
+    total: 1,
+    vh: 800,
+    wpTops: [],
+  });
 
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const doc = document.documentElement;
-      const total = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / total));
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+  const measure = useCallback(() => {
+    const doc = document.documentElement;
+    const vh = window.innerHeight || 800;
+    const total = Math.max(1, doc.scrollHeight - vh);
+    const wpTops = (waypoints || [])
+      .map((wp) => {
+        const el = document.getElementById(wp.id);
+        return el ? { id: wp.id, top: window.scrollY + el.getBoundingClientRect().top } : null;
+      })
+      .filter((item): item is { id: string; top: number } => item !== null);
+    metricsRef.current = { total, vh, wpTops };
+  }, [waypoints]);
+
+  const applyScroll = useCallback((scrollY: number) => {
+    const { total, vh, wpTops } = metricsRef.current;
+    const progress = Math.min(1, Math.max(0, scrollY / total));
+    if (barRef.current) {
+      barRef.current.style.transform = `scale3d(${progress.toFixed(4)}, 1, 1)`;
+    }
+    if (wpTops.length > 0) {
+      const threshold = scrollY + vh * 0.42;
+      let current = wpTops[0].id;
+      for (const wp of wpTops) {
+        if (wp.top <= threshold) current = wp.id;
       }
-      if (waypoints && waypoints.length > 0) {
-        let current = waypoints[0].id;
-        for (const wp of waypoints) {
-          const el = document.getElementById(wp.id);
-          if (el) {
-            const top = el.getBoundingClientRect().top;
-            if (top <= window.innerHeight * 0.42) {
-              current = wp.id;
-            }
-          }
-        }
+      if (current !== activeIdRef.current) {
+        activeIdRef.current = current;
         setActiveId(current);
       }
-    };
+    }
+  }, []);
 
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
+  const lenis = useLenis((l) => {
+    applyScroll(l.scroll);
+  }, [applyScroll]);
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+  useEffect(() => {
+    measure();
+    applyScroll(window.scrollY);
+    const ro = new ResizeObserver(() => {
+      measure();
+      applyScroll(window.scrollY);
+    });
+    ro.observe(document.documentElement);
+    window.addEventListener("resize", measure, { passive: true });
+    if (!lenis) {
+      const onNativeScroll = () => applyScroll(window.scrollY);
+      window.addEventListener("scroll", onNativeScroll, { passive: true });
+      return () => {
+        ro.disconnect();
+        window.removeEventListener("resize", measure);
+        window.removeEventListener("scroll", onNativeScroll);
+      };
+    }
     return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
     };
-  }, [waypoints]);
+  }, [applyScroll, lenis, measure]);
 
   return (
     <>
@@ -74,7 +102,7 @@ export function ScrollProgressRail({
       {waypoints && waypoints.length > 0 ? (
         <nav
           aria-label="Navigasi bagian halaman"
-          className="hidden 2xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-1.5 rounded-full bg-white/92 backdrop-blur-md border border-[#DCE4DB] p-1.5 shadow-sm no-print"
+          className="hidden 2xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-1.5 rounded-full bg-white/98 border border-[#DCE4DB] p-1.5 shadow-sm no-print"
         >
           {waypoints.map((wp, idx) => {
             const active = activeId === wp.id;
@@ -204,24 +232,24 @@ export function RevealStage({
 
     const keyframesByVariant: Record<NonNullable<typeof variant>, Keyframe[]> = {
       "slide-up": [
-        { transform: "translateY(28px)", opacity: 0.18 },
-        { transform: "translateY(0px)", opacity: 1 },
+        { transform: "translate3d(0, 22px, 0)", opacity: 0.18 },
+        { transform: "translate3d(0, 0, 0)", opacity: 1 },
       ],
       curtain: [
-        { clipPath: "inset(18% 0% 0% 0%)", transform: "translateY(20px)", opacity: 0.2 },
-        { clipPath: "inset(0% 0% 0% 0%)", transform: "translateY(0px)", opacity: 1 },
+        { transform: "translate3d(0, 18px, 0)", opacity: 0.2 },
+        { transform: "translate3d(0, 0, 0)", opacity: 1 },
       ],
       "slide-left": [
-        { transform: "translateX(-28px)", opacity: 0.2 },
-        { transform: "translateX(0px)", opacity: 1 },
+        { transform: "translate3d(-22px, 0, 0)", opacity: 0.2 },
+        { transform: "translate3d(0, 0, 0)", opacity: 1 },
       ],
       "slide-right": [
-        { transform: "translateX(28px)", opacity: 0.2 },
-        { transform: "translateX(0px)", opacity: 1 },
+        { transform: "translate3d(22px, 0, 0)", opacity: 0.2 },
+        { transform: "translate3d(0, 0, 0)", opacity: 1 },
       ],
       "arch-unfold": [
-        { transform: "scale(0.95) translateY(18px)", opacity: 0.2 },
-        { transform: "scale(1) translateY(0px)", opacity: 1 },
+        { transform: "scale3d(0.97, 0.97, 1) translate3d(0, 14px, 0)", opacity: 0.2 },
+        { transform: "scale3d(1, 1, 1) translate3d(0, 0, 0)", opacity: 1 },
       ],
     };
 
@@ -230,7 +258,7 @@ export function RevealStage({
         if (entries.some((e) => e.isIntersecting) && !doneRef.current) {
           doneRef.current = true;
           el.animate(keyframesByVariant[variant], {
-            duration: 620,
+            duration: 460,
             delay: delayMs,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "both",
@@ -238,7 +266,7 @@ export function RevealStage({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -267,14 +295,18 @@ export function CountUpValue({
   prefix?: string;
   className?: string;
 }) {
-  const [display, setDisplay] = useState<number>(value);
   const elRef = useRef<HTMLSpanElement>(null);
+  const numRef = useRef<HTMLSpanElement>(null);
   const lastAnimatedValue = useRef<number | null>(null);
+
+  const formatVal = (n: number) =>
+    decimals > 0 ? n.toFixed(decimals) : Math.round(n).toLocaleString("id-ID");
 
   useEffect(() => {
     const el = elRef.current;
-    if (!el || prefersReducedMotion() || value <= 0) {
-      setDisplay(value);
+    const numEl = numRef.current;
+    if (!el || !numEl || prefersReducedMotion() || value <= 0) {
+      if (numEl) numEl.textContent = formatVal(value);
       return;
     }
 
@@ -283,21 +315,21 @@ export function CountUpValue({
 
     const runAnimation = () => {
       if (cancelled || lastAnimatedValue.current === value) {
-        setDisplay(value);
+        numEl.textContent = formatVal(value);
         return;
       }
       lastAnimatedValue.current = value;
       const start = performance.now();
-      const duration = 780;
+      const duration = 640;
       const step = (now: number) => {
         if (cancelled) return;
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3.2);
-        setDisplay(value * eased);
+        numEl.textContent = formatVal(value * eased);
         if (t < 1) {
           rafId = window.requestAnimationFrame(step);
         } else {
-          setDisplay(value);
+          numEl.textContent = formatVal(value);
         }
       };
       rafId = window.requestAnimationFrame(step);
@@ -319,17 +351,12 @@ export function CountUpValue({
       if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [value]);
-
-  const formatted =
-    decimals > 0
-      ? display.toFixed(decimals)
-      : Math.round(display).toLocaleString("id-ID");
+  }, [value, decimals]);
 
   return (
     <span ref={elRef} className={`tabular-nums ${className}`}>
       {prefix}
-      {formatted}
+      <span ref={numRef}>{formatVal(value)}</span>
       {suffix}
     </span>
   );
@@ -362,83 +389,102 @@ export function HorizontalScrollShowcase({
 
   const [activeSlide, setActiveSlide] = useState(0);
   const activeSlideRef = useRef(0);
+  const metricsRef = useRef({ sectionDocTop: 0, scrollable: 1, travel: 0 });
   const count = children.length;
 
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    let raf = 0;
-    let currentX = 0;
-    let currentP = 0;
-    let initialized = false;
-    let lastTime = performance.now();
+  const measure = useCallback(() => {
+    const sec = sectionRef.current;
+    const vp = viewportRef.current;
+    const track = trackRef.current;
+    if (!sec || !vp || !track || window.innerWidth < 1024) return;
     const stickyTop = 72;
+    const sectionDocTop = window.scrollY + sec.getBoundingClientRect().top;
+    const scrollable = Math.max(1, sec.offsetHeight - window.innerHeight + stickyTop);
+    const travel = Math.max(0, track.scrollWidth - vp.clientWidth);
+    metricsRef.current = { sectionDocTop, scrollable, travel };
+  }, []);
 
-    const getTargets = () => {
-      const sec = sectionRef.current;
-      const vp = viewportRef.current;
+  const applyHorizontalPosition = useCallback(
+    (scrollY: number) => {
       const track = trackRef.current;
-      if (!sec || !vp || !track || window.innerWidth < 1024) {
-        return null;
+      if (!track || typeof window === "undefined" || window.innerWidth < 1024 || prefersReducedMotion()) {
+        return;
       }
-      const travel = Math.max(0, track.scrollWidth - vp.clientWidth);
-      const rect = sec.getBoundingClientRect();
-      const scrollable = Math.max(1, sec.offsetHeight - window.innerHeight + stickyTop);
-      const p = Math.min(1, Math.max(0, (stickyTop - rect.top) / scrollable));
-      return { p, x: p * travel };
-    };
+      const stickyTop = 72;
+      const { sectionDocTop, scrollable, travel } = metricsRef.current;
+      const p = Math.min(1, Math.max(0, (scrollY + stickyTop - sectionDocTop) / scrollable));
+      const x = p * travel;
 
-    const renderFrame = (now: number) => {
-      raf = 0;
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      const targets = getTargets();
-      const track = trackRef.current;
-      if (!targets || !track) return;
-
-      if (!initialized) {
-        currentX = targets.x;
-        currentP = targets.p;
-        initialized = true;
-      } else {
-        const alpha = 1 - Math.exp(-11 * dt);
-        currentX += (targets.x - currentX) * alpha;
-        currentP += (targets.p - currentP) * alpha;
-      }
-
-      if (Math.abs(targets.x - currentX) < 0.2) {
-        currentX = targets.x;
-        currentP = targets.p;
-      } else {
-        raf = window.requestAnimationFrame(renderFrame);
-      }
-
-      track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+      track.style.transform = `translate3d(${-x.toFixed(2)}px, 0, 0)`;
       if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${Math.max(0.05, currentP).toFixed(4)})`;
+        progressBarRef.current.style.transform = `scaleX(${Math.max(0.05, p).toFixed(4)})`;
       }
 
-      const idx = Math.min(count - 1, Math.max(0, Math.round(currentP * (count - 1))));
+      const idx = Math.min(count - 1, Math.max(0, Math.round(p * (count - 1))));
       if (idx !== activeSlideRef.current) {
         activeSlideRef.current = idx;
         setActiveSlide(idx);
       }
+    },
+    [count]
+  );
+
+  // Sync directly inside Lenis smooth scroll tick with zero layout reads per frame
+  const lenis = useLenis(
+    (l) => {
+      applyHorizontalPosition(l.scroll);
+    },
+    [applyHorizontalPosition]
+  );
+
+  useEffect(() => {
+    let measureRaf = 0;
+    const scheduleMeasure = () => {
+      if (measureRaf) return;
+      measureRaf = window.requestAnimationFrame(() => {
+        measureRaf = 0;
+        measure();
+        applyHorizontalPosition(lenis ? lenis.scroll : window.scrollY);
+      });
     };
 
-    const wake = () => {
-      lastTime = performance.now();
-      if (!raf) raf = window.requestAnimationFrame(renderFrame);
-    };
+    measure();
+    applyHorizontalPosition(lenis ? lenis.scroll : window.scrollY);
+    const ro = new ResizeObserver(scheduleMeasure);
+    ro.observe(document.body);
+    if (sectionRef.current) ro.observe(sectionRef.current);
+    if (trackRef.current) ro.observe(trackRef.current);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    const t = window.setTimeout(scheduleMeasure, 300);
 
-    wake();
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", wake, { passive: true });
+    if (!lenis) {
+      let raf = 0;
+      const onNativeScroll = () => {
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          applyHorizontalPosition(window.scrollY);
+        });
+      };
+      window.addEventListener("scroll", onNativeScroll, { passive: true });
+      return () => {
+        if (raf) window.cancelAnimationFrame(raf);
+        if (measureRaf) window.cancelAnimationFrame(measureRaf);
+        window.clearTimeout(t);
+        ro.disconnect();
+        window.removeEventListener("resize", scheduleMeasure);
+        window.removeEventListener("scroll", onNativeScroll);
+      };
+    }
+
     return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", wake);
-      window.removeEventListener("resize", wake);
+      if (measureRaf) window.cancelAnimationFrame(measureRaf);
+      window.clearTimeout(t);
+      ro.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
     };
-  }, [count]);
+  }, [applyHorizontalPosition, lenis, measure]);
 
   const jumpToSlide = (targetIdx: number) => {
     const safeIdx = Math.min(count - 1, Math.max(0, targetIdx));
@@ -456,22 +502,30 @@ export function HorizontalScrollShowcase({
       return;
     }
 
-    const sec = sectionRef.current;
-    if (!sec) return;
+    measure();
     const stickyTop = 72;
-    const secTop = window.scrollY + sec.getBoundingClientRect().top;
-    const scrollable = Math.max(0, sec.offsetHeight - window.innerHeight + stickyTop);
+    const { sectionDocTop, scrollable } = metricsRef.current;
     const ratio = count > 1 ? safeIdx / (count - 1) : 0;
-    window.scrollTo({
-      top: secTop - stickyTop + scrollable * ratio,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
+    const targetY = sectionDocTop - stickyTop + scrollable * ratio;
+
+    if (lenis) {
+      lenis.scrollTo(targetY, { duration: 0.65, force: true });
+    } else {
+      window.scrollTo({
+        top: targetY,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    }
   };
 
   const handleHorizontalWheel = (e: React.WheelEvent) => {
     if (window.innerWidth < 1024) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
-      window.scrollBy({ top: e.deltaX, behavior: "auto" });
+      if (lenis) {
+        lenis.scrollTo(lenis.targetScroll + e.deltaX, { immediate: true });
+      } else {
+        window.scrollBy({ top: e.deltaX, behavior: "auto" });
+      }
     }
   };
 
@@ -479,7 +533,7 @@ export function HorizontalScrollShowcase({
     <section
       id={id}
       ref={sectionRef}
-      className="relative bg-[#FAF8F3] lg:h-[315vh]"
+      className="relative bg-[#FAF8F3] lg:h-[215vh]"
       aria-label={title}
     >
       <div className="lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] lg:overflow-hidden flex flex-col justify-between py-6 lg:py-4">
@@ -498,7 +552,7 @@ export function HorizontalScrollShowcase({
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C2B24] text-[#FAF8F3] px-3.5 py-1.5 text-xs font-bold tabular-nums">
+              <span className="shape-dossier-tag inline-flex items-center gap-1.5 bg-[#1C2B24] text-[#FAF8F3] px-3.5 py-1.5 text-xs font-bold tabular-nums">
                 0{activeSlide + 1} / 0{count}
                 <span className="text-[#CDE7D8] font-medium hidden sm:inline">
                   · {slideLabels[activeSlide] || "Panel"}
@@ -510,7 +564,7 @@ export function HorizontalScrollShowcase({
                   onClick={() => jumpToSlide(activeSlide - 1)}
                   disabled={activeSlide === 0}
                   aria-label="Slide sebelumnya"
-                  className="w-9 h-9 rounded-full border border-[#6D8276]/55 bg-white text-[#1C2B24] hover:border-[#1F6F54] hover:bg-[#E9F5EE] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
+                  className="shape-stepped-tab w-9 h-9 bg-white text-[#1C2B24] hover:border-[#1F6F54] hover:bg-[#E9F5EE] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -519,7 +573,7 @@ export function HorizontalScrollShowcase({
                   onClick={() => jumpToSlide(activeSlide + 1)}
                   disabled={activeSlide === count - 1}
                   aria-label="Slide berikutnya"
-                  className="w-9 h-9 rounded-full bg-[#1F6F54] text-white hover:bg-[#175540] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
+                  className="shape-stepped-tab border-transparent w-9 h-9 bg-[#1F6F54] text-white hover:bg-[#175540] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -533,10 +587,10 @@ export function HorizontalScrollShowcase({
                 key={lbl}
                 type="button"
                 onClick={() => jumpToSlide(i)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`shape-stepped-tab px-3.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                   activeSlide === i
-                    ? "bg-[#F28C38] text-[#1C2B24] shadow-xs"
-                    : "bg-white/80 text-[#55685E] hover:text-[#1C2B24] border border-[#DCE4DB]"
+                    ? "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] shadow-xs font-bold"
+                    : "bg-white/85 text-[#55685E] hover:text-[#1C2B24]"
                 }`}
               >
                 0{i + 1} · {lbl}
@@ -553,12 +607,13 @@ export function HorizontalScrollShowcase({
         >
           <div
             ref={trackRef}
-            className="flex items-stretch gap-6 pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-16 will-change-transform"
+            className="flex items-stretch gap-6 pl-[max(2rem,calc((100vw-80rem)/2+2rem))] pr-16 will-change-transform [backface-visibility:hidden]"
           >
             {children.map((slide, idx) => (
               <div
                 key={idx}
                 className="w-[76vw] max-w-[820px] shrink-0"
+                style={{ contain: "layout paint" }}
               >
                 {slide}
               </div>

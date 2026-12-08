@@ -43,24 +43,22 @@ export default function AboutPage() {
 
       <main
         id="main-content"
-        className="flex-1 civic-page-mount max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16"
+        className="flex-1 civic-page-mount max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-11"
       >
-        <section className="space-y-6">
+        <section className="space-y-4">
           <StudioSectionHead
             index="01"
-            label="Manifesto Ekosistem CIVORA"
+            label="Tentang CIVORA"
             meta="Techcomfest 2027"
           />
           <MaskedHeadline
             immediate
             text="Masyarakat Bukan Hanya Penerima Layanan, Melainkan Penggerak Solusi."
             as="h1"
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.06] max-w-4xl"
+            className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.06] max-w-4xl"
           />
-          <p className="text-base sm:text-lg text-[#43544B] leading-relaxed max-w-3xl">
-            CIVORA dirancang untuk Techcomfest 2027 (tema Smart Governance &amp; Public Service)
-            untuk menjembatani kesenjangan antara pelaporan warga, kewenangan pemerintah, dan
-            kapasitas gotong royong komunitas serta kampus.
+          <p className="text-sm sm:text-base text-[#43544B] leading-relaxed max-w-2xl">
+            Satu jalur terpadu yang menghubungkan laporan warga, relawan komunitas, kampus, dan mitra instansi hingga dampak lapangan terbukti.
           </p>
         </section>
 
@@ -124,33 +122,33 @@ export default function AboutPage() {
 
         {/* Open Two-Column Paradigm Contrast (No small boxes inside!) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-y border-[#DCE4DB] py-10">
-          <div className="lg:col-span-5 space-y-4">
-            <span className="shape-diagonal-tab inline-block bg-white border border-[#DCE4DB] px-3.5 py-1 text-xs font-bold text-[#55685E]">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="shape-stepped-tab inline-block bg-white px-3.5 py-1 text-xs font-bold text-[#55685E]">
               Model Lama
             </span>
-            <h2 className="text-2xl font-bold text-[#43544B]">Portal Pengaduan Satu Arah</h2>
-            <ul className="space-y-3 text-sm text-[#55685E] leading-relaxed">
-              <li>Warga mengirim tiket aduan lalu menunggu di luar proses tanpa visibilitas.</li>
-              <li>Seluruh masalah menumpuk di antrean instansi meski sebagian dapat dikerjakan bersama.</li>
-              <li>Komunitas dan mahasiswa kesulitan menemukan titik kebutuhan sosial tervalidasi.</li>
-              <li>Minim dokumentasi perbandingan Before/After jangka panjang.</li>
+            <h2 className="text-2xl font-bold text-[#43544B]">Portal Aduan Satu Arah</h2>
+            <ul className="space-y-2.5 text-sm text-[#55685E] leading-relaxed">
+              <li>Warga melapor lalu menunggu tanpa kejelasan progres.</li>
+              <li>Seluruh aduan menumpuk di satu meja instansi.</li>
+              <li>Komunitas &amp; kampus sulit menemukan titik kebutuhan sosial.</li>
+              <li>Minim bukti perbandingan Before/After lapangan.</li>
             </ul>
           </div>
 
-          <div className="lg:col-span-7 shape-leaf bg-[#E9F5EE] border border-[#1F6F54]/20 p-7 sm:p-9 space-y-5">
-            <span className="shape-diagonal-tab inline-block bg-[#F28C38] px-3.5 py-1 text-xs font-bold text-[#1C2B24]">
-              Inovasi Ekosistem CIVORA
+          <div className="lg:col-span-7 shape-leaf bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-8 space-y-4">
+            <span className="shape-dossier-tag inline-block bg-[#F28C38] pl-3 py-1 text-xs font-bold text-[#1C2B24]">
+              Pendekatan CIVORA
             </span>
-            <h2 className="text-2xl font-extrabold text-[#1C2B24]">Pendekatan CIVORA Action Network</h2>
-            <ul className="space-y-3.5 text-sm sm:text-base text-[#1C2B24]">
+            <h2 className="text-2xl font-extrabold text-[#1C2B24]">Action Network &amp; Audit Terbuka</h2>
+            <ul className="space-y-3 text-sm text-[#1C2B24]">
               {[
-                "Identifikasi masalah berbasis koordinat peta plus deteksi otomatis laporan duplikat 400m.",
-                "Pemilahan jalur transparan: Kewenangan Instansi vs. Aksi Komunitas vs. Kolaborasi Hybrid.",
-                "Komunitas dan kampus terverifikasi menautkan kegiatan relawan langsung ke kode laporan.",
-                "Dokumentasi Before/After serta jejak audit permanen menutup siklus penyelesaian.",
+                "Peta laporan dengan deteksi otomatis duplikat radius 400m.",
+                "Pemilahan jalur: Instansi, Aksi Komunitas, atau Hybrid.",
+                "Komunitas & kampus adopsi laporan jadi kegiatan relawan nyata.",
+                "Dokumentasi Before/After menutup setiap status penyelesaian.",
               ].map((txt) => (
-                <li key={txt} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#1F6F54] shrink-0 mt-0.5" aria-hidden="true" />
+                <li key={txt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#1F6F54] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{txt}</span>
                 </li>
               ))}

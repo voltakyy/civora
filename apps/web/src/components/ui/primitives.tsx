@@ -30,7 +30,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   const base =
-    "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F6F54] disabled:opacity-55 disabled:pointer-events-none";
+    "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shape-stepped-tab border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F6F54] disabled:opacity-55 disabled:pointer-events-none";
   const variants: Record<ButtonVariant, string> = {
     primary: "bg-[#1F6F54] text-white hover:bg-[#175540] shadow-xs",
     secondary: "bg-[#1C2B24] text-white hover:bg-[#2C4137] shadow-xs",
@@ -279,7 +279,7 @@ export function StatusBadge({ status }: { status: ReportStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        "shape-badge-leaf inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         cfg.bg,
         cfg.text
       )}
@@ -300,7 +300,7 @@ export function ActionabilityBadge({ actionability }: { actionability: Actionabi
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        "shape-badge-leaf inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         map[actionability]
       )}
     >
@@ -319,7 +319,7 @@ export function UrgencyBadge({ urgency }: { urgency: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap",
+        "shape-badge-leaf inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium whitespace-nowrap",
         map[urgency] || map.medium
       )}
     >
@@ -334,7 +334,7 @@ export function SimulationBadge({ isSimulated }: { isSimulated?: boolean }) {
   return (
     <span
       title="Data percontohan untuk demonstrasi ekosistem CIVORA (bukan integrasi live instansi pemerintah)"
-      className="inline-flex items-center gap-1 rounded-full bg-[#CDE7D8] border border-[#1F6F54]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B24] whitespace-nowrap"
+      className="shape-badge-leaf inline-flex items-center gap-1 bg-[#CDE7D8] border border-[#1F6F54]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B24] whitespace-nowrap"
     >
       Simulasi Pilot
     </span>
@@ -345,14 +345,16 @@ export function SimulationBanner({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#1F6F54]/20 bg-[#E9F5EE]/90 text-[#1C2B24] flex items-start gap-3",
-        compact ? "px-4 py-3 text-xs" : "px-5 py-3.5 text-xs sm:text-sm"
+        "shape-badge-leaf border border-[#1F6F54]/20 bg-[#E9F5EE]/85 text-[#1C2B24] flex items-center gap-2.5",
+        compact ? "px-3.5 py-2 text-xs" : "px-4 py-2.5 text-xs sm:text-sm"
       )}
     >
-      <Info className="w-4 h-4 text-[#1F6F54] shrink-0 mt-0.5" aria-hidden="true" />
-      <p className="leading-relaxed">
+      <Info className="w-3.5 h-3.5 text-[#1F6F54] shrink-0" aria-hidden="true" />
+      <p className="leading-snug">
         <strong className="font-semibold text-[#1C2B24]">Transparansi Data Pilot:</strong>{" "}
-        Entitas bertanda <em>Simulasi Pilot</em> menggunakan data skenario Kota Semarang untuk demonstrasi Techcomfest 2027. CIVORA tidak mengklaim integrasi API resmi pemerintah tanpa kemitraan terverifikasi.
+        {compact
+          ? "Skenario Kota Semarang (Techcomfest 2027), bukan API resmi instansi."
+          : "Entitas Simulasi Pilot memakai skenario Kota Semarang (Techcomfest 2027), bukan integrasi API instansi aktif."}
       </p>
     </div>
   );

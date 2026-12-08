@@ -97,9 +97,9 @@ export default function DashboardVoicePage() {
   return (
     <DashboardShell
       title="CIVORA Voice: Usulan Pembangunan"
-      subtitle="Sampaikan aspirasi pembangunan lingkungan dan pantau hasil evaluasi mitra."
+      subtitle="Ajukan gagasan lingkungan dan pantau status evaluasi mitra."
       actions={
-        <Button size="sm" onClick={() => setCreateOpen(true)} className="rounded-full">
+        <Button size="sm" onClick={() => setCreateOpen(true)}>
           <PlusCircle className="w-4 h-4" aria-hidden="true" />
           Ajukan Usulan Baru
         </Button>
@@ -109,17 +109,17 @@ export default function DashboardVoicePage() {
         {proposals.map((p, idx) => (
           <li
             key={p.id}
-            className="civic-ruled-row py-5 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+            className="civic-ruled-row py-4 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-2.5 py-0.5 font-extrabold tabular-nums">
+                <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 font-extrabold tabular-nums">
                   #{String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="rounded-full bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 font-bold">
+                <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 font-bold">
                   {p.category?.name}
                 </span>
-                <span className="rounded-full border border-[#DCE4DB] bg-white px-3 py-0.5 font-semibold text-[#43544B]">
+                <span className="shape-badge-leaf border border-[#DCE4DB] bg-white px-3 py-0.5 font-semibold text-[#43544B]">
                   {PROPOSAL_STATUS_LABELS[p.status] || p.status}
                 </span>
                 <span className="text-[#1F6F54] font-bold tabular-nums">
@@ -127,7 +127,7 @@ export default function DashboardVoicePage() {
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-[#1C2B24]">{p.title}</h2>
-              <p className="text-xs sm:text-sm text-[#43544B]">{p.proposed_solution}</p>
+              <p className="text-xs sm:text-sm text-[#43544B] line-clamp-1">{p.proposed_solution}</p>
             </div>
 
             {isReviewer && (
@@ -136,7 +136,7 @@ export default function DashboardVoicePage() {
                   aria-label={`Ubah status usulan ${p.title}`}
                   value={p.status}
                   onChange={(e) => handleUpdateStatus(p.id, e.target.value)}
-                  className="h-10 px-3.5 rounded-full border border-[#6D8276]/55 bg-white text-xs font-semibold text-[#1C2B24]"
+                  className="shape-input-studio h-10 px-3.5 border border-[#6D8276]/55 bg-white text-xs font-semibold text-[#1C2B24]"
                 >
                   <option value="open">Terbuka</option>
                   <option value="under_review">Ditinjau</option>

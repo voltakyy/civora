@@ -55,9 +55,9 @@ export function Modal({
         }
         pressedOutsideRef.current = false;
       }}
-      className={`w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto bg-white text-[#1C2B24] rounded-[28px] border border-[#DCE4DB] shadow-2xl p-0`}
+      className={`w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto bg-white text-[#1C2B24] shape-leaf border border-[#DCE4DB] shadow-lg p-0`}
     >
-      <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-xs border-b border-[#DCE4DB] px-6 sm:px-7 py-5 flex items-start justify-between gap-4">
+      <div className="sticky top-0 z-10 bg-white border-b border-[#DCE4DB] px-6 sm:px-7 py-5 flex items-start justify-between gap-4">
         <div className="space-y-0.5 min-w-0">
           <h2 id={headingId} className="text-lg sm:text-xl font-bold text-[#1C2B24] leading-snug">
             {title}

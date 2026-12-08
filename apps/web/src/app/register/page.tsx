@@ -53,17 +53,17 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-2">
               <h2 className="text-2xl font-extrabold text-white leading-snug">
-                Satu Akun untuk Bergerak Bersama Lingkungan
+                Satu Akun untuk Bergerak Bersama
               </h2>
-              <p className="text-sm text-[#D8E6DD] leading-relaxed">
-                Warga, mahasiswa, maupun pengurus komunitas terverifikasi berkolaborasi dari satu akun.
+              <p className="text-xs sm:text-sm text-[#D8E6DD]">
+                Lapor isu berpeta, dukung usulan warga, dan ikut kegiatan relawan Semarang.
               </p>
             </div>
-            <ul className="space-y-3 pt-4 border-t border-white/15 text-xs sm:text-sm text-[#D8E6DD]">
+            <ul className="space-y-2.5 pt-3 border-t border-white/15 text-xs text-[#D8E6DD]">
               {[
-                "Laporkan masalah lingkungan berpeta + foto dokumentasi",
-                "Dukung usulan pembangunan wilayah di CIVORA Voice",
-                "Daftar jadi relawan dan catat rekam kontribusi resmi",
+                "Lapor masalah berpeta plus cek duplikat 400m",
+                "Vote usulan pembangunan CIVORA Voice",
+                "Daftar relawan dan pantau jam kontribusi",
               ].map((b) => (
                 <li key={b} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#F28C38] shrink-0 mt-0.5" aria-hidden="true" />
@@ -87,7 +87,7 @@ export default function RegisterPage() {
         </RevealStage>
 
         <RevealStage variant="slide-up" delayMs={80} className="lg:col-span-7">
-          <section className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-11 space-y-6 shadow-[0_24px_55px_-28px_rgba(28,43,36,0.12)]">
+          <section className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-11 space-y-6 shadow-sm">
             <div className="space-y-1.5 pt-2">
               <div className="text-xs font-bold text-[#1F6F54]">Pendaftaran Akun Sipil</div>
               <MaskedHeadline
@@ -119,7 +119,7 @@ export default function RegisterPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Nama lengkap Anda"
-                  className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                  className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -134,7 +134,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@email.id"
-                  className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                  className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -148,7 +148,7 @@ export default function RegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="0812..."
-                  className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                  className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                 />
               </div>
 
@@ -164,7 +164,7 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimal 6 karakter"
-                  className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                  className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                 />
               </div>
 

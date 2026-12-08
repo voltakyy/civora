@@ -161,7 +161,7 @@ export default function IssueDetailPage() {
               <article className="space-y-6 pb-8 border-b border-[#DCE4DB]">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-3.5 py-1 text-xs font-bold tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-3 py-1 text-xs font-bold font-mono tabular-nums">
                       {data.report.tracking_code}
                     </span>
                     <StatusBadge status={data.report.status} />
@@ -293,14 +293,9 @@ export default function IssueDetailPage() {
               )}
 
               <RevealStage variant="slide-up" className="space-y-4">
-                <div>
-                  <h2 className="text-xl font-extrabold text-[#1C2B24]">
-                    Riwayat Status &amp; Audit Trail Transparansi
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#55685E]">
-                    Setiap perpindahan status mencatat waktu, penanggung jawab, dan keterangan resmi.
-                  </p>
-                </div>
+                <h2 className="text-xl font-extrabold text-[#1C2B24]">
+                  Riwayat Status &amp; Audit Trail
+                </h2>
                 <ReportTimeline logs={data.status_logs} />
               </RevealStage>
 
@@ -376,10 +371,10 @@ export default function IssueDetailPage() {
 
             {/* Chamfered Dark Sticky Geospatial Sidecar */}
             <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-              <div className="shape-leaf-flip bg-[#1C2B24] text-white p-6 space-y-4 shadow-[0_24px_60px_-28px_rgba(28,43,36,0.4)]">
+              <div className="shape-leaf-flip bg-[#1C2B24] text-white p-6 space-y-4 shadow-md">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-bold text-white">Titik Koordinat Laporan</h2>
-                  <span className="rounded-full bg-[#F28C38] text-[#1C2B24] px-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-2.5 py-0.5 text-[11px] font-bold">
                     GPS Terpetakan
                   </span>
                 </div>

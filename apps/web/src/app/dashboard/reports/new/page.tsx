@@ -169,7 +169,7 @@ export default function NewReportPage() {
   return (
     <DashboardShell
       title="Buat Laporan Permasalahan Baru"
-      subtitle="Masukkan informasi lapangan secara jelas dan tandai lokasi akurat agar cepat ditindaklanjuti."
+      subtitle="Isi detail singkat, tandai titik peta, lalu kirim."
     >
       {/* Live 3-Stage Form Readiness Stepper Ribbon */}
       <RevealStage variant="curtain">
@@ -233,7 +233,7 @@ export default function NewReportPage() {
                 id="rep-category"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -251,7 +251,7 @@ export default function NewReportPage() {
                 id="rep-urgency"
                 value={urgency}
                 onChange={(e) => setUrgency(e.target.value)}
-                className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
               >
                 <option value="low">Rendah</option>
                 <option value="medium">Sedang</option>
@@ -273,32 +273,32 @@ export default function NewReportPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Contoh: Saluran air RW 03 tersumbat sampah pasca hujan"
-              className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+              className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
             />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="rep-desc" className="text-xs font-bold text-[#1C2B24] block">
-              Ceritakan Kondisi Lapangan
+              Kondisi Lapangan
             </label>
             <textarea
               id="rep-desc"
               required
               minLength={10}
-              rows={4}
+              rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Jelaskan kondisi lapangan, sejak kapan terjadi, dan dampaknya terhadap warga sekitar..."
-              className="w-full p-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white leading-relaxed"
+              placeholder="Kondisi singkat dan dampaknya bagi warga sekitar..."
+              className="shape-input-studio w-full p-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white leading-relaxed"
             />
           </div>
 
-          {/* Triage Hint Card */}
-          <div className="rounded-[24px] border border-[#1F6F54]/25 bg-[#E9F5EE] p-5 space-y-3">
+          {/* Compact Triage Assist Bar */}
+          <div className="shape-leaf border border-[#1F6F54]/25 bg-[#E9F5EE] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold text-[#1C2B24] flex items-center gap-2">
                 <Compass className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
-                Asisten Triage Cerdas CIVORA
+                Asisten Triage Otomatis
               </div>
               <Button
                 type="button"
@@ -306,32 +306,30 @@ export default function NewReportPage() {
                 variant="outline"
                 onClick={handleSuggestTriage}
                 disabled={triageLoading}
-                className="rounded-full"
               >
-                {triageLoading ? "Menganalisis..." : "Bantu Klasifikasi Otomatis"}
+                {triageLoading ? "Menganalisis..." : "Deteksi Kategori & Urgensi"}
               </Button>
             </div>
             {triage ? (
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-2 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white border border-[#DCE4DB] px-3 py-1 font-bold text-[#1C2B24]">
-                    Kategori: {triage.category_name}
+                  <span className="shape-badge-leaf bg-white border border-[#DCE4DB] px-2.5 py-0.5 font-bold text-[#1C2B24]">
+                    {triage.category_name}
                   </span>
-                  <span className="rounded-full bg-white border border-[#DCE4DB] px-3 py-1 font-bold text-[#1C2B24]">
+                  <span className="shape-badge-leaf bg-white border border-[#DCE4DB] px-2.5 py-0.5 font-bold text-[#1C2B24]">
                     Urgensi: {URGENCY_LABELS[triage.urgency] || triage.urgency}
                   </span>
                   <ActionabilityBadge actionability={triage.actionability} />
-                  <span className="rounded-full bg-[#1C2B24] text-[#CDE7D8] px-3 py-1 font-bold tabular-nums">
+                  <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 font-bold tabular-nums">
                     Prioritas {triage.priority_score}/100
                   </span>
                 </div>
-                <div className="text-[#43544B]">
-                  Sinyal kata kunci: {triage.matched_signals.join(", ")} ·{" "}
-                  <em>{triage.disclaimer}</em>
+                <div className="text-[11px] text-[#43544B]">
+                  {triage.matched_signals.join(", ")} · <em>{triage.disclaimer}</em>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Button type="button" size="sm" variant="primary" onClick={applyTriage} className="rounded-full">
-                    Terapkan Kategori &amp; Urgensi
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button type="button" size="sm" variant="primary" onClick={applyTriage}>
+                    Terapkan Saran
                   </Button>
                   <span className="text-[11px] text-[#55685E]">
                     Jalur {ACTIONABILITY_LABELS[triage.actionability]} tetap ditinjau moderator.
@@ -339,9 +337,8 @@ export default function NewReportPage() {
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#43544B] leading-relaxed">
-                Isi judul &amp; deskripsi lalu klik tombol di kanan untuk mendapatkan rekomendasi kategori,
-                tingkat urgensi, dan estimasi kelayakan aksi komunitas.
+              <p className="text-xs text-[#43544B]">
+                Isi judul &amp; kondisi lalu klik tombol kanan untuk saran kategori cepat.
               </p>
             )}
           </div>
@@ -355,7 +352,7 @@ export default function NewReportPage() {
                 id="rep-region"
                 value={regionId}
                 onChange={(e) => handleRegionChange(e.target.value)}
-                className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -374,8 +371,8 @@ export default function NewReportPage() {
                 required
                 value={addressText}
                 onChange={(e) => setAddressText(e.target.value)}
-                placeholder="Nama jalan, RT/RW, atau patokan terdekat"
-                className="w-full h-12 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                placeholder="Nama jalan, RT/RW, atau patokan"
+                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
               />
             </div>
           </div>
@@ -436,13 +433,13 @@ export default function NewReportPage() {
 
         {/* Dark Leaf-Flip Spatial Map Picker & 400m Duplicate Radar */}
         <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-          <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 sm:p-6 space-y-3.5 shadow-[0_24px_60px_-28px_rgba(28,43,36,0.42)]">
+          <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 sm:p-6 space-y-3.5 shadow-md">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
                 Klik Peta untuk Menentukan Titik
               </h2>
-              <span className="shape-diagonal-tab bg-[#F28C38] text-[#1C2B24] px-3 py-0.5 text-[11px] font-bold tabular-nums">
+              <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-3 py-0.5 text-[11px] font-bold tabular-nums">
                 {pos.lat.toFixed(4)}, {pos.lng.toFixed(4)}
               </span>
             </div>

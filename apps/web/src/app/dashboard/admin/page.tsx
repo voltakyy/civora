@@ -202,8 +202,8 @@ export default function AdminGovernancePage() {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(item.id)}
-              className={`shape-diagonal-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-                active ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+              className={`shape-stepped-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+                active ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
               }`}
             >
               <Icon className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />

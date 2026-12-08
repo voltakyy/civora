@@ -64,6 +64,8 @@ export default function IssuesPage() {
   }, [search, status, categoryId, regionId]);
 
   useEffect(() => {
+    const initialQ = new URLSearchParams(window.location.search).get("q");
+    if (initialQ) setSearch(initialQ);
     apiFetch<Category[]>("/api/v1/categories?scope=report")
       .then((r) => setCategories(r.data))
       .catch(() => {});
@@ -125,7 +127,7 @@ export default function IssuesPage() {
 
       <main
         id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5"
       >
         <StudioSectionHead
           index="M1"
@@ -133,17 +135,16 @@ export default function IssuesPage() {
           meta={`${reports.length} Laporan Tampil`}
         />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-xl">
             <MaskedHeadline
               immediate
               text="Peta & Ruang Pantau Laporan Publik"
               as="h1"
-              className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
             />
-            <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
-              Pantau seluruh laporan warga secara terbuka di atas daftar ledger tanpa sekat, beri
-              dukungan konfirmasi di lapangan, dan lacak titik koordinatnya langsung pada peta.
+            <p className="text-xs sm:text-sm text-[#43544B]">
+              Cari isu sekitar, beri dukungan warga, dan lacak status penanganannya.
             </p>
           </div>
           <KineticLink href="/dashboard/reports/new" label="Buat Laporan Baru" tone="primary" size="lg" />
@@ -151,37 +152,37 @@ export default function IssuesPage() {
 
         {/* Chamfered Dark Telemetry Spectrum Bar */}
         <RevealStage variant="curtain">
-          <div className="shape-chamfer bg-[#1C2B24] text-[#FAF8F3] px-6 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="flex flex-wrap items-center gap-8 tabular-nums">
+          <div className="shape-chamfer bg-[#1C2B24] text-[#FAF8F3] px-5 sm:px-7 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-6 sm:gap-8 tabular-nums">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
                   Ditampilkan
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                <div className="text-2xl font-extrabold text-white">
                   <CountUpValue value={reports.length} />
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/15" aria-hidden="true" />
+              <div className="h-7 w-px bg-white/15" aria-hidden="true" />
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
                   Peluang Komunitas
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#F28C38]">
+                <div className="text-2xl font-extrabold text-[#F28C38]">
                   <CountUpValue value={activeActionCount} />
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/15" aria-hidden="true" />
+              <div className="h-7 w-px bg-white/15" aria-hidden="true" />
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#CDE7D8]">
                   Tuntas
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                <div className="text-2xl font-extrabold text-white">
                   <CountUpValue value={resolvedCount} />
                 </div>
               </div>
             </div>
 
-            <div className="lg:w-72 space-y-1.5">
+            <div className="lg:w-72 space-y-1">
               <div className="flex items-center justify-between text-xs text-[#D8E6DD] tabular-nums">
                 <span>Rasio Penuntasan Tampil</span>
                 <span className="font-bold text-[#F28C38]">{resolvedRatio}%</span>
@@ -199,7 +200,7 @@ export default function IssuesPage() {
         <SimulationBanner compact />
 
         {/* Unboxed Airy Hairline Filter Toolbar */}
-        <div className="py-5 border-y border-[#DCE4DB] space-y-4">
+        <div className="py-4 border-y border-[#DCE4DB] space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative lg:col-span-2">
               <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -209,7 +210,7 @@ export default function IssuesPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari judul, kode CVR-2027, atau patokan alamat..."
-                className="w-full h-11 pl-10 pr-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E]"
+                className="shape-input-studio w-full h-11 pl-10 pr-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E]"
               />
             </div>
 
@@ -217,7 +218,7 @@ export default function IssuesPage() {
               aria-label="Filter kategori laporan"
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
             >
               <option value="">Semua Kategori</option>
               {categories.map((c) => (
@@ -231,7 +232,7 @@ export default function IssuesPage() {
               aria-label="Filter wilayah"
               value={regionId}
               onChange={(e) => setRegionId(e.target.value)}
-              className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
             >
               <option value="">Semua Wilayah</option>
               {regions.map((r) => (
@@ -251,9 +252,9 @@ export default function IssuesPage() {
                   type="button"
                   onClick={() => setStatus(chip.value)}
                   aria-pressed={active}
-                  className={`shape-diagonal-tab min-h-9 px-4 text-xs font-semibold transition-all ${
+                  className={`shape-stepped-tab min-h-9 px-4 text-xs font-semibold transition-all ${
                     active
-                      ? "bg-[#1C2B24] text-[#F28C38] font-bold"
+                      ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold"
                       : "bg-white text-[#43544B] hover:bg-[#E9F5EE] hover:text-[#1C2B24]"
                   }`}
                 >
@@ -269,7 +270,7 @@ export default function IssuesPage() {
           <Button
             variant={mobileView === "list" ? "secondary" : "outline"}
             size="sm"
-            className="flex-1 rounded-full"
+            className="flex-1"
             onClick={() => setMobileView("list")}
           >
             <List className="w-4 h-4" aria-hidden="true" />
@@ -278,7 +279,7 @@ export default function IssuesPage() {
           <Button
             variant={mobileView === "map" ? "secondary" : "outline"}
             size="sm"
-            className="flex-1 rounded-full"
+            className="flex-1"
             onClick={() => setMobileView("map")}
           >
             <MapIcon className="w-4 h-4" aria-hidden="true" />
@@ -300,7 +301,7 @@ export default function IssuesPage() {
             ) : reports.length === 0 ? (
               <EmptyState
                 title="Tidak ada laporan sesuai filter"
-                description="Coba ubah filter pencarian atau laporkan masalah baru di lokasi sekitar Anda."
+                description="Ubah filter pencarian atau laporkan masalah baru."
                 action={<KineticLink href="/dashboard/reports/new" label="Laporkan Masalah" tone="primary" />}
               />
             ) : (
@@ -313,13 +314,13 @@ export default function IssuesPage() {
                       data-active={isHighlighted ? "true" : "false"}
                       onMouseEnter={() => setHoveredReportId(rep.id)}
                       onMouseLeave={() => setHoveredReportId(null)}
-                      className="civic-ruled-row py-6 px-3 sm:px-5 transition-all"
+                      className="civic-ruled-row py-4 px-3 sm:px-4 transition-all"
                     >
-                      <RevealStage variant="slide-up" delayMs={Math.min(idx * 45, 240)}>
-                        <div className="space-y-3">
+                      <RevealStage variant="slide-up" delayMs={Math.min(idx * 40, 200)}>
+                        <div className="space-y-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-3 py-0.5 text-xs font-bold tabular-nums">
+                              <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-xs font-bold font-mono tabular-nums">
                                 {rep.tracking_code}
                               </span>
                               <StatusBadge status={rep.status} />
@@ -329,17 +330,17 @@ export default function IssuesPage() {
                             <UrgencyBadge urgency={rep.urgency} />
                           </div>
 
-                          <Link href={`/issues/${rep.id}`} className="block group space-y-1.5">
-                            <h2 className="text-lg sm:text-xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
+                          <Link href={`/issues/${rep.id}`} className="block group space-y-1">
+                            <h2 className="text-base sm:text-lg font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
                               {rep.title}
                             </h2>
-                            <p className="text-sm text-[#43544B] line-clamp-2 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#55685E] line-clamp-1">
                               {rep.description}
                             </p>
                           </Link>
 
                           {rep.media && rep.media.length > 0 && (
-                            <div className="flex gap-2.5 overflow-x-auto pt-1">
+                            <div className="flex gap-2.5 overflow-x-auto pt-0.5">
                               {rep.media.slice(0, 3).map((m) => (
                                 <img
                                   key={m.id}
@@ -347,13 +348,13 @@ export default function IssuesPage() {
                                   alt={m.caption || rep.title}
                                   width={120}
                                   height={84}
-                                  className="shape-leaf w-32 h-22 object-cover border border-[#DCE4DB] shrink-0 transition-transform duration-300 hover:scale-[1.04]"
+                                  className="shape-leaf w-28 h-20 object-cover border border-[#DCE4DB] shrink-0 transition-transform duration-300 hover:scale-[1.04]"
                                 />
                               ))}
                             </div>
                           )}
 
-                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-[#55685E]">
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-[#55685E]">
                             <div className="flex flex-wrap items-center gap-3 min-w-0">
                               <span className="inline-flex items-center gap-1.5 truncate max-w-[260px]">
                                 <MapPin className="w-3.5 h-3.5 text-[#F28C38] shrink-0" aria-hidden="true" />
@@ -366,20 +367,20 @@ export default function IssuesPage() {
                               <button
                                 type="button"
                                 onClick={() => handleToggleSupport(rep.id)}
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 min-h-9 text-xs font-semibold tabular-nums transition-all ${
+                                className={`shape-stepped-tab inline-flex items-center gap-1.5 px-3.5 min-h-9 text-xs font-semibold tabular-nums transition-all ${
                                   rep.user_supported
-                                    ? "bg-[#CDE7D8] border-[#1F6F54] text-[#1C2B24] scale-105"
-                                    : "bg-white border-[#DCE4DB] text-[#43544B] hover:border-[#1F6F54]"
+                                    ? "bg-[#CDE7D8] border-[#1F6F54] text-[#1C2B24]"
+                                    : "bg-white text-[#43544B] hover:border-[#1F6F54]"
                                 }`}
                               >
                                 <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                                <span>{rep.support_count}</span>
+                                <span>Dukung · {rep.support_count}</span>
                               </button>
                               <Link
                                 href={`/issues/${rep.id}`}
                                 className="civic-studio-link gap-1 text-xs font-bold text-[#1C2B24] min-h-9"
                               >
-                                <span>Detail Audit</span>
+                                <span>Detail</span>
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </Link>
                             </div>
@@ -398,22 +399,22 @@ export default function IssuesPage() {
               mobileView === "list" ? "hidden lg:block" : "block"
             }`}
           >
-            <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 space-y-4 shadow-[0_26px_60px_-28px_rgba(28,43,36,0.42)]">
+            <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 space-y-3 shadow-md">
               <div className="px-1 flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-bold text-white">Peta Sebaran Titik Masalah</h2>
                   <p className="text-xs text-[#CDE7D8]">
                     {hoveredReportId
                       ? `Menyorot ${reports.find((r) => r.id === hoveredReportId)?.tracking_code || "laporan"}`
-                      : "Klik pin untuk membuka audit laporan."}
+                      : "Klik pin untuk membuka audit."}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#F28C38] text-[#1C2B24] px-3 py-1 text-xs font-bold tabular-nums">
+                <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-3 py-1 text-xs font-bold tabular-nums">
                   {markers.length} titik
                 </span>
               </div>
               <div className="shape-chamfer overflow-hidden bg-white">
-                <CivicMap markers={markers} heightClass="h-[530px]" />
+                <CivicMap markers={markers} heightClass="h-[510px]" />
               </div>
             </div>
           </aside>

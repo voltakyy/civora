@@ -6,7 +6,7 @@ import { RevealStage } from "@/components/ui/motion";
 export function Footer() {
   return (
     <footer className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 sm:pb-10">
-      <div className="bg-[#1C2B24] text-[#FAF8F3] rounded-[34px] sm:rounded-[52px] px-6 sm:px-10 lg:px-12 pt-12 sm:pt-14 pb-8 sm:pb-10 space-y-11 shadow-[0_30px_70px_-28px_rgba(28,43,36,0.42)] overflow-hidden">
+      <div className="bg-[#1C2B24] text-[#FAF8F3] rounded-[34px] sm:rounded-[52px] px-6 sm:px-10 lg:px-12 pt-12 sm:pt-14 pb-8 sm:pb-10 space-y-11 shadow-md overflow-hidden">
         {/* Monumental Hatypo-style Architectural Banner */}
         <RevealStage variant="curtain" className="pb-10 border-b border-white/15 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] leading-[1.06]">

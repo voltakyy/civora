@@ -16,6 +16,7 @@ import {
   Pause,
   Play,
   RefreshCw,
+  Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -76,12 +77,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Pelaporan & Pelacakan Isu Publik",
     href: "/issues",
     ctaLabel: "Buka Peta & Laporan",
-    summary:
-      "Warga melaporkan masalah lingkungan beserta titik peta Leaflet, foto lapangan, dan deteksi potensi duplikat otomatis dalam radius 400 meter.",
+    summary: "Lapor isu berpeta Leaflet dengan cek duplikat otomatis 400m dan log audit permanen.",
     highlights: [
-      "7 status ketat yang divalidasi state machine di backend",
-      "Asisten Triage Cerdas dengan disclaimer peninjauan manusia",
-      "Jejak audit permanen pada setiap pergantian status laporan",
+      "7 status alur penyelesaian terverifikasi",
+      "Rekomendasi triage otomatis + tinjauan manusia",
+      "Kronologi aktor dan waktu terdokumentasi",
     ],
     icon: FileWarning,
   },
@@ -92,12 +92,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Aspirasi & Usulan Pembangunan",
     href: "/voice",
     ctaLabel: "Jelajahi Usulan Warga",
-    summary:
-      "Ruang usulan solusi pembangunan berbasis wilayah dengan dukungan 1-akun-1-suara, diskusi terbuka, dan tanggapan resmi instansi mitra.",
+    summary: "Ajukan solusi wilayah dengan 1-akun-1-suara dan tanggapan langsung mitra.",
     highlights: [
-      "Terstruktur: latar belakang, solusi yang diusulkan, dan dampak",
-      "Penandaan jelas bahwa dukungan bersifat partisipatif, bukan keputusan anggaran otomatis",
-      "Status pelacakan dari Terbuka hingga Diadopsi Program",
+      "Masalah, usulan solusi, dan dampak terstruktur",
+      "Masukan partisipatif (bukan keputusan anggaran otomatis)",
+      "Status pelacakan hingga diadopsi program",
     ],
     icon: Megaphone,
   },
@@ -108,12 +107,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Direktori Informasi Layanan Publik",
     href: "/services",
     ctaLabel: "Cari Layanan Publik",
-    summary:
-      "Pusat informasi syarat administrasi, prosedur langkah demi langkah, jam operasional, dan kontak resmi dengan catatan validasi sumber.",
+    summary: "Cek syarat, alur pengurusan, jam buka, dan kontak resmi dalam hitungan detik.",
     highlights: [
-      "Metadata wajib berupa nama sumber dan tanggal verifikasi terakhir",
-      "Pencarian cepat untuk layanan kependudukan, kesehatan, dan infrastruktur",
-      "Status validasi terbuka agar informasi kedaluwarsa mudah ditinjau ulang",
+      "Sumber dan tanggal verifikasi tercantum",
+      "Filter cepat layanan warga, kesehatan, infrastruktur",
+      "Status validasi terbuka agar data tetap akurat",
     ],
     icon: BookOpen,
   },
@@ -124,12 +122,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Mobilisasi Komunitas, Kampus & Relawan",
     href: "/community",
     ctaLabel: "Lihat Peluang Aksi",
-    summary:
-      "Menghubungkan laporan terverifikasi yang dapat ditangani komunitas atau secara hybrid langsung ke organisasi terverifikasi dan relawan.",
+    summary: "Ubah laporan siap aksi menjadi kegiatan relawan bersama komunitas dan kampus.",
     highlights: [
-      "Pencocokan komunitas & unit pengabdian kampus per wilayah",
-      "Pendaftaran relawan dengan pantauan kuota dan catatan kehadiran",
-      "Penutupan siklus laporan lewat unggahan dokumentasi dampak",
+      "Pencocokan isu dengan komunitas wilayah",
+      "Pendaftaran relawan plus pantauan kuota",
+      "Penutupan laporan lewat foto Before/After",
     ],
     icon: Users,
   },
@@ -140,12 +137,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Timeline Akuntabilitas & Bukti Before/After",
     href: "/transparency",
     ctaLabel: "Periksa Timeline Publik",
-    summary:
-      "Membuka kronologi perubahan status setiap laporan secara publik lengkap dengan aktor penanggung jawab dan perbandingan visual hasil aksi.",
+    summary: "Telusuri riwayat status laporan lengkap dengan perbandingan foto hasil aksi.",
     highlights: [
-      "Slider interaktif Sebelum dan Sesudah untuk verifikasi hasil lapangan",
-      "Atribusi jelas antara admin, komunitas pelaksana, atau instansi mitra",
-      "Audit trail kronologis yang dapat ditelusuri publik",
+      "Slider interaktif Sebelum dan Sesudah aksi",
+      "Atribusi jelas antara admin, komunitas, instansi",
+      "Log kronologis terbuka untuk publik",
     ],
     icon: CheckCircle2,
   },
@@ -156,12 +152,11 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
     title: "Intelijen Data Kebutuhan Wilayah",
     href: "/transparency",
     ctaLabel: "Lihat Analitik & Unduh CSV",
-    summary:
-      "Menghitung metrik kinerja langsung dari database operasional untuk memetakan konsentrasi masalah, kecepatan penanganan, dan kontribusi relawan.",
+    summary: "Pantau rasio penyelesaian, sebaran masalah, dan jam relawan langsung dari basis data.",
     highlights: [
-      "Definisi metrik terbuka: Verified Reports, Resolution Rate, Median Resolution Time",
-      "Visualisasi distribusi kategori dan tren bulanan laporan",
-      "Ekspor data mentah berformat CSV UTF-8 untuk kajian lanjutan",
+      "Rumus terbuka: Verified, Resolution Rate, Median Jam",
+      "Grafik kategori dan tren bulanan Semarang",
+      "Ekspor CSV UTF-8 sekali klik",
     ],
     icon: BarChart3,
   },
@@ -170,23 +165,23 @@ const ECOSYSTEM_MODULES: EcosystemModule[] = [
 const WORKFLOW_STAGES = [
   {
     step: "01",
-    title: "Pin Lokasi & Cek Duplikat",
-    desc: "Tandai peta, unggah foto, dan konsolidasikan aduan serupa dalam radius 400 meter.",
+    title: "Tandai Peta & Foto",
+    desc: "Cek otomatis duplikat 400m.",
   },
   {
     step: "02",
-    title: "Verifikasi & Pemilahan Jalur",
-    desc: "Moderator memilah antara kewenangan instansi, aksi komunitas, atau kolaborasi hybrid.",
+    title: "Verifikasi Jalur",
+    desc: "Pilah ke instansi atau komunitas.",
   },
   {
     step: "03",
-    title: "Mobilisasi Action Network",
-    desc: "Komunitas serta unit kampus membuka kegiatan relawan tertaut langsung ke laporan.",
+    title: "Aksi Relawan",
+    desc: "Buka pas kegiatan per wilayah.",
   },
   {
     step: "04",
-    title: "Foto Before/After & Audit",
-    desc: "Laporan ditutup hanya ketika dampak lapangan terdokumentasi di timeline publik.",
+    title: "Bukti Before/After",
+    desc: "Tutup isu lewat foto dampak.",
   },
 ];
 
@@ -338,7 +333,7 @@ export default function HomePage() {
     /* Slide 1: Compact Arch-Framed Interactive Before/After Stage */
     <div
       key="slide-before-after"
-      className="h-full lg:h-[clamp(305px,49vh,415px)] bg-white shape-arch-soft border border-[#DCE4DB] p-5 sm:p-6 flex flex-col justify-between gap-3 shadow-[0_24px_60px_-28px_rgba(28,43,36,0.16)]"
+      className="h-full lg:h-[clamp(305px,49vh,415px)] bg-white shape-arch-soft border border-[#DCE4DB] p-5 sm:p-6 flex flex-col justify-between gap-3 shadow-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -454,47 +449,168 @@ export default function HomePage() {
       </div>
     </div>,
 
-    /* Slide 3: Chamfered Architectural Live Semarang Geospatial Map */
-    <div
-      key="slide-geospatial"
-      className="h-full lg:h-[clamp(305px,49vh,415px)] bg-[#1C2B24] text-[#FAF8F3] shape-leaf-flip p-5 sm:p-6 flex flex-col justify-between gap-3 shadow-[0_28px_60px_-28px_rgba(28,43,36,0.48)]"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C38] px-3 py-0.5 text-xs font-bold text-[#1C2B24]">
-            Slide 03 · Peta Wilayah Pilot
-          </span>
-          <h3 className="text-base sm:text-lg font-extrabold text-white">
-            Sebaran Masalah Kota Semarang
-          </h3>
-        </div>
-        <KineticLink href="/issues" label="Buka Peta Penuh" tone="accent" />
-      </div>
+    /* Slide 3: Lightweight Vector Semarang Geospatial Overview (Full Leaflet stays in stationary Tabs & /issues) */
+    (() => {
+      const lats = mapMarkers.map((m) => m.latitude);
+      const lngs = mapMarkers.map((m) => m.longitude);
+      const minLat = Math.min(-7.095, ...(lats.length ? lats : [-7.095])) - 0.012;
+      const maxLat = Math.max(-6.965, ...(lats.length ? lats : [-6.965])) + 0.012;
+      const minLng = Math.min(110.355, ...(lngs.length ? lngs : [110.355])) - 0.015;
+      const maxLng = Math.max(110.495, ...(lngs.length ? lngs : [110.495])) + 0.015;
+      const latSpan = Math.max(0.02, maxLat - minLat);
+      const lngSpan = Math.max(0.02, maxLng - minLng);
+      const projectXPct = (lng: number) => 10 + ((lng - minLng) / lngSpan) * 80;
+      const projectYPct = (lat: number) => 16 + ((maxLat - lat) / latSpan) * 68;
+      const markerTone = (status?: string) =>
+        status === "completed"
+          ? "#3FB68B"
+          : status === "dispatched_to_institution"
+            ? "#F28C38"
+            : "#CDE7D8";
 
-      <div className="shape-chamfer overflow-hidden bg-white">
-        <CivicMap markers={mapMarkers} heightClass="h-[225px] sm:h-[250px]" />
-      </div>
+      return (
+        <div
+          key="slide-geospatial"
+          className="h-full lg:h-[clamp(305px,49vh,415px)] bg-[#1C2B24] text-[#FAF8F3] shape-leaf-flip p-5 sm:p-6 flex flex-col justify-between gap-2.5 shadow-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C38] px-3 py-0.5 text-xs font-bold text-[#1C2B24]">
+                Slide 03 · Peta Wilayah Pilot
+              </span>
+              <h3 className="text-base sm:text-lg font-extrabold text-white">
+                Sebaran Masalah Kota Semarang
+              </h3>
+            </div>
+            <KineticLink href="/issues" label="Buka Peta Penuh" tone="accent" />
+          </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#D8E6DD]">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#175540]" aria-hidden="true" />
-            Selesai
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F28C38]" aria-hidden="true" />
-            Instansi
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#CDE7D8]" aria-hidden="true" />
-            Terverifikasi
-          </span>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-0">
+            <div className="md:col-span-8 shape-chamfer bg-[#12201A] border border-white/10 relative overflow-hidden min-h-[168px]">
+              <svg
+                viewBox="0 0 480 210"
+                preserveAspectRatio="none"
+                className="w-full h-full block"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 120 0 L 120 210 M 240 0 L 240 210 M 360 0 L 360 210 M 0 70 L 480 70 M 0 140 L 480 140"
+                  fill="none"
+                  stroke="rgba(205,231,216,0.08)"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M 0 36 Q 110 48, 225 34 T 480 42 L 480 0 L 0 0 Z"
+                  fill="rgba(31,111,84,0.22)"
+                />
+                <path
+                  d="M 65 44 C 125 96, 180 124, 240 178 M 280 38 C 292 98, 326 142, 392 186"
+                  fill="none"
+                  stroke="rgba(205,231,216,0.16)"
+                  strokeWidth="2.5"
+                  strokeDasharray="5 5"
+                />
+                <text x="72" y="72" fill="#9BB5A8" fontSize="10" fontWeight="600">
+                  Semarang Tengah
+                </text>
+                <text x="312" y="88" fill="#9BB5A8" fontSize="10" fontWeight="600">
+                  Pedurungan
+                </text>
+                <text x="234" y="182" fill="#9BB5A8" fontSize="10" fontWeight="600">
+                  Tembalang
+                </text>
+              </svg>
+
+              {mapMarkers.slice(0, 12).map((m) => {
+                const leftPct = Math.max(8, Math.min(92, projectXPct(m.longitude)));
+                const topPct = Math.max(14, Math.min(86, projectYPct(m.latitude)));
+                const tone = markerTone(m.status);
+                return (
+                  <Link
+                    key={m.id}
+                    href={m.href || "/issues"}
+                    aria-label={`${m.tracking_code}: ${m.title}`}
+                    title={`${m.tracking_code} · ${m.title}`}
+                    style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+                    className="group absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C38]"
+                  >
+                    <span
+                      className="w-5 h-5 rounded-full opacity-25 transition-transform duration-200 group-hover:scale-125"
+                      style={{ backgroundColor: tone }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="absolute w-3 h-3 rounded-full border-2 border-[#12201A] shadow-sm transition-transform duration-200 group-hover:scale-125"
+                      style={{ backgroundColor: tone }}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                );
+              })}
+
+              <span className="pointer-events-none absolute top-2.5 left-3 rounded-full bg-[#1C2B24]/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#CDE7D8] border border-white/10">
+                Peta Vektor Semarang
+              </span>
+            </div>
+
+            <div className="md:col-span-4 flex flex-col justify-between gap-2 min-h-0">
+              <div className="space-y-2">
+                {mapMarkers.slice(0, 2).map((m) => (
+                  <Link
+                    key={m.id}
+                    href={m.href || "/issues"}
+                    className="block rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-mono font-semibold text-[#F28C38]">{m.tracking_code}</span>
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: markerTone(m.status) }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="text-xs font-semibold text-white line-clamp-1 mt-0.5">{m.title}</p>
+                    <p className="text-[11px] text-[#9BB5A8] line-clamp-1">{m.subtitle}</p>
+                  </Link>
+                ))}
+                {mapMarkers.length === 0 && (
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-3 py-3 text-xs text-[#D8E6DD]">
+                    Peta vektor Semarang siap menampilkan titik koordinat laporan aktif.
+                  </div>
+                )}
+              </div>
+              <Link
+                href="/issues"
+                className="text-[11px] font-semibold text-[#CDE7D8] hover:text-white inline-flex items-center justify-between rounded-xl bg-white/5 hover:bg-white/10 px-3 py-1.5 border border-white/10 transition-colors"
+              >
+                <span>Buka Peta Leaflet Interaktif</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#D8E6DD]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#3FB68B]" aria-hidden="true" />
+                Selesai
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F28C38]" aria-hidden="true" />
+                Instansi
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#CDE7D8]" aria-hidden="true" />
+                Terverifikasi
+              </span>
+            </div>
+            <span className="tabular-nums font-semibold text-[#CDE7D8]">
+              {mapMarkers.length} titik koordinat aktif
+            </span>
+          </div>
         </div>
-        <span className="tabular-nums font-semibold text-[#CDE7D8]">
-          {mapMarkers.length} titik koordinat aktif
-        </span>
-      </div>
-    </div>,
+      );
+    })(),
 
     /* Slide 4: Open Unboxed Recent Chronology + Transparency Jump */
     <div
@@ -590,24 +706,45 @@ export default function HomePage() {
               />
             </div>
 
-            <RevealStage variant="slide-up" delayMs={120} className="lg:col-span-4 space-y-5">
+            <RevealStage variant="slide-up" delayMs={120} className="lg:col-span-4 space-y-4">
               <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
-                CIVORA menghubungkan warga, komunitas, kampus, relawan, dan instansi mitra agar
-                setiap keluhan publik berubah menjadi solusi lapangan yang terdokumentasi utuh.
+                Lapor isu lingkungan, ikuti aksi relawan, dan pantau bukti penyelesaian Kota Semarang dalam satu tempat.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <form action="/issues" method="get" className="flex items-center gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <Search
+                    className="w-4 h-4 text-[#55685E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    name="q"
+                    aria-label="Cari laporan, kode CVR, atau jalan"
+                    placeholder="Cari isu atau lokasi..."
+                    className="shape-input-studio w-full h-11 pl-10 pr-3 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E] focus:border-[#1F6F54] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="shape-stepped-tab h-11 px-4 bg-[#1C2B24] text-[#F28C38] hover:bg-[#1F6F54] hover:text-white text-xs font-bold whitespace-nowrap transition-colors"
+                >
+                  Cari
+                </button>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-3.5">
                 <KineticLink
                   href="/dashboard/reports/new"
-                  label="Laporkan Permasalahan"
+                  label="Laporkan Isu"
                   tone="primary"
                   size="lg"
                 />
                 <Link
-                  href="/community"
+                  href="/issues"
                   className="civic-studio-link gap-1.5 text-sm font-bold text-[#1C2B24] min-h-11"
                 >
-                  <span>Jelajahi Action Network</span>
+                  <span>Peta &amp; Isu</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -616,7 +753,7 @@ export default function HomePage() {
 
           {/* Asymmetrical Organic Leaf Dark Stage with zero internal sub-boxes */}
           <RevealStage variant="arch-unfold" delayMs={180}>
-            <div className="civic-stage-dark shape-leaf p-6 sm:p-8 lg:p-10 space-y-7 shadow-[0_32px_70px_-30px_rgba(28,43,36,0.42)]">
+            <div className="civic-stage-dark shape-leaf p-6 sm:p-8 lg:p-10 space-y-7 shadow-md">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/15">
                 <div className="flex flex-wrap items-center gap-3">
                   {loading ? (
@@ -644,7 +781,7 @@ export default function HomePage() {
                 <div
                   role="tablist"
                   aria-label="Mode tampilan panggung utama"
-                  className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/8 p-1.5 border border-white/10"
+                  className="shape-stepped-tab inline-flex flex-wrap items-center gap-1.5 bg-white/8 p-1.5 border-white/15"
                 >
                   {[
                     { id: "pulse" as const, label: "01 · Denyut Kota" },
@@ -659,7 +796,7 @@ export default function HomePage() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setHeroLens(opt.id)}
-                        className={`px-3.5 min-h-9 rounded-full text-xs font-semibold transition-all ${
+                        className={`shape-badge-leaf px-3.5 min-h-9 text-xs font-semibold transition-all ${
                           active
                             ? "bg-[#F28C38] text-[#1C2B24] font-bold shadow-xs"
                             : "text-[#D8E6DD] hover:text-white hover:bg-white/10"
@@ -704,11 +841,10 @@ export default function HomePage() {
                             : "Menghitung rasio penyelesaian..."}
                         </div>
                         <p className="text-xs text-[#D8E6DD] leading-relaxed">
-                          Dihitung terbuka langsung dari basis data dengan rumus{" "}
+                          Basis data langsung:{" "}
                           <span className="font-semibold text-[#CDE7D8]">
                             (Resolved / Verified) x 100%
                           </span>
-                          .
                         </p>
                       </div>
                     </div>
@@ -832,9 +968,9 @@ export default function HomePage() {
         {/* [ 01 ] Pinned Horizontal Scroll Gallery Showcase */}
         <HorizontalScrollShowcase
           id="bukti-dampak"
-          eyebrow="[ 01 ] Eksplorasi Horizontal Bukti & Peta"
-          title="Setiap Laporan Menutup Siklus dengan Bukti Nyata."
-          subtitle="Scroll vertikal atau klik kontrol di kanan untuk meluncur secara horizontal menembus dokumentasi Before/After, antrean komunitas, peta Semarang, dan log audit."
+          eyebrow="[ 01 ] Eksplorasi Horizontal"
+          title="Bukti Nyata dari Lapangan."
+          subtitle="Scroll untuk menelusuri Before/After, isu siap aksi, peta Semarang, dan log terbaru."
           slideLabels={["Before / After", "Action Network", "Peta Semarang", "Log Aktivitas"]}
         >
           {horizontalSlides}
@@ -912,7 +1048,7 @@ export default function HomePage() {
                   id={`panel-${currentModule.id}`}
                   role="tabpanel"
                   aria-labelledby={`tab-${currentModule.id}`}
-                  className="shape-arch-soft civic-page-mount bg-[#FAF8F3] text-[#1C2B24] p-7 sm:p-10 space-y-6 shadow-2xl"
+                  className="shape-arch-soft civic-page-mount bg-[#FAF8F3] text-[#1C2B24] p-7 sm:p-10 space-y-6 shadow-md"
                 >
                   <div className="flex items-start justify-between gap-4 pt-2">
                     <div className="space-y-1.5">
@@ -1011,26 +1147,25 @@ export default function HomePage() {
         </section>
 
         {/* [ 03 ] Zero-Box Open Editorial Role Invitation Band */}
-        <section id="uji-peran" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 space-y-12">
+        <section id="uji-peran" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 space-y-8">
           <StudioSectionHead
             index="03"
-            label="Uji Alur Lengkap Lintas Peran"
-            meta="Demonstrasi 5 Menit"
+            label="Akses Cepat Peran"
+            meta="Demo 1-Klik"
           />
 
-          <RevealStage variant="slide-up" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]">
-                Coba Siklus End-to-End CIVORA dalam Lima Menit.
+          <RevealStage variant="slide-up" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-2">
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.1]">
+                Masuk Sesuai Peran Harian Anda.
               </h2>
-              <p className="text-sm sm:text-base text-[#43544B] leading-relaxed max-w-2xl">
-                Gunakan akun simulasi 1-klik untuk menguji perjalanan lengkap mulai dari pelaporan
-                warga, verifikasi moderator, aktivasi aksi komunitas, hingga bukti Before/After.
+              <p className="text-sm text-[#43544B] max-w-xl">
+                Pilih jalur langsung untuk warga, komunitas, instansi, atau simulator 1-klik.
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3">
-              <KineticLink href="/login" label="Buka Portal Demo 1-Klik" tone="accent" size="lg" />
-              <KineticLink href="/register" label="Daftar Akun Warga" tone="light" size="lg" />
+              <KineticLink href="/login" label="Portal Demo 1-Klik" tone="accent" size="lg" />
+              <KineticLink href="/register" label="Daftar Akun" tone="light" size="lg" />
             </div>
           </RevealStage>
 
@@ -1042,7 +1177,7 @@ export default function HomePage() {
                 icon: ShieldCheck,
                 shape: "shape-leaf bg-[#1F6F54] text-[#CDE7D8]",
                 role: "Warga & Relawan",
-                detail: "Buat laporan berpeta, cek duplikat 400m, beri dukungan, dan daftar relawan.",
+                detail: "Lapor isu berpeta, dukung aduan, daftar relawan.",
                 href: "/login",
               },
               {
@@ -1050,15 +1185,15 @@ export default function HomePage() {
                 icon: Users,
                 shape: "shape-chamfer bg-[#F28C38] text-[#1C2B24]",
                 role: "Komunitas & Kampus",
-                detail: "Konversi laporan Action Network jadi kegiatan serta unggah foto Before/After.",
+                detail: "Ambil isu komunitas dan unggah bukti Before/After.",
                 href: "/community",
               },
               {
                 num: "03",
                 icon: HandHeart,
-                shape: "rounded-full bg-[#CDE7D8] text-[#1C2B24]",
+                shape: "shape-stepped-tab border-transparent bg-[#CDE7D8] text-[#1C2B24]",
                 role: "Mitra Instansi (Simulasi)",
-                detail: "Terima eskalasi laporan teknis, perbarui progres, dan balas usulan warga.",
+                detail: "Tanggapi eskalasi laporan & usulan pembangunan.",
                 href: "/voice",
               },
               {
@@ -1066,7 +1201,7 @@ export default function HomePage() {
                 icon: BarChart3,
                 shape: "shape-leaf-flip bg-[#1C2B24] text-[#F28C38]",
                 role: "Administrator Platform",
-                detail: "Verifikasi organisasi baru, moderasi laporan, dan pantau log audit.",
+                detail: "Moderasi laporan, verifikasi komunitas, pantau audit.",
                 href: "/transparency",
               },
             ].map((item) => {

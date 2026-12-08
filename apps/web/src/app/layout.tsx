@@ -9,6 +9,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./globals.css";
 import { AuthProvider } from "@/components/providers/AuthProvider";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 export const metadata: Metadata = {
   title: "CIVORA: Connected Civic Ecosystem",
@@ -24,7 +25,9 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="min-h-screen antialiased">
-        <AuthProvider>{children}</AuthProvider>
+        <SmoothScrollProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

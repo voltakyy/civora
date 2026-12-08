@@ -82,9 +82,9 @@ export default function DashboardOrganizationsPage() {
   return (
     <DashboardShell
       title="Organisasi & Verifikasi Mitra"
-      subtitle="Daftarkan komunitas, kampus, atau instansi mitra. Administrator memverifikasi kredensial sebelum akses aksi dibuka."
+      subtitle="Kelola profil komunitas, kampus, atau instansi mitra wilayah."
       actions={
-        <Button size="sm" onClick={() => setCreateOpen(true)} className="rounded-full">
+        <Button size="sm" onClick={() => setCreateOpen(true)}>
           <PlusCircle className="w-4 h-4" aria-hidden="true" />
           Daftarkan Organisasi
         </Button>
@@ -94,7 +94,7 @@ export default function DashboardOrganizationsPage() {
         {orgs.map((org) => (
           <li
             key={org.id}
-            className="civic-ruled-row py-6 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+            className="civic-ruled-row py-4 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -103,7 +103,7 @@ export default function DashboardOrganizationsPage() {
                   {ORG_TYPE_LABELS[org.type] || org.type}
                 </span>
                 <span
-                  className={`shape-diagonal-tab px-3 py-0.5 text-xs font-bold ${
+                  className={`shape-badge-leaf px-3 py-0.5 text-xs font-bold ${
                     org.verification_status === "verified"
                       ? "bg-[#1F6F54] text-white"
                       : org.verification_status === "rejected"

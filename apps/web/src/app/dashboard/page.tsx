@@ -104,7 +104,7 @@ export default function DashboardOverviewPage() {
   return (
     <DashboardShell
       title={`Selamat datang, ${user?.full_name || "Rekan Sipil"}`}
-      subtitle="Ringkasan aktivitas Anda serta kondisi penyelesaian kolaboratif ekosistem CIVORA saat ini."
+      subtitle="Ringkasan laporan pribadi, aksi komunitas, dan progres wilayah."
     >
       {/* Top heal.me Open Inline Telemetry Leaf + Solara Focal Gauge Arch */}
       <RevealStage variant="curtain" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
@@ -124,15 +124,21 @@ export default function DashboardOverviewPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
+                href="/dashboard/reports/new"
+                className="shape-stepped-tab border-transparent inline-flex items-center gap-1.5 min-h-10 px-4 bg-[#1F6F54] text-white text-xs font-bold hover:bg-[#175540] transition-colors"
+              >
+                + Lapor Baru
+              </Link>
+              <Link
                 href="/dashboard/action-network"
-                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full bg-[#FAF8F3] border border-[#DCE4DB] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
+                className="shape-stepped-tab inline-flex items-center gap-2 min-h-10 px-4 bg-[#FAF8F3] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
               >
                 <HandHeart className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                 Action Network
               </Link>
               <Link
                 href="/dashboard/voice"
-                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full bg-[#FAF8F3] border border-[#DCE4DB] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
+                className="shape-stepped-tab inline-flex items-center gap-2 min-h-10 px-4 bg-[#FAF8F3] text-xs font-semibold text-[#1C2B24] hover:border-[#1F6F54] transition-colors"
               >
                 <Megaphone className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
                 CIVORA Voice
@@ -265,7 +271,7 @@ export default function DashboardOverviewPage() {
                   className="civic-ruled-row group block py-3.5 px-3 transition-all"
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-[11px] font-bold font-mono tabular-nums">
                       {rep.tracking_code}
                     </span>
                     <StatusBadge status={rep.status} />
@@ -300,7 +306,7 @@ export default function DashboardOverviewPage() {
               {actionItems.map((item) => (
                 <div key={item.report.id} className="civic-ruled-row py-3.5 px-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-[11px] font-bold font-mono tabular-nums">
                       {item.report.tracking_code}
                     </span>
                     <ActionabilityBadge actionability={item.report.actionability} />

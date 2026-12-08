@@ -109,7 +109,7 @@ export default function DashboardReportsPage() {
   return (
     <DashboardShell
       title="Kelola & Verifikasi Laporan"
-      subtitle="Lacak laporan pribadi Anda atau verifikasi serta pilah jalur tindak lanjut laporan masuk."
+      subtitle="Pantau laporan pribadi atau verifikasi laporan warga masuk."
     >
       <div
         role="tablist"
@@ -121,8 +121,8 @@ export default function DashboardReportsPage() {
           role="tab"
           aria-selected={tab === "mine"}
           onClick={() => setTab("mine")}
-          className={`shape-diagonal-tab px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-            tab === "mine" ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+          className={`shape-stepped-tab px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+            tab === "mine" ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
           }`}
         >
           Laporan Saya ({myReports.length})
@@ -133,8 +133,8 @@ export default function DashboardReportsPage() {
             role="tab"
             aria-selected={tab === "queue"}
             onClick={() => setTab("queue")}
-            className={`shape-diagonal-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-              tab === "queue" ? "bg-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+            className={`shape-stepped-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
+              tab === "queue" ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
             }`}
           >
             <ClipboardCheck className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
@@ -153,11 +153,11 @@ export default function DashboardReportsPage() {
             {list.map((rep) => (
               <li
                 key={rep.id}
-                className="civic-ruled-row py-5 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+                className="civic-ruled-row py-4 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
               >
-                <div className="space-y-2 min-w-0">
+                <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-diagonal-tab bg-[#1C2B24] px-3 py-0.5 text-xs font-bold text-[#F28C38] tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#F28C38] font-mono tabular-nums">
                       {rep.tracking_code}
                     </span>
                     <StatusBadge status={rep.status} />

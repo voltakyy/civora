@@ -188,13 +188,12 @@ export default function DashboardActionNetworkPage() {
       }
     >
       {!canManage && (
-        <div className="rounded-2xl border border-[#1D5B6B]/25 bg-[#EAF3F5] p-5 text-sm text-[#1C2B24] flex flex-wrap items-center justify-between gap-3">
+        <div className="shape-badge-leaf border border-[#1D5B6B]/25 bg-[#EAF3F5] px-4 py-3 text-xs sm:text-sm text-[#1C2B24] flex flex-wrap items-center justify-between gap-3">
           <span>
-            Untuk membuat kegiatan atas nama komunitas/kampus, organisasi Anda harus terdaftar dan
-            berstatus <strong>Terverifikasi</strong>.
+            Butuh akun komunitas/kampus berstatus <strong>Terverifikasi</strong> untuk menginisiasi aksi.
           </span>
           <Link href="/dashboard/organizations">
-            <Button size="sm" variant="secondary" className="rounded-full">
+            <Button size="sm" variant="secondary">
               Daftarkan Komunitas
             </Button>
           </Link>
@@ -204,13 +203,13 @@ export default function DashboardActionNetworkPage() {
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-[#1C2B24] flex items-center gap-2">
           <HandHeart className="w-5 h-5 text-[#1F6F54]" aria-hidden="true" />
-          Isu Terverifikasi Siap Ditindaklanjuti ({networkItems.length})
+          Isu Siap Ditindaklanjuti ({networkItems.length})
         </h2>
         <div className="flex gap-5 overflow-x-auto pb-3 lg:grid lg:grid-cols-2 lg:overflow-visible">
           {networkItems.map((item) => (
-            <div key={item.report.id} className="min-w-[82vw] sm:min-w-[340px] lg:min-w-0 shape-leaf bg-white border border-[#DCE4DB] p-6 space-y-3 transition-transform duration-300 hover:-translate-y-1">
+            <div key={item.report.id} className="min-w-[82vw] sm:min-w-[340px] lg:min-w-0 shape-leaf bg-white border border-[#DCE4DB] p-5 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="shape-diagonal-tab bg-[#1C2B24] px-3 py-0.5 text-xs font-bold text-[#F28C38] tabular-nums">
+                <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#F28C38] font-mono tabular-nums">
                   {item.report.tracking_code}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -265,7 +264,7 @@ export default function DashboardActionNetworkPage() {
                       {act.status === "completed" ? "Selesai & Terdokumentasi" : "Terbuka"}
                     </span>
                     {act.linked_report && (
-                      <span className="shape-diagonal-tab bg-[#1C2B24] text-[#F28C38] px-2.5 py-0.5 text-[10px] font-bold">
+                      <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-[10px] font-bold">
                         Terkait {act.linked_report.tracking_code}
                       </span>
                     )}

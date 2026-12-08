@@ -117,7 +117,7 @@ export default function CommunityPage() {
 
       <main
         id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
       >
         <StudioSectionHead
           index="M4"
@@ -125,22 +125,21 @@ export default function CommunityPage() {
           meta={`${networkItems.length} Antrean · ${activities.length} Aksi`}
         />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-xl">
             <MaskedHeadline
               immediate
               text="CIVORA Action Network & Komunitas"
               as="h1"
-              className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
             />
-            <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
-              Jembatan langsung antara laporan warga terverifikasi dengan pas aksi komunitas,
-              kampus, dan relawan hingga dampak lapangan terdokumentasi tuntas.
+            <p className="text-xs sm:text-sm text-[#43544B]">
+              Adopsi laporan terverifikasi, daftar relawan, dan pantau bukti aksi komunitas.
             </p>
           </div>
           <KineticLink
             href="/dashboard/action-network"
-            label={hasVerifiedCommunity ? "Kelola Aksi Komunitas" : "Ruang Kerja Action Network"}
+            label={hasVerifiedCommunity ? "Kelola Aksi" : "Ruang Kerja Aksi"}
             tone="primary"
             size="lg"
           />
@@ -149,7 +148,7 @@ export default function CommunityPage() {
         <SimulationBanner compact />
 
         {feedback && (
-          <div className="shape-leaf-flip border border-[#1F6F54]/30 bg-[#E9F5EE] px-5 py-3.5 text-sm text-[#1C2B24] flex items-center justify-between gap-3 civic-page-mount">
+          <div className="shape-leaf-flip border border-[#1F6F54]/30 bg-[#E9F5EE] px-4 py-3 text-xs sm:text-sm text-[#1C2B24] flex items-center justify-between gap-3 civic-page-mount">
             <span>{feedback}</span>
             <button
               type="button"
@@ -161,11 +160,11 @@ export default function CommunityPage() {
           </div>
         )}
 
-        {/* Skewed Architectural Switcher Rail */}
+        {/* Asymmetric Stepped Switcher Rail */}
         <div
           role="tablist"
           aria-label="Kategori ruang Action Network"
-          className="flex flex-wrap items-center gap-2 border-b border-[#DCE4DB] pb-4"
+          className="flex flex-wrap items-center gap-2 border-b border-[#DCE4DB] pb-3.5"
         >
           {[
             { id: "network" as const, label: `Isu Terbuka · ${networkItems.length}` },
@@ -180,9 +179,9 @@ export default function CommunityPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(t.id)}
-                className={`shape-diagonal-tab px-5 min-h-11 text-xs sm:text-sm font-semibold transition-all ${
+                className={`shape-stepped-tab px-5 min-h-11 text-xs sm:text-sm font-semibold transition-all ${
                   active
-                    ? "bg-[#1C2B24] text-[#F28C38] font-bold shadow-xs"
+                    ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold shadow-xs"
                     : "bg-white text-[#43544B] hover:text-[#1C2B24] hover:bg-[#E9F5EE]"
                 }`}
               >
@@ -194,20 +193,20 @@ export default function CommunityPage() {
 
         {/* Tab 1: Unboxed Ruled Briefing + Chamfered Mobilization Stub */}
         {tab === "network" && (
-          <div className="civic-page-mount space-y-6">
+          <div className="civic-page-mount space-y-5">
             {networkItems.length === 0 ? (
               <EmptyState
                 title="Semua isu komunitas sedang berjalan atau tuntas"
-                description="Laporan baru yang diverifikasi sebagai Aksi Komunitas atau Kolaborasi Hybrid akan muncul otomatis di sini."
+                description="Laporan baru berstatus Aksi Komunitas atau Hybrid akan tampil otomatis."
               />
             ) : (
               <div className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
                 {networkItems.map((item, idx) => (
-                  <RevealStage key={item.report.id} variant="slide-up" delayMs={idx * 60}>
-                    <article className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-                      <div className="lg:col-span-7 space-y-3">
+                  <RevealStage key={item.report.id} variant="slide-up" delayMs={idx * 55}>
+                    <article className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                      <div className="lg:col-span-7 space-y-2.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="shape-diagonal-tab bg-[#1F6F54] px-3 py-0.5 text-xs font-bold text-white tabular-nums">
+                          <span className="shape-dossier-tag bg-[#1F6F54] pl-2.5 py-0.5 text-xs font-bold text-white font-mono tabular-nums">
                             {item.report.tracking_code}
                           </span>
                           <StatusBadge status={item.report.status} />
@@ -215,11 +214,11 @@ export default function CommunityPage() {
                           <SimulationBadge isSimulated={item.report.is_simulated} />
                         </div>
                         <Link href={`/issues/${item.report.id}`}>
-                          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24] hover:text-[#1F6F54] transition-colors">
+                          <h2 className="text-lg sm:text-xl font-extrabold text-[#1C2B24] hover:text-[#1F6F54] transition-colors">
                             {item.report.title}
                           </h2>
                         </Link>
-                        <p className="text-sm text-[#43544B] leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#43544B] line-clamp-2">
                           {item.report.description}
                         </p>
                         <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
@@ -232,26 +231,25 @@ export default function CommunityPage() {
                       </div>
 
                       <div className="lg:col-span-5">
-                        <div className="shape-chamfer bg-[#1C2B24] text-white p-6 space-y-3.5">
+                        <div className="shape-chamfer bg-[#1C2B24] text-white p-5 space-y-3">
                           {item.linked_activities.length > 0 ? (
                             <>
                               <div className="text-xs font-bold uppercase tracking-wider text-[#F28C38]">
-                                Aksi Kolaboratif Berjalan
+                                Aksi Berjalan
                               </div>
                               {item.linked_activities.map((act) => (
-                                <div key={act.id} className="space-y-3">
-                                  <div className="text-base font-bold text-white">{act.title}</div>
+                                <div key={act.id} className="space-y-2.5">
+                                  <div className="text-sm sm:text-base font-bold text-white">{act.title}</div>
                                   <div className="text-xs text-[#CDE7D8] tabular-nums">
-                                    Oleh {act.organization?.name} · {act.registered_count}/
+                                    {act.organization?.name} · {act.registered_count}/
                                     {act.volunteer_quota} relawan
                                   </div>
                                   <Button
                                     size="sm"
                                     variant="accent"
                                     onClick={() => setTab("activities")}
-                                    className="rounded-full"
                                   >
-                                    Ambil Pas Relawan di Tab Aksi
+                                    Ambil Pas Relawan
                                   </Button>
                                 </div>
                               ))}
@@ -259,7 +257,7 @@ export default function CommunityPage() {
                           ) : (
                             <>
                               <div className="text-xs font-bold uppercase tracking-wider text-[#F28C38]">
-                                Rekomendasi Mitra Komunitas
+                                Mitra Disarankan
                               </div>
                               <div className="space-y-1.5">
                                 {item.suggested_communities.map((org) => (
@@ -272,19 +270,19 @@ export default function CommunityPage() {
                                   </div>
                                 ))}
                               </div>
-                              <div className="pt-2 flex flex-wrap gap-2">
+                              <div className="pt-1 flex flex-wrap gap-2">
                                 <Link
                                   href={`/dashboard/action-network?report_id=${item.report.id}`}
-                                  className="inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-full bg-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] text-xs font-bold"
+                                  className="shape-stepped-tab border-transparent inline-flex items-center gap-1.5 min-h-9 px-3.5 bg-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] text-xs font-bold"
                                 >
-                                  <span>Inisiasi Aksi Komunitas</span>
+                                  <span>Inisiasi Aksi</span>
                                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                                 </Link>
                                 <Link
                                   href={`/issues/${item.report.id}`}
-                                  className="inline-flex items-center min-h-9 px-3.5 rounded-full border border-white/25 text-white hover:bg-white/10 text-xs font-semibold"
+                                  className="shape-stepped-tab inline-flex items-center min-h-9 px-3.5 border-white/25 text-white hover:bg-white/10 text-xs font-semibold"
                                 >
-                                  Detail Isu
+                                  Detail
                                 </Link>
                               </div>
                             </>
@@ -301,35 +299,35 @@ export default function CommunityPage() {
 
         {/* Tab 2: Perforated Volunteer Pass Tickets (.shape-ticket) + Arch Proof Section */}
         {tab === "activities" && (
-          <div className="civic-page-mount space-y-10">
-            <div className="space-y-6">
+          <div className="civic-page-mount space-y-8">
+            <div className="space-y-5">
               {activities
                 .filter((a) => a.status !== "completed")
                 .map((act, idx) => {
                   const isReg = Boolean(act.my_registration_status);
                   return (
-                    <RevealStage key={act.id} variant="slide-up" delayMs={idx * 70}>
+                    <RevealStage key={act.id} variant="slide-up" delayMs={idx * 65}>
                       <article className="shape-ticket grid grid-cols-1 md:grid-cols-12 overflow-visible transition-transform duration-300 hover:-translate-y-1">
                         {/* Main Ticket Body */}
-                        <div className="md:col-span-8 p-6 sm:p-8 space-y-4">
+                        <div className="md:col-span-8 p-5 sm:p-6 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-extrabold uppercase tracking-wider text-[#1F6F54]">
                               {act.organization?.name}
                             </span>
                             <div className="flex items-center gap-1.5">
                               <SimulationBadge isSimulated={act.is_simulated} />
-                              <span className="rounded-full bg-[#E9F5EE] text-[#1F6F54] px-3 py-0.5 text-xs font-bold">
+                              <span className="shape-badge-leaf bg-[#E9F5EE] border border-[#1F6F54]/25 text-[#1F6F54] px-3 py-0.5 text-xs font-bold">
                                 Terbuka
                               </span>
                             </div>
                           </div>
 
-                          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24]">
+                          <h2 className="text-lg sm:text-xl font-extrabold text-[#1C2B24]">
                             {act.title}
                           </h2>
-                          <p className="text-sm text-[#43544B] leading-relaxed">{act.description}</p>
+                          <p className="text-xs sm:text-sm text-[#43544B] line-clamp-2 leading-relaxed">{act.description}</p>
 
-                          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#55685E] pt-1">
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#55685E] pt-0.5">
                             <span className="inline-flex items-center gap-1.5">
                               <Calendar className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                               {formatDateTime(act.start_at)}
@@ -343,7 +341,7 @@ export default function CommunityPage() {
                                 href={`/issues/${act.linked_report.id}`}
                                 className="inline-flex items-center gap-1 font-bold text-[#1F6F54] hover:underline"
                               >
-                                Laporan {act.linked_report.tracking_code}
+                                {act.linked_report.tracking_code}
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </Link>
                             )}
@@ -351,7 +349,7 @@ export default function CommunityPage() {
                         </div>
 
                         {/* Perforated Right Stub with Circular Progress Ring */}
-                        <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-dashed border-[#DCE4DB] p-6 sm:p-8 flex flex-col justify-between gap-5 bg-[#FAF8F3]/65 rounded-b-[1.5rem] md:rounded-bl-none md:rounded-r-[1.5rem]">
+                        <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-dashed border-[#DCE4DB] p-5 sm:p-6 flex flex-col justify-between gap-4 bg-[#FAF8F3]/65 rounded-b-[1.5rem] md:rounded-bl-none md:rounded-r-[1.5rem]">
                           <div className="flex items-center gap-4">
                             <SeatRing registered={act.registered_count} quota={act.volunteer_quota} />
                             <div>
@@ -364,7 +362,7 @@ export default function CommunityPage() {
 
                           <Button
                             variant={isReg ? "outline" : "primary"}
-                            className="w-full rounded-full"
+                            className="w-full"
                             onClick={() => handleVolunteer(act.id, isReg)}
                           >
                             {isReg ? (
@@ -375,7 +373,7 @@ export default function CommunityPage() {
                             ) : (
                               <>
                                 <Users className="w-4 h-4" aria-hidden="true" />
-                                Ambil Pas Relawan
+                                Ikut Relawan
                               </>
                             )}
                           </Button>
@@ -387,11 +385,11 @@ export default function CommunityPage() {
             </div>
 
             {activities.some((a) => a.impact_report) && (
-              <div className="space-y-6 pt-4">
-                <h2 className="text-2xl font-extrabold text-[#1C2B24]">
-                  Galeri Arch Kegiatan Selesai &amp; Bukti Dampak
+              <div className="space-y-5 pt-2">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24]">
+                  Dokumentasi Before / After Selesai
                 </h2>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {activities
                     .filter((a) => a.impact_report)
                     .map((act) => (
@@ -416,24 +414,24 @@ export default function CommunityPage() {
               <RevealStage
                 key={org.id}
                 variant="arch-unfold"
-                delayMs={idx * 70}
+                delayMs={idx * 65}
                 className="min-w-[82vw] sm:min-w-[340px] lg:min-w-0 snap-center"
               >
-                <div className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 pt-9 space-y-4 h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#1F6F54]">
-                  <div className="space-y-3.5">
+                <div className="shape-arch-soft bg-white border border-[#DCE4DB] p-6 pt-8 space-y-3 h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#1F6F54]">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] text-[#1F6F54] px-3 py-0.5 text-xs font-bold">
+                      <span className="shape-badge-leaf inline-flex items-center gap-1 bg-[#E9F5EE] border border-[#1F6F54]/25 text-[#1F6F54] px-3 py-0.5 text-xs font-bold">
                         <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                         Terverifikasi
                       </span>
                       <SimulationBadge isSimulated={org.is_simulated} />
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-[#1F6F54] font-semibold pt-1">
+                    <div className="flex items-center gap-2 text-xs text-[#1F6F54] font-semibold">
                       <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                       {ORG_TYPE_LABELS[org.type] || org.type}
                     </div>
-                    <h2 className="text-xl font-extrabold text-[#1C2B24]">{org.name}</h2>
-                    <p className="text-sm text-[#43544B] leading-relaxed">{org.description}</p>
+                    <h2 className="text-lg font-extrabold text-[#1C2B24]">{org.name}</h2>
+                    <p className="text-xs sm:text-sm text-[#43544B] line-clamp-2 leading-relaxed">{org.description}</p>
                   </div>
                   <div className="text-xs text-[#55685E] pt-3 border-t border-[#DCE4DB]">
                     Wilayah: {org.region?.name || "Kota Semarang"}

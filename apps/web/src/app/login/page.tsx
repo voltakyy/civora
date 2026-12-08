@@ -72,7 +72,7 @@ export default function LoginPage() {
       >
         {/* Asymmetric Arch-Soft Form Sheet (HOMELLO airiness without stiff borders) */}
         <RevealStage variant="slide-up" className="lg:col-span-6">
-          <section className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-11 space-y-6 shadow-[0_24px_55px_-28px_rgba(28,43,36,0.14)]">
+          <section className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-11 space-y-6 shadow-sm">
             <div className="space-y-2 pt-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1F6F54]">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
@@ -84,8 +84,8 @@ export default function LoginPage() {
                 as="h1"
                 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#1C2B24]"
               />
-              <p className="text-sm text-[#43544B] leading-relaxed">
-                Kelola laporan warga, koordinasikan kegiatan komunitas, atau verifikasi aksi wilayah.
+              <p className="text-xs sm:text-sm text-[#43544B]">
+                Kelola laporan, daftar relawan, atau pantau aksi wilayah.
               </p>
             </div>
 
@@ -112,7 +112,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@email.id"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                    className="shape-input-studio w-full h-12 pl-11 pr-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Masukkan kata sandi"
-                    className="w-full h-12 pl-11 pr-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                    className="shape-input-studio w-full h-12 pl-11 pr-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
 
         {/* Chamfered Dark Vault Switcher (Unboxed interactive ruled items inside) */}
         <RevealStage variant="arch-unfold" delayMs={100} className="lg:col-span-6">
-          <aside className="shape-chamfer-lg bg-[#1C2B24] text-[#FAF8F3] p-7 sm:p-10 space-y-6 shadow-[0_30px_60px_-28px_rgba(28,43,36,0.45)]">
+          <aside className="shape-chamfer-lg bg-[#1C2B24] text-[#FAF8F3] p-7 sm:p-10 space-y-6 shadow-md">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/15 pb-5">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-[#F28C38]">
@@ -166,7 +166,7 @@ export default function LoginPage() {
                   Akun Demo Multi-Role (1 Klik)
                 </h2>
               </div>
-              <span className="shape-diagonal-tab bg-[#CDE7D8] px-3.5 py-1 text-xs font-bold text-[#1C2B24] tabular-nums">
+              <span className="shape-dossier-tag bg-[#CDE7D8] pl-3 py-1 text-xs font-bold text-[#1C2B24] tabular-nums">
                 Pass: civora2027
               </span>
             </div>
@@ -178,11 +178,11 @@ export default function LoginPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => submitLogin(acc.email, "civora2027")}
-                  className="group w-full text-left py-4 px-3 -mx-3 rounded-2xl hover:bg-white/10 hover:pl-5 transition-all duration-300"
+                  className="group w-full text-left py-3.5 px-3 -mx-3 shape-stepped-tab border-transparent hover:bg-white/10 hover:pl-4 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold text-white flex items-center gap-2.5">
-                      <span className="shape-diagonal-tab bg-[#F28C38] text-[#1C2B24] px-2.5 py-0.5 text-[10px] font-extrabold uppercase">
+                      <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-2.5 py-0.5 text-[10px] font-extrabold uppercase">
                         {acc.roleTag}
                       </span>
                       {acc.label}

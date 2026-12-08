@@ -39,7 +39,6 @@
 @layer base {
   html {
     color-scheme: light;
-    scroll-behavior: smooth;
     scrollbar-color: #6D8276 #FAF8F3;
   }
 
@@ -187,8 +186,43 @@
   );
 }
 
-.shape-diagonal-tab {
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+/* Architectural folded-ear dossier stamp for tracking IDs & sequence tokens (solid fill, upright left spine) */
+.shape-dossier-tag {
+  border-radius: 2px;
+  padding-right: 0.9rem;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+}
+
+/* Asymmetric stepped architectural tab for interactive filters & tab rails (preserves unbroken border) */
+.shape-stepped-tab {
+  border-radius: 3px 14px 3px 14px;
+  border: 1px solid rgba(28, 43, 36, 0.14);
+}
+
+/* Compact stepped badge harmonizing with dossier stamps */
+.shape-badge-leaf {
+  border-radius: 3px 10px 3px 10px;
+}
+
+/* Tactile asymmetric architectural form control */
+.shape-input-studio {
+  border-radius: 5px 14px 5px 14px;
+}
+
+@supports (corner-shape: squircle) {
+  .shape-stepped-tab {
+    corner-shape: squircle;
+    border-radius: 5px 16px 5px 16px;
+  }
+
+  .shape-badge-leaf {
+    corner-shape: squircle;
+    border-radius: 4px 12px 4px 12px;
+  }
+
+  .shape-input-studio {
+    corner-shape: squircle;
+  }
 }
 
 /* Perforated civic event ticket silhouette */
@@ -474,9 +508,15 @@
   }
 }
 
+.civic-marquee-wrap {
+  contain: layout paint;
+}
+
 .civic-marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: civic-marquee-scroll 30s linear infinite;
 }
 
@@ -559,7 +599,6 @@ dialog:modal {
 
 dialog::backdrop {
   background: rgba(28, 43, 36, 0.56);
-  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }

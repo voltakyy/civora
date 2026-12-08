@@ -33,7 +33,7 @@ export function PublicNavbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCE4DB]/75 bg-[#FAF8F3]/92 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#DCE4DB]/85 bg-[#FAF8F3]/98">
       <a href="#main-content" className="skip-link">
         Langsung ke konten utama
       </a>
@@ -55,7 +55,7 @@ export function PublicNavbar() {
 
         <nav
           aria-label="Utama"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-white/95 px-2 py-1.5 border border-[#DCE4DB]/85 shadow-[0_8px_24px_-16px_rgba(28,43,36,0.12)]"
+          className="hidden lg:flex items-center gap-1 rounded-full bg-white px-2 py-1.5 border border-[#DCE4DB]/85 shadow-xs"
         >
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");

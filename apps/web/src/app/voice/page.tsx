@@ -123,7 +123,7 @@ export default function VoicePage() {
 
       <main
         id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8"
+        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
       >
         <StudioSectionHead
           index="M2"
@@ -131,32 +131,29 @@ export default function VoicePage() {
           meta={`${proposals.length} Usulan Warga`}
         />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-xl">
             <MaskedHeadline
               immediate
               text="Aspirasi & Usulan Pembangunan Warga"
               as="h1"
-              className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
             />
-            <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
-              Lembar aspirasi terbuka berperingkat: dukung gagasan paling mendesak atau bentangkan
-              rincian solusi tanpa hambatan.
+            <p className="text-xs sm:text-sm text-[#43544B]">
+              Dukung gagasan prioritas warga dan pantau tanggapan mitra secara terbuka.
             </p>
           </div>
-          <KineticLink href="/dashboard/voice" label="Ajukan Usulan Baru" tone="primary" size="lg" />
+          <KineticLink href="/dashboard/voice" label="Ajukan Usulan" tone="primary" size="lg" />
         </div>
 
-        <div className="shape-leaf-flip border border-[#1D5B6B]/25 bg-[#EAF3F5] px-5 py-3.5 text-xs sm:text-sm text-[#1C2B24] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#1D5B6B] shrink-0 mt-0.5" aria-hidden="true" />
-          <p>
-            <strong>Catatan Tata Kelola:</strong> Dukungan warga di CIVORA Voice berfungsi sebagai
-            masukan partisipatif untuk peninjauan program mitra, bukan keputusan otomatis atas
-            alokasi anggaran pemerintah.
-          </p>
+        <div className="shape-badge-leaf border border-[#1D5B6B]/25 bg-[#EAF3F5] px-3.5 py-2 text-xs text-[#1C2B24] flex items-center gap-2">
+          <Info className="w-3.5 h-3.5 text-[#1D5B6B] shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Catatan:</strong> Dukungan CIVORA Voice adalah masukan partisipatif, bukan keputusan alokasi anggaran otomatis.
+          </span>
         </div>
 
-        <div className="py-4 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="py-3.5 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative sm:col-span-2">
             <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
@@ -165,14 +162,14 @@ export default function VoicePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari gagasan atau usulan warga..."
-              className="w-full h-11 pl-10 pr-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="shape-input-studio w-full h-11 pl-10 pr-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
             />
           </div>
           <select
             aria-label="Filter kategori usulan"
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="h-11 px-4 rounded-full border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+            className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
           >
             <option value="">Semua Kategori Usulan</option>
             {categories.map((c) => (
@@ -187,31 +184,31 @@ export default function VoicePage() {
           <EmptyState
             icon={<Megaphone className="w-5 h-5" aria-hidden="true" />}
             title="Belum ada usulan yang cocok"
-            description="Jadilah warga pertama yang menyampaikan usulan perbaikan lingkungan Anda."
+            description="Ubah pencarian atau kirim gagasan perbaikan lingkungan."
             action={<KineticLink href="/dashboard/voice" label="Tulis Usulan" tone="primary" />}
           />
         ) : (
-          <div className="space-y-10">
+          <div className="space-y-8">
             {/* #01 Spotlight Proposal inside Soft Sage Arch-Top Showcase */}
             {featured && (
               <RevealStage variant="arch-unfold">
-                <article className="shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-8 space-y-3">
+                <article className="shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-8 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="shape-diagonal-tab bg-[#F28C38] text-[#1C2B24] px-3 py-0.5 text-xs font-extrabold">
-                        Prioritas #01 Dukungan Tertinggi
+                      <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-3 py-0.5 text-xs font-extrabold">
+                        #01 Prioritas Dukungan
                       </span>
-                      <span className="rounded-full bg-white text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
+                      <span className="shape-badge-leaf bg-white border border-[#DCE4DB] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
                         {featured.category?.name || "Usulan Warga"}
                       </span>
                       <SimulationBadge isSimulated={featured.is_simulated} />
                     </div>
                     <button type="button" onClick={() => openDetail(featured.id)} className="text-left group block">
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors">
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors">
                         {featured.title}
                       </h2>
                     </button>
-                    <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#43544B] line-clamp-2 leading-relaxed">
                       {featured.proposed_solution}
                     </p>
                     <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
@@ -219,12 +216,12 @@ export default function VoicePage() {
                         <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
                         {featured.address_text || featured.region?.name}
                       </span>
-                      <span>Oleh {featured.author?.full_name || "Warga"}</span>
+                      <span>{featured.author?.full_name || "Warga"}</span>
                       <span className="tabular-nums">{formatDate(featured.created_at)}</span>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 shape-leaf bg-[#1C2B24] text-white p-6 space-y-4">
+                  <div className="lg:col-span-4 shape-leaf bg-[#1C2B24] text-white p-5 space-y-3">
                     <div className="flex items-baseline justify-between">
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#CDE7D8]">
                         Suara Warga
@@ -233,7 +230,7 @@ export default function VoicePage() {
                         {PROPOSAL_STATUS_LABELS[featured.status] || featured.status}
                       </span>
                     </div>
-                    <div className="text-4xl font-extrabold text-white tabular-nums">
+                    <div className="text-3xl font-extrabold text-white tabular-nums">
                       <CountUpValue value={featured.support_count} />
                       <span className="text-sm font-medium text-[#CDE7D8] ml-2">dukungan</span>
                     </div>
@@ -242,16 +239,15 @@ export default function VoicePage() {
                         size="sm"
                         variant={featured.user_voted ? "accent" : "primary"}
                         onClick={() => handleVote(featured.id)}
-                        className="rounded-full flex-1"
+                        className="flex-1"
                       >
                         <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                        {featured.user_voted ? "Didukung" : "Beri Dukungan"}
+                        {featured.user_voted ? "Didukung" : "Dukung"}
                       </Button>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => openDetail(featured.id)}
-                        className="rounded-full"
                       >
                         <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                         {featured.comment_count ?? 0}
@@ -268,18 +264,18 @@ export default function VoicePage() {
                 {rest.map((p, idx) => {
                   const isExpanded = expandedId === p.id;
                   return (
-                    <li key={p.id} className="civic-ruled-row py-6 px-3 sm:px-5 transition-all">
-                      <RevealStage variant="slide-up" delayMs={idx * 65}>
+                    <li key={p.id} className="civic-ruled-row py-4 px-3 sm:px-4 transition-all">
+                      <RevealStage variant="slide-up" delayMs={idx * 55}>
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                          <div className="lg:col-span-8 space-y-2">
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="text-lg font-extrabold text-[#1F6F54] tabular-nums">
+                          <div className="lg:col-span-8 space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-xs font-extrabold tabular-nums">
                                 #{String(idx + 2).padStart(2, "0")}
                               </span>
-                              <span className="rounded-full bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
+                              <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
                                 {p.category?.name || "Usulan Warga"}
                               </span>
-                              <span className="rounded-full border border-[#DCE4DB] bg-white px-3 py-0.5 text-xs font-semibold text-[#43544B]">
+                              <span className="shape-badge-leaf border border-[#DCE4DB] bg-white px-3 py-0.5 text-xs font-semibold text-[#43544B]">
                                 {PROPOSAL_STATUS_LABELS[p.status] || p.status}
                               </span>
                               <SimulationBadge isSimulated={p.is_simulated} />
@@ -290,22 +286,22 @@ export default function VoicePage() {
                               onClick={() => openDetail(p.id)}
                               className="text-left block group"
                             >
-                              <h2 className="text-xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
+                              <h2 className="text-lg font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
                                 {p.title}
                               </h2>
                             </button>
 
-                            <div className="text-xs text-[#55685E] flex flex-wrap items-center gap-4">
+                            <div className="text-xs text-[#55685E] flex flex-wrap items-center gap-3.5">
                               <span className="inline-flex items-center gap-1.5">
                                 <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
                                 {p.address_text || p.region?.name}
                               </span>
-                              <span>Oleh {p.author?.full_name || "Warga"}</span>
+                              <span>{p.author?.full_name || "Warga"}</span>
                               <span className="tabular-nums">{formatDate(p.created_at)}</span>
                             </div>
 
                             <div className="shape-accord-panel" data-open={isExpanded ? "true" : "false"}>
-                              <div className="shape-accord-inner pt-3 space-y-2 text-sm text-[#43544B]">
+                              <div className="shape-accord-inner pt-2.5 space-y-1.5 text-xs sm:text-sm text-[#43544B]">
                                 <p>
                                   <strong className="text-[#1C2B24]">Solusi:</strong> {p.proposed_solution}
                                 </p>
@@ -321,7 +317,6 @@ export default function VoicePage() {
                               size="sm"
                               variant={p.user_voted ? "secondary" : "outline"}
                               onClick={() => handleVote(p.id)}
-                              className="rounded-full"
                             >
                               <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
                               <span className="tabular-nums">{p.support_count}</span>
@@ -330,9 +325,8 @@ export default function VoicePage() {
                               size="sm"
                               variant="ghost"
                               onClick={() => setExpandedId(isExpanded ? null : p.id)}
-                              className="rounded-full"
                             >
-                              <span>{isExpanded ? "Tutup Ringkasan" : "Ringkasan"}</span>
+                              <span>{isExpanded ? "Tutup" : "Ringkasan"}</span>
                               <ChevronDown
                                 className={`w-3.5 h-3.5 transition-transform duration-300 ${
                                   isExpanded ? "rotate-180" : ""
@@ -344,7 +338,6 @@ export default function VoicePage() {
                               size="sm"
                               variant="primary"
                               onClick={() => openDetail(p.id)}
-                              className="rounded-full"
                             >
                               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                               Diskusi ({p.comment_count ?? 0})

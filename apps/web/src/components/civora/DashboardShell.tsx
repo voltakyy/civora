@@ -93,7 +93,7 @@ export function DashboardShell({
       </a>
 
       {/* Cozy heal.me-inspired Top Floating Workspace Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F3]/92 backdrop-blur-sm border-b border-[#DCE4DB]/70">
+      <header className="sticky top-0 z-40 bg-[#FAF8F3]/98 border-b border-[#DCE4DB]/85">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-11">
@@ -113,7 +113,7 @@ export function DashboardShell({
           <div className="hidden xl:flex flex-1 min-w-0 justify-center px-2">
             <nav
               aria-label="Navigasi ruang kerja"
-              className="inline-flex max-w-full items-center gap-0.5 rounded-full bg-white px-1.5 py-1.5 border border-[#DCE4DB]/85 shadow-[0_8px_24px_-16px_rgba(28,43,36,0.12)] overflow-x-auto"
+              className="inline-flex max-w-full items-center gap-0.5 rounded-full bg-white px-1.5 py-1.5 border border-[#DCE4DB]/85 shadow-xs overflow-x-auto"
             >
               {allLinks.map((item) => {
                 const Icon = item.icon;
