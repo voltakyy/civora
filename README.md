@@ -1,12 +1,12 @@
-# CIVORA — Connected Civic Ecosystem
+# CIVORA: Connected Civic Ecosystem
 
 > **Connecting People, Government, and Communities to Build Better Cities.**  
 > *From Reporting Problems to Creating Collective Solutions.*
 
-[![Theme](https://img.shields.io/badge/Techcomfest%202027-Smart%20Governance%20%26%20Public%20Service-153B50?style=flat-square)](#)
-[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%C2%B7%20TypeScript%20%C2%B7%20Tailwind%20v4-167D83?style=flat-square)](#)
-[![Backend](https://img.shields.io/badge/Backend-Go%20%C2%B7%20Echo%20v4%20%C2%B7%20GORM-153B50?style=flat-square)](#)
-[![Database](https://img.shields.io/badge/Database-PostgreSQL%2016%20%2F%20Local%20SQLite-27845B?style=flat-square)](#)
+[![Theme](https://img.shields.io/badge/Techcomfest%202027-Smart%20Governance%20%26%20Public%20Service-1C2B24?style=flat-square)](#)
+[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015%20%C2%B7%20TypeScript%20%C2%B7%20Tailwind%20v4-1F6F54?style=flat-square)](#)
+[![Backend](https://img.shields.io/badge/Backend-Go%20%C2%B7%20Echo%20v4%20%C2%B7%20GORM-1C2B24?style=flat-square)](#)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL%2016%20%2F%20Local%20SQLite-F28C38?style=flat-square)](#)
 
 **CIVORA** is a full-stack Civic Technology (CivicTech) web platform built for **Techcomfest 2027 (Smart Governance & Public Service)**. Rather than functioning as a one-way complaint inbox, CIVORA integrates citizen reporting, participatory proposals, public service directories, community mobilization, accountability timelines, and regional data analytics into a single connected civic ecosystem.
 
@@ -50,7 +50,7 @@ flowchart LR
 
 ## Technical Architecture
 
-CIVORA uses a **Modular Monolith** backend paired with a **Next.js App Router** frontend, styled with the **Ocean Trust** design system (`#153B50` Primary Navy, `#167D83` Secondary Teal, `#70B7A5` Accent Mint, `#F4F6F2` Ivory Canvas, `Plus Jakarta Sans` + `Inter`).
+CIVORA uses a **Modular Monolith** backend paired with a **Next.js App Router** frontend, styled with the **Gotong Royong** design system (`#1F6F54` Primary Forest Green, `#1C2B24` Deep Charcoal Ink, `#F28C38` Harvest Orange Accent, `#CDE7D8` Sage Mint, `#FAF8F3` Warm Cream Paper, `Plus Jakarta Sans` + `Inter`), architectural surfaces (dossier corner tags, stepped filter tabs, scoop event tickets), and **Lenis** smooth vertical-to-horizontal showcase navigation.
 
 ```text
 civora/
@@ -64,10 +64,10 @@ civora/
 │   │       ├── seed/               # Kota Semarang pilot simulation seeder + local SVG evidence
 │   │       └── modules/            # auth, users, organizations, meta, reports, activities,
 │   │                               # proposals, services, transparency, analytics, admin, uploads
-│   └── web/                        # Next.js 15 (App Router, TypeScript, Tailwind CSS v4)
+│   └── web/                        # Next.js 15 (App Router, TypeScript, Tailwind CSS v4, Lenis)
 │       └── src/
 │           ├── app/                # Public pages + /dashboard/* workspace + runtime /api/v1 proxy
-│           ├── components/         # Ocean Trust primitives, Leaflet CivicMap, Recharts, Before/After slider
+│           ├── components/         # Gotong Royong primitives, SmoothScrollProvider, motion, Leaflet CivicMap, Recharts, Before/After slider
 │           └── lib/                # Types, API client, formatters
 ├── deploy/                         # VPS Deployment Guide, Caddyfile & systemd units
 ├── docs/                           # PRD & 5-minute Techcomfest demo script
@@ -77,7 +77,7 @@ civora/
 ```
 
 ### Dual Local Database Architecture
-- **Local Development:** Pure-Go SQLite (`apps/api/data/civora.db` with `WAL` and `FOREIGN KEYS` enabled) — runs immediately with zero external database setup.
+- **Local Development:** Pure-Go SQLite (`apps/api/data/civora.db` with `WAL` and `FOREIGN KEYS` enabled) that runs immediately with zero external database setup.
 - **VPS Production:** Local PostgreSQL 16 container via `docker-compose.yml` (or native PostgreSQL) activated automatically when `DATABASE_URL=postgres://...` is configured.
 
 ---
