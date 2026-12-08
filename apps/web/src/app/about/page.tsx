@@ -47,9 +47,8 @@ export default function AboutPage() {
       >
         <section className="space-y-4">
           <StudioSectionHead
-            index="01"
             label="Tentang CIVORA"
-            meta="Techcomfest 2027"
+            meta="Kota Semarang"
           />
           <MaskedHeadline
             immediate
@@ -67,7 +66,7 @@ export default function AboutPage() {
           <section className="shape-chamfer-lg bg-[#1C2B24] text-white p-7 sm:p-10 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#F28C38]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#CDE7D8]">
                   Diagram Interaktif Siklus Tertutup
                 </div>
                 <h2 className="text-2xl font-extrabold text-white mt-1">
@@ -88,7 +87,7 @@ export default function AboutPage() {
                       onClick={() => setActiveNode(idx)}
                       className={`w-full text-left px-5 py-4 rounded-2xl transition-all flex items-center justify-between gap-3 ${
                         selected
-                          ? "bg-[#F28C38] text-[#1C2B24] font-bold translate-x-1"
+                          ? "bg-[#1F6F54] text-white font-bold translate-x-1"
                           : "bg-white/8 text-[#D8E6DD] hover:bg-white/14 hover:text-white"
                       }`}
                     >
@@ -136,7 +135,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-7 shape-leaf bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-8 space-y-4">
-            <span className="shape-dossier-tag inline-block bg-[#F28C38] pl-3 py-1 text-xs font-bold text-[#1C2B24]">
+            <span className="shape-dossier-tag inline-block bg-[#1F6F54] pl-3 py-1 text-xs font-bold text-white">
               Pendekatan CIVORA
             </span>
             <h2 className="text-2xl font-extrabold text-[#1C2B24]">Action Network &amp; Audit Terbuka</h2>
@@ -159,7 +158,6 @@ export default function AboutPage() {
         {/* 6 Actors: Open Ruled Table Strip (No 6 Uniform Cards!) */}
         <section className="space-y-6">
           <StudioSectionHead
-            index="02"
             label="Enam Aktor dalam Ekosistem"
             meta="Kolaborasi Terstruktur"
           />
@@ -195,7 +193,6 @@ export default function AboutPage() {
         {/* Horizontal Stepped Roadmap Spine */}
         <section className="space-y-6">
           <StudioSectionHead
-            index="03"
             label="Peta Jalan Ekspansi"
             meta="Skalabilitas Berkelanjutan"
           />
@@ -215,7 +212,7 @@ export default function AboutPage() {
                 key={step}
                 className={`min-w-[220px] lg:min-w-0 p-5 text-xs font-bold leading-relaxed ${
                   i === 0
-                    ? "shape-chamfer bg-[#1C2B24] text-[#F28C38]"
+                    ? "shape-chamfer bg-[#1C2B24] text-[#CDE7D8]"
                     : "shape-leaf bg-white border border-[#DCE4DB] text-[#1C2B24]"
                 }`}
               >

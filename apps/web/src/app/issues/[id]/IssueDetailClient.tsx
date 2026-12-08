@@ -142,8 +142,7 @@ export function IssueDetailClient() {
         </div>
 
         <StudioSectionHead
-          index="AUDIT"
-          label="Rekam Akuntabilitas Laporan"
+          label="Kota Semarang · Rekam Akuntabilitas Laporan"
           meta={data?.report.tracking_code || "CVR-2027"}
         />
 
@@ -161,7 +160,7 @@ export function IssueDetailClient() {
               <article className="space-y-6 pb-8 border-b border-[#DCE4DB]">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-3 py-1 text-xs font-bold font-mono tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-3 py-1 text-xs font-bold font-mono tabular-nums">
                       {data.report.tracking_code}
                     </span>
                     <StatusBadge status={data.report.status} />
@@ -184,7 +183,7 @@ export function IssueDetailClient() {
                     Pelapor: <strong className="text-[#1C2B24]">{data.reporter_name}</strong>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                     {data.report.address_text} ({data.report.region?.name})
                   </span>
                   <span className="tabular-nums">{formatDateTime(data.report.created_at)}</span>
@@ -325,7 +324,7 @@ export function IssueDetailClient() {
                             <span>{cm.user?.full_name || "Warga"}</span>
                             {cm.is_official && (
                               <span className="shape-badge-leaf inline-flex items-center gap-1 bg-[#1C2B24] text-white px-2.5 py-0.5 text-[10px]">
-                                <ShieldCheck className="w-3 h-3 text-[#F28C38]" aria-hidden="true" />
+                                <ShieldCheck className="w-3 h-3 text-[#CDE7D8]" aria-hidden="true" />
                                 {cm.organization?.name || "Resmi"}
                               </span>
                             )}
@@ -373,7 +372,7 @@ export function IssueDetailClient() {
               <div className="shape-leaf-flip bg-[#1C2B24] text-white p-6 space-y-4 shadow-md">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-bold text-white">Titik Koordinat Laporan</h2>
-                  <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-2.5 py-0.5 text-[11px] font-bold">
+                  <span className="shape-dossier-tag bg-[#1F6F54] text-white pl-2.5 py-0.5 text-[11px] font-bold">
                     GPS Terpetakan
                   </span>
                 </div>

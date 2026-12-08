@@ -94,7 +94,7 @@ export function ScrollProgressRail({
       >
         <div
           ref={barRef}
-          className="h-full w-full origin-left bg-[#F28C38]"
+          className="h-full w-full origin-left bg-[#1F6F54]"
           style={{ transform: "scaleX(0)" }}
         />
       </div>
@@ -114,7 +114,7 @@ export function ScrollProgressRail({
                 aria-label={`Lompat ke ${wp.label}`}
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold tabular-nums transition-all ${
                   active
-                    ? "bg-[#1C2B24] text-[#F28C38] scale-105"
+                    ? "bg-[#1F6F54] text-white scale-105"
                     : "text-[#55685E] hover:bg-[#FAF8F3] hover:text-[#1C2B24]"
                 }`}
               >
@@ -581,19 +581,19 @@ export function HorizontalScrollShowcase({
             </div>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div className="mt-2 flex items-center gap-5 overflow-x-auto no-scrollbar">
             {slideLabels.map((lbl, i) => (
               <button
                 key={lbl}
                 type="button"
                 onClick={() => jumpToSlide(i)}
-                className={`shape-stepped-tab px-3.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`py-1.5 text-xs transition-colors whitespace-nowrap border-b-2 ${
                   activeSlide === i
-                    ? "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] shadow-xs font-bold"
-                    : "bg-white/85 text-[#55685E] hover:text-[#1C2B24]"
+                    ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+                    : "border-transparent text-[#55685E] font-medium hover:text-[#1C2B24]"
                 }`}
               >
-                0{i + 1} · {lbl}
+                {i + 1}. {lbl}
               </button>
             ))}
           </div>

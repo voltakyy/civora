@@ -40,8 +40,8 @@ export function PublicNavbar() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-11 group">
-          <div className="w-10 h-10 rounded-2xl bg-[#1F6F54] text-white flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105">
-            <ShieldCheck className="w-5 h-5 text-[#F28C38]" aria-hidden="true" />
+          <div className="shape-stepped-tab border-transparent w-10 h-10 bg-[#1F6F54] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <ShieldCheck className="w-5 h-5 text-[#CDE7D8]" aria-hidden="true" />
           </div>
           <div className="leading-none">
             <span className="font-extrabold text-base tracking-tight text-[#1C2B24] block">
@@ -55,7 +55,7 @@ export function PublicNavbar() {
 
         <nav
           aria-label="Utama"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-white px-2 py-1.5 border border-[#DCE4DB]/85 shadow-xs"
+          className="hidden lg:flex items-center gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -65,10 +65,10 @@ export function PublicNavbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+                  "py-2 text-sm whitespace-nowrap transition-colors border-b-2",
                   active
-                    ? "bg-[#1C2B24] text-white font-semibold"
-                    : "text-[#43544B] hover:text-[#1C2B24] hover:bg-[#FAF8F3]"
+                    ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+                    : "border-transparent text-[#43544B] font-medium hover:text-[#1C2B24] hover:border-[#DCE4DB]"
                 )}
               >
                 {item.label}
@@ -77,17 +77,17 @@ export function PublicNavbar() {
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {user ? (
             <>
               <Link
                 href="/dashboard/notifications"
-                className="relative min-w-11 min-h-11 inline-flex items-center justify-center rounded-full bg-white border border-[#DCE4DB] text-[#43544B] hover:border-[#1F6F54] hover:text-[#1C2B24] transition-colors"
+                className="relative min-w-10 min-h-10 inline-flex items-center justify-center text-[#43544B] hover:text-[#1C2B24] transition-colors"
                 aria-label={`Notifikasi${unreadNotifications > 0 ? `, ${unreadNotifications} belum dibaca` : ""}`}
               >
                 <Bell className="w-4 h-4" aria-hidden="true" />
                 {unreadNotifications > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#A93232] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-[#A93232] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                     {unreadNotifications}
                   </span>
                 )}
@@ -95,9 +95,9 @@ export function PublicNavbar() {
               <Link
                 href="/dashboard"
                 className={buttonClasses({
-                  variant: "secondary",
+                  variant: "outline",
                   size: "sm",
-                  className: "rounded-full px-4",
+                  className: "px-4",
                 })}
               >
                 <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function PublicNavbar() {
             <>
               <Link
                 href="/login"
-                className="civic-studio-link px-2.5 min-h-11 text-sm font-semibold text-[#1C2B24]"
+                className="civic-studio-link px-2 min-h-10 text-sm font-semibold text-[#1C2B24]"
               >
                 Masuk
               </Link>
@@ -126,7 +126,7 @@ export function PublicNavbar() {
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="mobile-nav-menu"
-          className="lg:hidden inline-flex items-center gap-2 px-3.5 min-h-11 rounded-full bg-white border border-[#DCE4DB] text-sm font-semibold text-[#1C2B24] hover:border-[#1F6F54]"
+          className="lg:hidden shape-stepped-tab inline-flex items-center gap-2 px-3.5 min-h-10 bg-white text-sm font-semibold text-[#1C2B24] hover:border-[#1F6F54]"
         >
           {open ? (
             <X className="w-4 h-4" aria-hidden="true" />
@@ -159,7 +159,7 @@ export function PublicNavbar() {
                 )}
               >
                 <span>{item.label}</span>
-                <span className="text-xs font-medium text-[#F28C38] tabular-nums">
+                <span className="text-xs font-medium text-[#CDE7D8] tabular-nums">
                   0{idx + 1}
                 </span>
               </Link>
@@ -170,7 +170,7 @@ export function PublicNavbar() {
               <Link
                 href="/dashboard"
                 onClick={() => setOpen(false)}
-                className={buttonClasses({ variant: "accent", className: "w-full rounded-full" })}
+                className={buttonClasses({ variant: "primary", className: "w-full" })}
               >
                 Buka Ruang Kerja ({user.full_name})
               </Link>
@@ -179,14 +179,14 @@ export function PublicNavbar() {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center min-h-12 px-5 rounded-full border border-[#CDE7D8]/35 text-white font-semibold text-sm hover:bg-white/10"
+                  className="inline-flex items-center justify-center min-h-12 px-5 shape-stepped-tab border-[#CDE7D8]/35 text-white font-semibold text-sm hover:bg-white/10"
                 >
                   Masuk / Akun Demo
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setOpen(false)}
-                  className={buttonClasses({ variant: "accent", className: "w-full rounded-full" })}
+                  className={buttonClasses({ variant: "primary", className: "w-full" })}
                 >
                   Daftar Akun Warga
                 </Link>

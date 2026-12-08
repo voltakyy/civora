@@ -337,8 +337,8 @@ export default function HomePage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F5EE] px-3 py-0.5 text-xs font-bold text-[#1F6F54]">
-            Slide 01 · Bukti Lapangan
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F6F54] px-3 py-0.5 text-xs font-bold text-white">
+            Bukti Lapangan
           </span>
           <h3 className="text-base sm:text-lg font-extrabold text-[#1C2B24]">
             Perbandingan Interaktif Before / After
@@ -427,7 +427,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-0.5 flex items-center justify-between gap-2 text-xs text-[#43544B]">
                   <span className="inline-flex items-center gap-1.5 truncate">
-                    <MapPin className="w-3.5 h-3.5 text-[#F28C38] shrink-0" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-[#1F6F54] shrink-0" aria-hidden="true" />
                     <span className="truncate">{item.report.address_text}</span>
                   </span>
                   <span className="font-bold text-[#1C2B24] inline-flex items-center gap-1 shrink-0">
@@ -475,14 +475,14 @@ export default function HomePage() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F28C38] px-3 py-0.5 text-xs font-bold text-[#1C2B24]">
-                Slide 03 · Peta Wilayah Pilot
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F6F54] px-3 py-0.5 text-xs font-bold text-white">
+                Peta Wilayah Pilot
               </span>
               <h3 className="text-base sm:text-lg font-extrabold text-white">
                 Sebaran Masalah Kota Semarang
               </h3>
             </div>
-            <KineticLink href="/issues" label="Buka Peta Penuh" tone="accent" />
+            <KineticLink href="/issues" label="Buka Peta Penuh" tone="primary" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-0">
@@ -562,7 +562,7 @@ export default function HomePage() {
                     className="block rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-mono font-semibold text-[#F28C38]">{m.tracking_code}</span>
+                      <span className="font-mono font-semibold text-[#CDE7D8]">{m.tracking_code}</span>
                       <span
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: markerTone(m.status) }}
@@ -619,8 +619,8 @@ export default function HomePage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#DCE4DB]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C2B24] px-3 py-0.5 text-xs font-bold text-[#F28C38]">
-            Slide 04 · Audit Kronologis
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F6F54] px-3 py-0.5 text-xs font-bold text-white">
+            Audit Kronologis
           </span>
           <h3 className="text-base sm:text-lg font-extrabold text-[#1C2B24]">
             Aktivitas Laporan Warga Terbaru
@@ -691,9 +691,8 @@ export default function HomePage() {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10 space-y-9"
         >
           <StudioSectionHead
-            index="00"
-            label="Ekosistem Sipil Gotong Royong"
-            meta="Semarang Pilot · 2027"
+            label="Kota Semarang · Pembaruan 2 Des 2026"
+            meta="Tembalang, Pedurungan & Pandanaran"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -708,7 +707,7 @@ export default function HomePage() {
 
             <RevealStage variant="slide-up" delayMs={120} className="lg:col-span-4 space-y-4">
               <p className="text-sm sm:text-base text-[#43544B] leading-relaxed">
-                Lapor isu lingkungan, ikuti aksi relawan, dan pantau bukti penyelesaian Kota Semarang dalam satu tempat.
+                Dari lampu jalan mati di Jl. Pandanaran hingga revitalisasi taman Tembalang, pantau progres penanganan di Kota Semarang.
               </p>
 
               <form action={withBasePath("/issues")} method="get" className="flex items-center gap-2">
@@ -721,13 +720,13 @@ export default function HomePage() {
                     type="search"
                     name="q"
                     aria-label="Cari laporan, kode CVR, atau jalan"
-                    placeholder="Cari isu atau lokasi..."
+                    placeholder="Cari isu atau jalan di Semarang..."
                     className="shape-input-studio w-full h-11 pl-10 pr-3 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E] focus:border-[#1F6F54] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="shape-stepped-tab h-11 px-4 bg-[#1C2B24] text-[#F28C38] hover:bg-[#1F6F54] hover:text-white text-xs font-bold whitespace-nowrap transition-colors"
+                  className="shape-stepped-tab border-transparent h-11 px-4 bg-[#1F6F54] text-white hover:bg-[#175741] text-xs font-bold whitespace-nowrap transition-colors"
                 >
                   Cari
                 </button>
@@ -767,14 +766,14 @@ export default function HomePage() {
                   ) : (
                     <span className="relative inline-flex items-center gap-2 rounded-full bg-[#1F6F54] px-3.5 py-1 text-xs font-semibold text-white">
                       <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                        <span className="civic-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#F28C38]" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F28C38]" />
+                        <span className="civic-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#CDE7D8]" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3FB68B]" />
                       </span>
                       Data Aktif
                     </span>
                   )}
                   <span className="text-xs sm:text-sm text-[#CDE7D8] font-medium">
-                    Pilot Kota Semarang (Data Simulasi Techcomfest 2027)
+                    Pemantauan Laporan Warga · Kota Semarang
                   </span>
                 </div>
 
@@ -784,9 +783,9 @@ export default function HomePage() {
                   className="shape-stepped-tab inline-flex flex-wrap items-center gap-1.5 bg-white/8 p-1.5 border-white/15"
                 >
                   {[
-                    { id: "pulse" as const, label: "01 · Denyut Kota" },
-                    { id: "compare" as const, label: "02 · Before / After" },
-                    { id: "map" as const, label: "03 · Peta Masalah" },
+                    { id: "pulse" as const, label: "Denyut Kota" },
+                    { id: "compare" as const, label: "Before / After" },
+                    { id: "map" as const, label: "Peta Masalah" },
                   ].map((opt) => {
                     const active = heroLens === opt.id;
                     return (
@@ -798,7 +797,7 @@ export default function HomePage() {
                         onClick={() => setHeroLens(opt.id)}
                         className={`shape-badge-leaf px-3.5 min-h-9 text-xs font-semibold transition-all ${
                           active
-                            ? "bg-[#F28C38] text-[#1C2B24] font-bold shadow-xs"
+                            ? "bg-[#1F6F54] text-white font-bold shadow-xs"
                             : "text-[#D8E6DD] hover:text-white hover:bg-white/10"
                         }`}
                       >
@@ -871,8 +870,8 @@ export default function HomePage() {
                       </div>
 
                       <div className="pl-4 sm:pl-6">
-                        <div className="text-xs font-medium text-[#F28C38]">Jam Relawan</div>
-                        <div className="text-2xl sm:text-4xl font-extrabold text-[#CDE7D8] mt-1.5">
+                        <div className="text-xs font-medium text-[#CDE7D8]">Jam Relawan</div>
+                        <div className="text-2xl sm:text-4xl font-extrabold text-white mt-1.5">
                           {kpis ? (
                             <CountUpValue value={kpis.total_volunteer_hours} decimals={1} suffix="j" />
                           ) : (
@@ -897,7 +896,7 @@ export default function HomePage() {
                           : "Menghubungkan laporan terverifikasi ke aksi komunitas."}
                       </span>
                     </div>
-                    <KineticLink href="/transparency" label="Audit Publik" tone="accent" />
+                    <KineticLink href="/transparency" label="Audit Publik" tone="primary" />
                   </div>
                 </div>
               ) : heroLens === "compare" ? (
@@ -921,7 +920,7 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#CDE7D8]">
                     <span>Menampilkan {mapMarkers.length} titik koordinat aktif di Kota Semarang.</span>
-                    <KineticLink href="/issues" label="Buka Peta & Filter Lengkap" tone="accent" />
+                    <KineticLink href="/issues" label="Buka Peta & Filter Lengkap" tone="primary" />
                   </div>
                 </div>
               )}
@@ -941,12 +940,12 @@ export default function HomePage() {
             >
               {tickerPaused ? (
                 <>
-                  <Play className="w-3 h-3 text-[#F28C38]" aria-hidden="true" />
+                  <Play className="w-3 h-3 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Putar</span>
                 </>
               ) : (
                 <>
-                  <Pause className="w-3 h-3 text-[#F28C38]" aria-hidden="true" />
+                  <Pause className="w-3 h-3 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Jeda</span>
                 </>
               )}
@@ -956,7 +955,7 @@ export default function HomePage() {
               <div className="civic-marquee-track items-center gap-8 text-xs font-medium text-[#43544B] tabular-nums">
                 {[...tickerEntries, ...tickerEntries].map((item, idx) => (
                   <span key={`${item}-${idx}`} className="inline-flex items-center gap-2.5 whitespace-nowrap">
-                    <span className="w-2 h-2 rounded-full bg-[#F28C38]" aria-hidden="true" />
+                    <span className="w-2 h-2 rounded-full bg-[#1F6F54]" aria-hidden="true" />
                     <span>{item}</span>
                   </span>
                 ))}
@@ -965,10 +964,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* [ 01 ] Pinned Horizontal Scroll Gallery Showcase */}
+        {/* Pinned Horizontal Scroll Gallery Showcase */}
         <HorizontalScrollShowcase
           id="bukti-dampak"
-          eyebrow="[ 01 ] Eksplorasi Horizontal"
+          eyebrow="Eksplorasi Lapangan"
           title="Bukti Nyata dari Lapangan."
           subtitle="Scroll untuk menelusuri Before/After, isu siap aksi, peta Semarang, dan log terbaru."
           slideLabels={["Before / After", "Action Network", "Peta Semarang", "Log Aktivitas"]}
@@ -976,12 +975,11 @@ export default function HomePage() {
           {horizontalSlides}
         </HorizontalScrollShowcase>
 
-        {/* [ 02 ] Dark Architectural Module Selector + Clip-Wipe Stage */}
+        {/* Dark Architectural Module Selector + Clip-Wipe Stage */}
         <section id="arsitektur-modul" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="civic-stage-dark shape-leaf-flip p-6 sm:p-10 lg:p-14 space-y-12">
             <StudioSectionHead
-              index="02"
-              label="Arsitektur Modul & Siklus Kerja"
+              label="Arsitektur Ekosistem Kota Semarang"
               meta="6 Modul Terpadu"
               dark
             />
@@ -1020,7 +1018,7 @@ export default function HomePage() {
                         <div className="flex items-baseline gap-4 min-w-0">
                           <span
                             className={`text-xs font-bold tabular-nums shrink-0 ${
-                              selected ? "text-[#F28C38]" : "text-[#CDE7D8]/70"
+                              selected ? "text-[#CDE7D8]" : "text-[#9BB5A8]"
                             }`}
                           >
                             {mod.code}
@@ -1031,7 +1029,7 @@ export default function HomePage() {
                         </div>
                         <ArrowRight
                           className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                            selected ? "text-[#F28C38] translate-x-1" : "text-white/35"
+                            selected ? "text-[#CDE7D8] translate-x-1" : "text-white/35"
                           }`}
                           aria-hidden="true"
                         />
@@ -1059,7 +1057,7 @@ export default function HomePage() {
                         {currentModule.title}
                       </h3>
                     </div>
-                    <div className="shape-leaf w-12 h-12 bg-[#1F6F54] text-[#F28C38] flex items-center justify-center shrink-0">
+                    <div className="shape-leaf w-12 h-12 bg-[#1F6F54] text-[#FAF8F3] flex items-center justify-center shrink-0">
                       <CurrentModuleIcon className="w-6 h-6" aria-hidden={true} />
                     </div>
                   </div>
@@ -1107,7 +1105,7 @@ export default function HomePage() {
                       onClick={() => setActiveStageIdx(i)}
                       aria-label={`Fokus Tahap ${st.step}`}
                       className={`h-2 rounded-full transition-all duration-300 ${
-                        activeStageIdx === i ? "w-8 bg-[#F28C38]" : "w-2 bg-white/30 hover:bg-white/60"
+                        activeStageIdx === i ? "w-8 bg-[#3FB68B]" : "w-2 bg-white/30 hover:bg-white/60"
                       }`}
                     />
                   ))}
@@ -1120,7 +1118,7 @@ export default function HomePage() {
                     <li
                       key={stage.step}
                       className={`border-t pt-4 transition-all duration-300 ${
-                        focused ? "border-[#F28C38] opacity-100" : "border-white/15 opacity-75 hover:opacity-100"
+                        focused ? "border-[#3FB68B] opacity-100" : "border-white/15 opacity-75 hover:opacity-100"
                       }`}
                     >
                       <button
@@ -1130,7 +1128,7 @@ export default function HomePage() {
                       >
                         <span
                           className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
-                            focused ? "bg-[#F28C38] text-[#1C2B24]" : "bg-white/10 text-[#CDE7D8]"
+                            focused ? "bg-[#1F6F54] text-white" : "bg-white/10 text-[#CDE7D8]"
                           }`}
                         >
                           Tahap {stage.step}
@@ -1146,11 +1144,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* [ 03 ] Zero-Box Open Editorial Role Invitation Band */}
+        {/* Zero-Box Open Editorial Role Invitation Band */}
         <section id="uji-peran" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 space-y-8">
           <StudioSectionHead
-            index="03"
-            label="Akses Cepat Peran"
+            label="Jalur Akses Pengguna"
             meta="Demo 1-Klik"
           />
 
@@ -1164,7 +1161,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3">
-              <KineticLink href="/login" label="Portal Demo 1-Klik" tone="accent" size="lg" />
+              <KineticLink href="/login" label="Portal Demo 1-Klik" tone="primary" size="lg" />
               <KineticLink href="/register" label="Daftar Akun" tone="light" size="lg" />
             </div>
           </RevealStage>
@@ -1183,7 +1180,7 @@ export default function HomePage() {
               {
                 num: "02",
                 icon: Users,
-                shape: "shape-chamfer bg-[#F28C38] text-[#1C2B24]",
+                shape: "shape-chamfer bg-[#E9F5EE] text-[#1F6F54]",
                 role: "Komunitas & Kampus",
                 detail: "Ambil isu komunitas dan unggah bukti Before/After.",
                 href: "/community",
@@ -1199,7 +1196,7 @@ export default function HomePage() {
               {
                 num: "04",
                 icon: BarChart3,
-                shape: "shape-leaf-flip bg-[#1C2B24] text-[#F28C38]",
+                shape: "shape-leaf-flip bg-[#1C2B24] text-[#CDE7D8]",
                 role: "Administrator Platform",
                 detail: "Moderasi laporan, verifikasi komunitas, pantau audit.",
                 href: "/transparency",

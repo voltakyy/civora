@@ -109,11 +109,10 @@ export function DashboardShell({
             </Link>
           </div>
 
-          {/* Center Floating Capsule Navigation (heal.me pattern) */}
-          <div className="hidden xl:flex flex-1 min-w-0 justify-center px-2">
+          <div className="hidden xl:flex flex-1 min-w-0 justify-center px-3">
             <nav
               aria-label="Navigasi ruang kerja"
-              className="inline-flex max-w-full items-center gap-0.5 rounded-full bg-white px-1.5 py-1.5 border border-[#DCE4DB]/85 shadow-xs overflow-x-auto"
+              className="inline-flex max-w-full items-center gap-4 overflow-x-auto"
             >
               {allLinks.map((item) => {
                 const Icon = item.icon;
@@ -124,10 +123,10 @@ export function DashboardShell({
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0",
+                      "inline-flex items-center gap-1.5 py-2 border-b-2 text-xs font-semibold whitespace-nowrap transition-colors shrink-0",
                       active
-                        ? "bg-[#1C2B24] text-white"
-                        : "text-[#43544B] hover:text-[#1C2B24] hover:bg-[#FAF8F3]"
+                        ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+                        : "border-transparent text-[#43544B] hover:text-[#1C2B24] hover:border-[#DCE4DB]"
                     )}
                   >
                     <Icon className={cn("w-3.5 h-3.5", active ? "text-[#F28C38]" : "text-[#1F6F54]")} aria-hidden="true" />

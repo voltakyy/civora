@@ -114,15 +114,17 @@ export default function DashboardReportsPage() {
       <div
         role="tablist"
         aria-label="Filter tampilan daftar laporan"
-        className="flex flex-wrap gap-2 border-b border-[#DCE4DB] pb-3.5"
+        className="flex flex-wrap gap-6 border-b border-[#DCE4DB]"
       >
         <button
           type="button"
           role="tab"
           aria-selected={tab === "mine"}
           onClick={() => setTab("mine")}
-          className={`shape-stepped-tab px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-            tab === "mine" ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+          className={`border-b-2 px-1 py-3 text-xs sm:text-sm transition-colors ${
+            tab === "mine"
+              ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+              : "border-transparent text-[#55685E] hover:text-[#1C2B24] font-semibold"
           }`}
         >
           Laporan Saya ({myReports.length})
@@ -133,11 +135,13 @@ export default function DashboardReportsPage() {
             role="tab"
             aria-selected={tab === "queue"}
             onClick={() => setTab("queue")}
-            className={`shape-stepped-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-              tab === "queue" ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+            className={`border-b-2 inline-flex items-center gap-1.5 px-1 py-3 text-xs sm:text-sm transition-colors ${
+              tab === "queue"
+                ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+                : "border-transparent text-[#55685E] hover:text-[#1C2B24] font-semibold"
             }`}
           >
-            <ClipboardCheck className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+            <ClipboardCheck className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
             Antrean Verifikasi ({allReports.length})
           </button>
         )}
@@ -157,7 +161,7 @@ export default function DashboardReportsPage() {
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#F28C38] font-mono tabular-nums">
+                    <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#CDE7D8] font-mono tabular-nums">
                       {rep.tracking_code}
                     </span>
                     <StatusBadge status={rep.status} />
@@ -176,7 +180,7 @@ export default function DashboardReportsPage() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Link href={`/issues/${rep.id}`}>
-                    <Button size="sm" variant="outline" className="rounded-full">
+                    <Button size="sm" variant="outline">
                       Detail <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Button>
                   </Link>
@@ -185,7 +189,6 @@ export default function DashboardReportsPage() {
                       size="sm"
                       variant="primary"
                       onClick={() => openTransition(rep)}
-                      className="rounded-full"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                       Update Status

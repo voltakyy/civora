@@ -185,7 +185,7 @@ export default function AdminGovernancePage() {
       <div
         role="tablist"
         aria-label="Bagian tata kelola admin"
-        className="flex flex-wrap gap-2 border-b border-[#DCE4DB] pb-3.5"
+        className="flex flex-wrap gap-6 border-b border-[#DCE4DB]"
       >
         {[
           { id: "users" as const, label: `Pengguna (${users.length})`, icon: Users },
@@ -202,11 +202,13 @@ export default function AdminGovernancePage() {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(item.id)}
-              className={`shape-stepped-tab inline-flex items-center gap-1.5 px-5 min-h-10 text-xs sm:text-sm font-semibold transition-all ${
-                active ? "bg-[#1C2B24] border-[#1C2B24] text-[#F28C38] font-bold" : "bg-white text-[#43544B] hover:bg-[#E9F5EE]"
+              className={`border-b-2 inline-flex items-center gap-1.5 px-1 py-3 text-xs sm:text-sm transition-colors ${
+                active
+                  ? "border-[#1F6F54] text-[#1C2B24] font-bold"
+                  : "border-transparent text-[#55685E] hover:text-[#1C2B24] font-semibold"
               }`}
             >
-              <Icon className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+              <Icon className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
               {item.label}
             </button>
           );

@@ -18,7 +18,6 @@ import {
   Button,
   EmptyState,
   SimulationBadge,
-  SimulationBanner,
   StudioSectionHead,
 } from "@/components/ui/primitives";
 import { MaskedHeadline, RevealStage } from "@/components/ui/motion";
@@ -62,8 +61,7 @@ export default function ServicesPage() {
         className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
       >
         <StudioSectionHead
-          index="M3"
-          label="CIVORA Service · Direktori Layanan"
+          label="Kota Semarang · Direktori Layanan Publik Terverifikasi"
           meta={`${services.length} Layanan`}
         />
 
@@ -75,11 +73,9 @@ export default function ServicesPage() {
             className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
           />
           <p className="text-xs sm:text-sm text-[#43544B]">
-            Cari syarat, prosedur singkat, jam layanan, dan kontak instansi resmi.
+            Cari syarat, prosedur singkat, jam layanan, dan kontak instansi resmi Semarang.
           </p>
         </div>
-
-        <SimulationBanner compact />
 
         {/* Unboxed Filter Strip */}
         <div className="py-3.5 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -132,7 +128,7 @@ export default function ServicesPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                       <div className="lg:col-span-7 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-xs font-bold tabular-nums">
+                          <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-bold tabular-nums">
                             0{idx + 1}
                           </span>
                           <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
@@ -173,16 +169,16 @@ export default function ServicesPage() {
                             {svc.operating_hours}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                            <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                             {svc.address_text}
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap gap-2">
-                          <Button
-                            size="sm"
-                            variant={isOpen ? "secondary" : "outline"}
+                        <div className="flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
                             onClick={() => setExpandedId(isOpen ? null : svc.id)}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#1F6F54] hover:underline px-1 py-1.5"
                           >
                             <span>{isOpen ? "Tutup Syarat" : "Bentangkan Syarat"}</span>
                             <ChevronDown
@@ -191,10 +187,10 @@ export default function ServicesPage() {
                               }`}
                               aria-hidden="true"
                             />
-                          </Button>
+                          </button>
                           <Button
                             size="sm"
-                            variant="primary"
+                            variant="outline"
                             onClick={() => setSelected(svc)}
                           >
                             Detail &amp; Kontak

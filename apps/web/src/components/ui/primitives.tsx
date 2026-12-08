@@ -86,53 +86,25 @@ export function KineticLink({
   className?: string;
 }) {
   const tones = {
-    primary: {
-      wrap: "bg-[#1F6F54] text-white hover:bg-[#175540]",
-      circle: "bg-[#CDE7D8] text-[#1C2B24]",
-    },
-    dark: {
-      wrap: "bg-[#1C2B24] text-white hover:bg-[#2C4137]",
-      circle: "bg-[#F28C38] text-[#1C2B24]",
-    },
-    accent: {
-      wrap: "bg-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28]",
-      circle: "bg-[#1C2B24] text-[#FAF8F3]",
-    },
-    light: {
-      wrap: "bg-white text-[#1C2B24] border border-[#DCE4DB] hover:border-[#1F6F54]",
-      circle: "bg-[#FAF8F3] text-[#1F6F54]",
-    },
+    primary: "bg-[#1F6F54] border-[#1F6F54] text-white hover:bg-[#175540]",
+    dark: "bg-[#1C2B24] border-[#1C2B24] text-white hover:bg-[#2C4137]",
+    accent: "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] font-bold",
+    light: "bg-white text-[#1C2B24] border-[#1C2B24]/25 hover:border-[#1F6F54] hover:bg-[#FAF8F3]",
   };
-  const cfg = tones[tone];
-  const pad = size === "lg" ? "pl-5 pr-2 py-2 min-h-13 text-sm" : "pl-4 pr-1.5 py-1.5 min-h-11 text-xs sm:text-sm";
-  const circleSize = size === "lg" ? "w-9 h-9" : "w-8 h-8";
+  const pad = size === "lg" ? "px-6 py-2.5 min-h-12 text-sm" : "px-4 py-2 min-h-10 text-xs sm:text-sm";
 
   return (
     <Link
       href={href}
       className={cn(
-        "civic-kinetic inline-flex items-center justify-between gap-3 rounded-full font-semibold shadow-xs transition-colors whitespace-nowrap",
-        cfg.wrap,
+        "btn-editorial shape-stepped-tab inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shadow-xs transition-colors",
+        tones[tone],
         pad,
         className
       )}
     >
-      <span className="civic-kinetic-label">
-        <span className="civic-kinetic-text">{label}</span>
-        <span className="civic-kinetic-text-twin" aria-hidden="true">
-          {label}
-        </span>
-      </span>
-      <span
-        className={cn(
-          "civic-kinetic-circle rounded-full inline-flex items-center justify-center shrink-0",
-          cfg.circle,
-          circleSize
-        )}
-        aria-hidden="true"
-      >
-        <ArrowRight className="w-4 h-4" />
-      </span>
+      <span>{label}</span>
+      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
     </Link>
   );
 }
@@ -155,26 +127,12 @@ export function KineticButton({
   className?: string;
 }) {
   const tones = {
-    primary: {
-      wrap: "bg-[#1F6F54] text-white hover:bg-[#175540]",
-      circle: "bg-[#CDE7D8] text-[#1C2B24]",
-    },
-    dark: {
-      wrap: "bg-[#1C2B24] text-white hover:bg-[#2C4137]",
-      circle: "bg-[#F28C38] text-[#1C2B24]",
-    },
-    accent: {
-      wrap: "bg-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28]",
-      circle: "bg-[#1C2B24] text-[#FAF8F3]",
-    },
-    light: {
-      wrap: "bg-white text-[#1C2B24] border border-[#DCE4DB] hover:border-[#1F6F54]",
-      circle: "bg-[#FAF8F3] text-[#1F6F54]",
-    },
+    primary: "bg-[#1F6F54] border-[#1F6F54] text-white hover:bg-[#175540]",
+    dark: "bg-[#1C2B24] border-[#1C2B24] text-white hover:bg-[#2C4137]",
+    accent: "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] font-bold",
+    light: "bg-white text-[#1C2B24] border-[#1C2B24]/25 hover:border-[#1F6F54] hover:bg-[#FAF8F3]",
   };
-  const cfg = tones[tone];
-  const pad = size === "lg" ? "pl-5 pr-2 py-2 min-h-13 text-sm" : "pl-4 pr-1.5 py-1.5 min-h-11 text-xs sm:text-sm";
-  const circleSize = size === "lg" ? "w-9 h-9" : "w-8 h-8";
+  const pad = size === "lg" ? "px-6 py-2.5 min-h-12 text-sm" : "px-4 py-2 min-h-10 text-xs sm:text-sm";
 
   return (
     <button
@@ -182,39 +140,24 @@ export function KineticButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "civic-kinetic inline-flex items-center justify-between gap-3 rounded-full font-semibold shadow-xs transition-colors whitespace-nowrap disabled:opacity-55 disabled:pointer-events-none",
-        cfg.wrap,
+        "btn-editorial shape-stepped-tab inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shadow-xs transition-colors disabled:opacity-55 disabled:pointer-events-none",
+        tones[tone],
         pad,
         className
       )}
     >
-      <span className="civic-kinetic-label">
-        <span className="civic-kinetic-text">{label}</span>
-        <span className="civic-kinetic-text-twin" aria-hidden="true">
-          {label}
-        </span>
-      </span>
-      <span
-        className={cn(
-          "civic-kinetic-circle rounded-full inline-flex items-center justify-center shrink-0",
-          cfg.circle,
-          circleSize
-        )}
-        aria-hidden="true"
-      >
-        <ArrowRight className="w-4 h-4" />
-      </span>
+      <span>{label}</span>
+      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
     </button>
   );
 }
 
 export function StudioSectionHead({
-  index,
   label,
   meta,
   dark = false,
 }: {
-  index: string;
+  index?: string;
   label: string;
   meta: string;
   dark?: boolean;
@@ -222,17 +165,14 @@ export function StudioSectionHead({
   return (
     <div
       className={cn(
-        "grid grid-cols-12 items-center gap-3 pb-4 border-b text-xs sm:text-sm font-medium",
+        "flex flex-wrap items-center justify-between gap-2 pb-3 border-b text-xs sm:text-sm font-medium",
         dark ? "border-white/15 text-[#D8E6DD]" : "border-[#DCE4DB] text-[#55685E]"
       )}
     >
-      <div className={cn("col-span-3 sm:col-span-2 tabular-nums font-semibold", dark ? "text-[#F28C38]" : "text-[#1F6F54]")}>
-        [ {index} ]
-      </div>
-      <div className={cn("col-span-6 sm:col-span-7 font-semibold", dark ? "text-white" : "text-[#1C2B24]")}>
+      <div className={cn("font-semibold", dark ? "text-white" : "text-[#1C2B24]")}>
         {label}
       </div>
-      <div className="col-span-3 text-right tabular-nums truncate">{meta}</div>
+      <div className="tabular-nums">{meta}</div>
     </div>
   );
 }
@@ -293,9 +233,9 @@ export function StatusBadge({ status }: { status: ReportStatus }) {
 export function ActionabilityBadge({ actionability }: { actionability: Actionability }) {
   if (actionability === "unclassified") return null;
   const map: Record<Exclude<Actionability, "unclassified">, string> = {
-    community_solvable: "bg-[#CDE7D8] text-[#1C2B24] border-[#1F6F54]/30",
-    hybrid: "bg-[#FDF2E6] text-[#9A4F0C] border-[#F28C38]/55",
-    authority_only: "bg-[#EAF3F5] text-[#1D5B6B] border-[#1D5B6B]/30",
+    community_solvable: "bg-[#E9F5EE] text-[#1F6F54] border-[#1F6F54]/25",
+    hybrid: "bg-[#F5F2EA] text-[#1C2B24] border-[#1C2B24]/20",
+    authority_only: "bg-[#EAF3F5] text-[#1D5B6B] border-[#1D5B6B]/25",
   };
   return (
     <span
@@ -311,10 +251,10 @@ export function ActionabilityBadge({ actionability }: { actionability: Actionabi
 
 export function UrgencyBadge({ urgency }: { urgency: string }) {
   const map: Record<string, string> = {
-    low: "bg-[#FAF8F3] text-[#43544B] border-[#DCE4DB]",
-    medium: "bg-[#EAF3F5] text-[#1D5B6B] border-[#1D5B6B]/25",
+    low: "bg-[#FAF8F3] text-[#55685E] border-[#DCE4DB]",
+    medium: "bg-[#FAF8F3] text-[#1C2B24] border-[#DCE4DB]",
     high: "bg-[#FDF2E6] text-[#9A4F0C] border-[#9A4F0C]/35",
-    critical: "bg-[#FBECEC] text-[#A93232] border-[#A93232]/40",
+    critical: "bg-[#FBECEC] text-[#A93232] border-[#A93232]/40 font-semibold",
   };
   return (
     <span

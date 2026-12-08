@@ -159,7 +159,7 @@ export default function LoginPage() {
           <aside className="shape-chamfer-lg bg-[#1C2B24] text-[#FAF8F3] p-7 sm:p-10 space-y-6 shadow-md">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/15 pb-5">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#F28C38]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#CDE7D8]">
                   Akses Evaluasi &amp; Demonstrasi
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
@@ -182,7 +182,7 @@ export default function LoginPage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold text-white flex items-center gap-2.5">
-                      <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-2.5 py-0.5 text-[10px] font-extrabold uppercase">
+                      <span className="shape-dossier-tag bg-[#CDE7D8] text-[#1C2B24] pl-2.5 py-0.5 text-[10px] font-extrabold uppercase">
                         {acc.roleTag}
                       </span>
                       {acc.label}

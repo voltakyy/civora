@@ -10,7 +10,6 @@ import { BeforeAfterCard } from "@/components/civora/BeforeAfterCard";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import {
   Button,
-  SimulationBanner,
   StatusBadge,
   StudioSectionHead,
   buttonClasses,
@@ -81,8 +80,7 @@ export default function TransparencyPage() {
         className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8"
       >
         <StudioSectionHead
-          index="M5 · M6"
-          label="CIVORA Transparency & Insight"
+          label="Kota Semarang · Data Operasional Terbuka"
           meta="Data Operasional Terbuka"
         />
 
@@ -95,7 +93,7 @@ export default function TransparencyPage() {
               className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
             />
             <p className="text-xs sm:text-sm text-[#43544B]">
-              Metrik operasional terbuka, peta wilayah, grafik sebaran, dan jejak status publik.
+              Metrik operasional terbuka, peta wilayah Semarang, grafik sebaran, dan jejak status publik.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
@@ -115,7 +113,7 @@ export default function TransparencyPage() {
               </a>
             )}
             <Button
-              variant="secondary"
+              variant="primary"
               size="sm"
               onClick={() => window.print()}
             >
@@ -125,15 +123,13 @@ export default function TransparencyPage() {
           </div>
         </div>
 
-        <SimulationBanner compact />
-
         {/* Single Chamfered Dark Cockpit Stage with 4 open rule-divided animated metrics */}
         <RevealStage variant="arch-unfold">
           <section className="shape-chamfer-lg bg-[#1C2B24] text-white p-6 sm:p-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-white/15 tabular-nums">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <ShieldCheck className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+                  <ShieldCheck className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Verified Reports</span>
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white">
@@ -145,11 +141,11 @@ export default function TransparencyPage() {
               </div>
 
               <div className="space-y-1.5 lg:pl-7">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F28C38]">
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
+                  <CheckCircle2 className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Resolution Rate</span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#F28C38]">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white">
                   {kpis ? (
                     <CountUpValue value={kpis.resolution_rate_percent} decimals={1} suffix="%" />
                   ) : (
@@ -163,7 +159,7 @@ export default function TransparencyPage() {
 
               <div className="space-y-1.5 lg:pl-7">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <Clock className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Median Resolution Time</span>
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-white">
@@ -176,7 +172,7 @@ export default function TransparencyPage() {
 
               <div className="space-y-1.5 lg:pl-7">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <Users className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+                  <Users className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
                   <span>Volunteer Impact</span>
                 </div>
                 <div className="text-3xl sm:text-4xl font-extrabold text-[#CDE7D8]">
@@ -255,7 +251,7 @@ export default function TransparencyPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/issues/${log.report_id}`}
-                      className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-xs font-bold font-mono tabular-nums"
+                      className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-bold font-mono tabular-nums"
                     >
                       {log.tracking_code}
                     </Link>

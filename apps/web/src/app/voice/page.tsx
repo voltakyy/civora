@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ChevronDown,
-  Info,
   MapPin,
   Megaphone,
   MessageSquare,
@@ -128,8 +127,7 @@ export default function VoicePage() {
         className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
       >
         <StudioSectionHead
-          index="M2"
-          label="CIVORA Voice · Musyawarah Digital"
+          label="Kota Semarang · Musyawarah Digital"
           meta={`${proposals.length} Usulan Warga`}
         />
 
@@ -144,15 +142,11 @@ export default function VoicePage() {
             <p className="text-xs sm:text-sm text-[#43544B]">
               Dukung gagasan prioritas warga dan pantau tanggapan mitra secara terbuka.
             </p>
+            <p className="text-xs text-[#55685E]">
+              Catatan: Dukungan warga menjadi masukan musyawarah terbuka, bukan keputusan alokasi anggaran otomatis.
+            </p>
           </div>
           <KineticLink href="/dashboard/voice" label="Ajukan Usulan" tone="primary" size="lg" />
-        </div>
-
-        <div className="shape-badge-leaf border border-[#1D5B6B]/25 bg-[#EAF3F5] px-3.5 py-2 text-xs text-[#1C2B24] flex items-center gap-2">
-          <Info className="w-3.5 h-3.5 text-[#1D5B6B] shrink-0" aria-hidden="true" />
-          <span>
-            <strong>Catatan:</strong> Dukungan CIVORA Voice adalah masukan partisipatif, bukan keputusan alokasi anggaran otomatis.
-          </span>
         </div>
 
         <div className="py-3.5 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -197,7 +191,7 @@ export default function VoicePage() {
                 <article className="shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   <div className="lg:col-span-8 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-3 py-0.5 text-xs font-extrabold">
+                      <span className="shape-dossier-tag bg-[#1F6F54] text-white pl-3 py-0.5 text-xs font-extrabold">
                         #01 Prioritas Dukungan
                       </span>
                       <span className="shape-badge-leaf bg-white border border-[#DCE4DB] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
@@ -215,7 +209,7 @@ export default function VoicePage() {
                     </p>
                     <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                        <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                         {featured.address_text || featured.region?.name}
                       </span>
                       <span>{featured.author?.full_name || "Warga"}</span>
@@ -228,7 +222,7 @@ export default function VoicePage() {
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#CDE7D8]">
                         Suara Warga
                       </span>
-                      <span className="text-xs font-semibold text-[#F28C38]">
+                      <span className="text-xs font-semibold text-[#CDE7D8]">
                         {PROPOSAL_STATUS_LABELS[featured.status] || featured.status}
                       </span>
                     </div>
@@ -236,24 +230,24 @@ export default function VoicePage() {
                       <CountUpValue value={featured.support_count} />
                       <span className="text-sm font-medium text-[#CDE7D8] ml-2">dukungan</span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-3">
                       <Button
                         size="sm"
-                        variant={featured.user_voted ? "accent" : "primary"}
+                        variant={featured.user_voted ? "outline" : "primary"}
                         onClick={() => handleVote(featured.id)}
                         className="flex-1"
                       >
                         <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
                         {featured.user_voted ? "Didukung" : "Dukung"}
                       </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
+                      <button
+                        type="button"
                         onClick={() => openDetail(featured.id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CDE7D8] hover:text-white transition-colors px-2 py-2"
                       >
                         <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                        {featured.comment_count ?? 0}
-                      </Button>
+                        <span className="tabular-nums">{featured.comment_count ?? 0} diskusi</span>
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -271,7 +265,7 @@ export default function VoicePage() {
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
                           <div className="lg:col-span-8 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-xs font-extrabold tabular-nums">
+                              <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-extrabold tabular-nums">
                                 #{String(idx + 2).padStart(2, "0")}
                               </span>
                               <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
@@ -295,7 +289,7 @@ export default function VoicePage() {
 
                             <div className="text-xs text-[#55685E] flex flex-wrap items-center gap-3.5">
                               <span className="inline-flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
+                                <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
                                 {p.address_text || p.region?.name}
                               </span>
                               <span>{p.author?.full_name || "Warga"}</span>
@@ -314,19 +308,19 @@ export default function VoicePage() {
                             </div>
                           </div>
 
-                          <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-2">
+                          <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-3">
                             <Button
                               size="sm"
-                              variant={p.user_voted ? "secondary" : "outline"}
+                              variant={p.user_voted ? "primary" : "outline"}
                               onClick={() => handleVote(p.id)}
                             >
                               <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
                               <span className="tabular-nums">{p.support_count}</span>
                             </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
+                            <button
+                              type="button"
                               onClick={() => setExpandedId(isExpanded ? null : p.id)}
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[#1F6F54] hover:underline px-1 py-1.5"
                             >
                               <span>{isExpanded ? "Tutup" : "Ringkasan"}</span>
                               <ChevronDown
@@ -335,15 +329,15 @@ export default function VoicePage() {
                                 }`}
                                 aria-hidden="true"
                               />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="primary"
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => openDetail(p.id)}
+                              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1C2B24] hover:text-[#1F6F54] transition-colors px-1 py-1.5"
                             >
                               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                               Diskusi ({p.comment_count ?? 0})
-                            </Button>
+                            </button>
                           </div>
                         </div>
                       </RevealStage>
