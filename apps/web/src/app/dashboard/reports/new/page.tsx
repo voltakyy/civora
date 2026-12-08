@@ -8,7 +8,7 @@ import { DashboardShell } from "@/components/civora/DashboardShell";
 import { CivicMap } from "@/components/civora/CivicMap";
 import { ActionabilityBadge, Button, KineticButton } from "@/components/ui/primitives";
 import { RevealStage } from "@/components/ui/motion";
-import { apiFetch, uploadImage } from "@/lib/api";
+import { apiFetch, uploadImage, withBasePath } from "@/lib/api";
 import { ACTIONABILITY_LABELS, URGENCY_LABELS } from "@/lib/format";
 import { Actionability, Category, Region, Report } from "@/lib/types";
 
@@ -396,7 +396,7 @@ export default function NewReportPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 {mediaUrls.map((url, idx) => (
                   <div key={url} className="relative w-24 h-20 rounded-2xl overflow-hidden border border-[#DCE4DB]">
-                    <img src={url} alt="Preview dokumentasi" className="w-full h-full object-cover" />
+                    <img src={withBasePath(url)} alt="Preview dokumentasi" className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setMediaUrls((prev) => prev.filter((_, i) => i !== idx))}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#1C2B24"/>
+  <rect y="350" width="800" height="150" fill="#131F19"/>
+  <rect x="385" y="110" width="16" height="245" fill="#6D8276"/>
+  <path d="M393 120 L465 120" stroke="#6D8276" stroke-width="10"/>
+  <circle cx="468" cy="130" r="22" fill="#F28C38" opacity="0.28"/>
+  <circle cx="468" cy="130" r="10" fill="#A93232"/>
+  <text x="36" y="54" font-family="sans-serif" font-size="22" font-weight="700" fill="#FAF8F3">LAPORAN PENERANGAN JALAN UMUM</text>
+  <text x="36" y="82" font-family="sans-serif" font-size="14" fill="#CDE7D8">Jl. Prof. Soedarto, Tembalang: 3 titik PJU padam pada malam hari</text>
+</svg>

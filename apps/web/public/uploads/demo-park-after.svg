@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CDE7D8"/><stop offset="100%" stop-color="#FAF8F3"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#skyA)"/>
+  <rect y="310" width="800" height="190" fill="#1F6F54" opacity="0.22"/>
+  <circle cx="180" cy="235" r="46" fill="#1F6F54" opacity="0.88"/>
+  <rect x="174" y="268" width="12" height="56" fill="#1C2B24"/>
+  <circle cx="620" cy="230" r="52" fill="#175540" opacity="0.88"/>
+  <rect x="614" y="268" width="12" height="56" fill="#1C2B24"/>
+  <circle cx="545" cy="265" r="22" fill="#F28C38" opacity="0.92"/>
+  <text x="764" y="54" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="700" fill="#1C2B24">SESUDAH AKSI (TERVERIFIKASI)</text>
+  <text x="764" y="82" text-anchor="end" font-family="sans-serif" font-size="14" fill="#1F6F54">Bersih oleh 24 Relawan Komunitas Hijau Tembalang (72 Jam Kontribusi)</text>
+</svg>

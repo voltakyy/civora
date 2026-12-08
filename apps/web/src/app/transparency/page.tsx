@@ -16,7 +16,8 @@ import {
   buttonClasses,
 } from "@/components/ui/primitives";
 import { CountUpValue, MaskedHeadline, RevealStage } from "@/components/ui/motion";
-import { apiFetch } from "@/lib/api";
+import { IS_STATIC_DEMO, apiFetch } from "@/lib/api";
+import { exportDemoCsv } from "@/lib/staticDemoApi";
 import { formatDateTime } from "@/lib/format";
 import {
   Activity,
@@ -98,14 +99,21 @@ export default function TransparencyPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
-            <a
-              href="/api/v1/analytics/export.csv"
-              download
-              className={buttonClasses({ variant: "outline", size: "sm" })}
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              Unduh CSV
-            </a>
+            {IS_STATIC_DEMO ? (
+              <Button variant="outline" size="sm" onClick={exportDemoCsv}>
+                <Download className="w-4 h-4" aria-hidden="true" />
+                Unduh CSV
+              </Button>
+            ) : (
+              <a
+                href="/api/v1/analytics/export.csv"
+                download
+                className={buttonClasses({ variant: "outline", size: "sm" })}
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                Unduh CSV
+              </a>
+            )}
             <Button
               variant="secondary"
               size="sm"

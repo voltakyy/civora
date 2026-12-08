@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E7E2D8"/><stop offset="100%" stop-color="#FAF8F3"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#skyB)"/>
+  <rect y="310" width="800" height="190" fill="#B5AFA2"/>
+  <rect x="60" y="255" width="680" height="90" rx="14" fill="#6D8276" opacity="0.45"/>
+  <circle cx="240" cy="365" r="22" fill="#A93232" opacity="0.85"/>
+  <circle cx="290" cy="380" r="18" fill="#F28C38" opacity="0.9"/>
+  <circle cx="480" cy="368" r="24" fill="#55685E" opacity="0.9"/>
+  <text x="36" y="54" font-family="sans-serif" font-size="22" font-weight="700" fill="#1C2B24">SEBELUM AKSI (SIMULASI PILOT)</text>
+  <text x="36" y="82" font-family="sans-serif" font-size="14" fill="#43544B">Taman Lingkungan RW 04 Tembalang: Timbulan sampah &amp; drainase tersumbat</text>
+</svg>

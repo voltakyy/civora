@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Building2,
@@ -60,6 +61,7 @@ function SeatRing({ registered, quota }: { registered: number; quota: number }) 
 }
 
 export default function CommunityPage() {
+  const router = useRouter();
   const { user, memberships } = useAuth();
   const [tab, setTab] = useState<"network" | "activities" | "orgs">("network");
   const [networkItems, setNetworkItems] = useState<ActionNetworkItem[]>([]);
@@ -85,7 +87,7 @@ export default function CommunityPage() {
 
   const handleVolunteer = async (activityId: string, isRegistered: boolean) => {
     if (!user) {
-      window.location.href = "/login";
+      router.push("/login");
       return;
     }
     try {

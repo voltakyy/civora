@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Columns2, SlidersHorizontal, Users } from "lucide-react";
 import { Activity, ActivityImpactReport, Report } from "@/lib/types";
 import { SimulationBadge } from "@/components/ui/primitives";
+import { withBasePath } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 
 export function BeforeAfterCard({
@@ -33,7 +34,7 @@ export function BeforeAfterCard({
           }`}
         >
           <img
-            src={impact.after_photo_url}
+            src={withBasePath(impact.after_photo_url)}
             alt={`Kondisi sesudah aksi pada ${activity.title}`}
             width={800}
             height={500}
@@ -44,7 +45,7 @@ export function BeforeAfterCard({
             style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
           >
             <img
-              src={impact.before_photo_url}
+              src={withBasePath(impact.before_photo_url)}
               alt={`Kondisi sebelum aksi pada ${activity.title}`}
               width={800}
               height={500}
@@ -97,7 +98,7 @@ export function BeforeAfterCard({
           <div className={`${compact ? "h-[190px]" : "aspect-[16/10]"} rounded-2xl overflow-hidden bg-[#FAF8F3]`}>
             {impact.before_photo_url ? (
               <img
-                src={impact.before_photo_url}
+                src={withBasePath(impact.before_photo_url)}
                 alt={`Kondisi sebelum aksi pada ${activity.title}`}
                 width={800}
                 height={500}
@@ -117,7 +118,7 @@ export function BeforeAfterCard({
           <div className={`${compact ? "h-[190px]" : "aspect-[16/10]"} rounded-2xl overflow-hidden bg-[#E9F5EE]`}>
             {impact.after_photo_url ? (
               <img
-                src={impact.after_photo_url}
+                src={withBasePath(impact.after_photo_url)}
                 alt={`Kondisi sesudah aksi pada ${activity.title}`}
                 width={800}
                 height={500}

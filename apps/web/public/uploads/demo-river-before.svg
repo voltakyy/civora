@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#EDEAE2"/>
+  <path d="M0 270 Q220 240 420 280 T800 260 L800 500 L0 500 Z" fill="#6D8276"/>
+  <circle cx="260" cy="350" r="26" fill="#A93232" opacity="0.78"/>
+  <circle cx="440" cy="365" r="28" fill="#43544B" opacity="0.85"/>
+  <text x="36" y="54" font-family="sans-serif" font-size="22" font-weight="700" fill="#1C2B24">SEBELUM: SEDIMENTASI &amp; SAMPAH SALURAN</text>
+  <text x="36" y="82" font-family="sans-serif" font-size="14" fill="#43544B">Saluran Sekunder Banyumanik: Penyumbatan aliran saat hujan deras</text>
+</svg>

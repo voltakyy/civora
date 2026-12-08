@@ -39,7 +39,7 @@ import {
   RevealStage,
   ScrollProgressRail,
 } from "@/components/ui/motion";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, withBasePath } from "@/lib/api";
 import { STATUS_LABELS, formatDate } from "@/lib/format";
 import {
   ActionNetworkItem,
@@ -711,7 +711,7 @@ export default function HomePage() {
                 Lapor isu lingkungan, ikuti aksi relawan, dan pantau bukti penyelesaian Kota Semarang dalam satu tempat.
               </p>
 
-              <form action="/issues" method="get" className="flex items-center gap-2">
+              <form action={withBasePath("/issues")} method="get" className="flex items-center gap-2">
                 <div className="relative flex-1 min-w-0">
                   <Search
                     className="w-4 h-4 text-[#55685E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"

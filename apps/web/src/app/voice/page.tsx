@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   Info,
@@ -30,6 +31,7 @@ import { Category, Proposal, ProposalComment } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
 
 export default function VoicePage() {
+  const router = useRouter();
   const { user, memberships } = useAuth();
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -72,7 +74,7 @@ export default function VoicePage() {
 
   const handleVote = async (proposalId: string) => {
     if (!user) {
-      window.location.href = "/login";
+      router.push("/login");
       return;
     }
     const res = await apiFetch<{ voted: boolean; support_count: number }>(

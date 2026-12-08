@@ -1,3 +1,17 @@
+import { handleStaticDemoApi } from "./staticDemoApi";
+
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const IS_STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+
+export function withBasePath(path: string): string {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) {
+    return path;
+  }
+  if (!BASE_PATH || path.startsWith(`${BASE_PATH}/`)) return path;
+  return `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export class ApiError extends Error {
   code: string;
   status: number;
@@ -19,6 +33,13 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit & { token?: string | null } = {}
 ): Promise<{ data: T; meta?: { page: number; limit: number; total: number } }> {
+  if (IS_STATIC_DEMO && typeof window !== "undefined") {
+    return handleStaticDemoApi<T>(path, options);
+  }
+  if (IS_STATIC_DEMO && typeof window === "undefined") {
+    return { data: [] as unknown as T };
+  }
+
   const { token, headers, ...rest } = options;
   const base = getApiBase();
   const url = `${base}${path}`;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#E9F5EE"/>
+  <path d="M0 270 Q220 245 420 270 T800 255 L800 500 L0 500 Z" fill="#1F6F54" opacity="0.72"/>
+  <path d="M0 340 Q240 320 460 345 T800 330" stroke="#FAF8F3" stroke-width="5" fill="none" opacity="0.75"/>
+  <text x="764" y="54" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="700" fill="#1C2B24">SESUDAH: ALIRAN LANCAR &amp; BERSIH</text>
+  <text x="764" y="82" text-anchor="end" font-family="sans-serif" font-size="14" fill="#1F6F54">Pembersihan 320m saluran bersama Relawan Peduli Sungai &amp; Mahasiswa</text>
+</svg>

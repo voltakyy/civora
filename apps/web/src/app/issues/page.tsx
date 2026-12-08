@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight, List, Map as MapIcon, MapPin, Search, ThumbsUp } from "lucide-react";
 import { PublicNavbar } from "@/components/civora/PublicNavbar";
 import { Footer } from "@/components/civora/Footer";
@@ -18,7 +19,7 @@ import {
   UrgencyBadge,
 } from "@/components/ui/primitives";
 import { CountUpValue, MaskedHeadline, RevealStage } from "@/components/ui/motion";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, withBasePath } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { Category, Region, Report } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -32,6 +33,7 @@ const STATUS_CHIPS = [
 ];
 
 export default function IssuesPage() {
+  const router = useRouter();
   const { user } = useAuth();
   const [reports, setReports] = useState<Report[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -80,7 +82,7 @@ export default function IssuesPage() {
 
   const handleToggleSupport = async (reportId: string) => {
     if (!user) {
-      window.location.href = "/login";
+      router.push("/login");
       return;
     }
     try {
@@ -344,7 +346,7 @@ export default function IssuesPage() {
                               {rep.media.slice(0, 3).map((m) => (
                                 <img
                                   key={m.id}
-                                  src={m.file_url}
+                                  src={withBasePath(m.file_url)}
                                   alt={m.caption || rep.title}
                                   width={120}
                                   height={84}
