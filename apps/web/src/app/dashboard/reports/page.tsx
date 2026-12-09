@@ -161,7 +161,7 @@ export default function DashboardReportsPage() {
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#CDE7D8] font-mono tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums">
                       {rep.tracking_code}
                     </span>
                     <StatusBadge status={rep.status} />

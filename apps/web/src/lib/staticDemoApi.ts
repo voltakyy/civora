@@ -40,6 +40,7 @@ const categories: Category[] = [
   { id: "c5", name: "Keselamatan Pejalan Kaki", slug: "pedestrian", scope: "proposal", icon: "shield", color_hint: "#F28C38" },
   { id: "c6", name: "Administrasi Kependudukan", slug: "dukcapil", scope: "service", icon: "book", color_hint: "#1F6F54" },
   { id: "c7", name: "Layanan Kesehatan & Lingkungan", slug: "kesehatan", scope: "service", icon: "heart", color_hint: "#1D5B6B" },
+  { id: "c9", name: "Darurat & Infrastruktur Kota", slug: "darurat", scope: "service", icon: "shield", color_hint: "#163A70" },
   { id: "c8", name: "Gotong Royong Wilayah", slug: "gotong-royong", scope: "activity", icon: "users", color_hint: "#1F6F54" },
 ];
 
@@ -182,15 +183,18 @@ const membershipsByEmail: Record<string, OrganizationMember[]> = {
 
 const demoMediaMap: Record<string, ReportMedia[]> = {
   "rep-1": [
-    { id: "m1", report_id: "rep-1", file_url: "/uploads/demo-park-before.svg", stage: "before", caption: "Kondisi taman sebelum dibersihkan", created_at: nowIso },
-    { id: "m2", report_id: "rep-1", file_url: "/uploads/demo-park-after.svg", stage: "after", caption: "Hasil bersih bersama 24 relawan", created_at: nowIso },
+    { id: "m1", report_id: "rep-1", file_url: "/images/impact-before.jpg", stage: "before", caption: "Kondisi taman sebelum dibersihkan", created_at: nowIso },
+    { id: "m2", report_id: "rep-1", file_url: "/images/impact-after.jpg", stage: "after", caption: "Hasil bersih bersama 24 relawan", created_at: nowIso },
   ],
   "rep-2": [
-    { id: "m3", report_id: "rep-2", file_url: "/uploads/demo-river-before.svg", stage: "before", caption: "Saluran sekunder tersumbat sedimen", created_at: nowIso },
-    { id: "m4", report_id: "rep-2", file_url: "/uploads/demo-river-after.svg", stage: "after", caption: "Aliran lancar setelah normalisasi", created_at: nowIso },
+    { id: "m3", report_id: "rep-2", file_url: "/images/impact-before.jpg", stage: "before", caption: "Saluran sekunder tersumbat sedimen", created_at: nowIso },
+    { id: "m4", report_id: "rep-2", file_url: "/images/prop-green.jpg", stage: "after", caption: "Aliran lancar setelah normalisasi", created_at: nowIso },
+  ],
+  "rep-3": [
+    { id: "m6", report_id: "rep-3", file_url: "/images/prop-community.jpg", stage: "initial", caption: "Titik buang sampah liar tepi jalan", created_at: nowIso },
   ],
   "rep-4": [
-    { id: "m5", report_id: "rep-4", file_url: "/uploads/demo-streetlamp.svg", stage: "initial", caption: "3 titik PJU padam malam hari", created_at: nowIso },
+    { id: "m5", report_id: "rep-4", file_url: "/images/report-pju.jpg", stage: "initial", caption: "3 titik PJU padam malam hari", created_at: nowIso },
   ],
 };
 
@@ -391,8 +395,8 @@ const impactReports: ActivityImpactReport[] = [
     summary: "Berhasil membersihkan 420 kg sampah plastik dan daun serta membuka sumbatan saluran tepi taman RW 04 bersama 24 relawan.",
     attended_count: 24,
     total_volunteer_hours: 72,
-    before_photo_url: "/uploads/demo-park-before.svg",
-    after_photo_url: "/uploads/demo-park-after.svg",
+    before_photo_url: "/images/impact-before.jpg",
+    after_photo_url: "/images/impact-after.jpg",
     metrics_json: JSON.stringify({ waste_kg: 420, trees_planted: 8 }),
     published_at: nowIso,
   },
@@ -402,8 +406,8 @@ const impactReports: ActivityImpactReport[] = [
     summary: "Normalisasi 320 meter saluran sekunder di Karangrejo bersama 19 relawan mahasiswa dan warga.",
     attended_count: 19,
     total_volunteer_hours: 66.5,
-    before_photo_url: "/uploads/demo-river-before.svg",
-    after_photo_url: "/uploads/demo-river-after.svg",
+    before_photo_url: "/images/impact-before.jpg",
+    after_photo_url: "/images/prop-green.jpg",
     metrics_json: JSON.stringify({ channel_m: 320 }),
     published_at: nowIso,
   },
@@ -649,6 +653,75 @@ const servicesData: PublicService[] = [
     official_contact: "(024) 7473002",
     external_url: "",
     source_name: "Panduan Layanan Kesehatan Kecamatan (Simulasi Pilot)",
+    source_url: "",
+    validation_status: "verified",
+    last_verified_at: nowIso,
+    is_simulated: true,
+  },
+  {
+    id: "svc-4",
+    category_id: "c9",
+    category: categories[7],
+    region_id: "r4",
+    region: regions[3],
+    name: "Layanan Tanggap Darurat & Pengaduan PJU 112",
+    agency_name: "Dinas Perhubungan & Call Center 112 Semarang",
+    summary: "Kanal cepat penanganan lampu jalan padam, pohon tumbang, dan genangan jalan protokol.",
+    requirements_json: JSON.stringify(["Foto titik lokasi", "Koordinat atau patokan jalan terdekat", "Nomor kontak pelapor"]),
+    procedures_json: JSON.stringify(["Kirim titik lokasi melalui portal atau hubungi 112", "Tim piket melakukan triase urgensi", "Unit lapangan bergerak maksimal 24 jam"]),
+    operating_hours: "Siaga 24 Jam (Respon Cepat 112)",
+    address_text: "Posko Terpadu Balaikota, Jl. Pemuda No. 148",
+    latitude: -6.9826,
+    longitude: 110.4128,
+    official_contact: "112 (Bebas Pulsa)",
+    external_url: "",
+    source_name: "Pusat Kendali Darurat Kota Semarang (Simulasi Pilot)",
+    source_url: "",
+    validation_status: "verified",
+    last_verified_at: nowIso,
+    is_simulated: true,
+  },
+  {
+    id: "svc-5",
+    category_id: "c6",
+    category: categories[5],
+    region_id: "r4",
+    region: regions[3],
+    name: "Sinkronisasi Kartu Keluarga & Surat Pindah Online",
+    agency_name: "Mal Pelayanan Publik & Disdukcapil Semarang",
+    summary: "Pembaruan data anggota keluarga, cetak KK barcode, dan pengurusan surat pindah antar-kecamatan.",
+    requirements_json: JSON.stringify(["Kartu Keluarga lama", "e-KTP pemohon", "Dokumen pendukung (akta/nikah/domisili)"]),
+    procedures_json: JSON.stringify(["Unggah pindaian dokumen melalui formulir layanan", "Verifikasi berkas oleh operator Disdukcapil", "Unduh dokumen PDF bertanda tangan elektronik"]),
+    operating_hours: "Senin sampai Jumat, 08.00 sampai 15.30 WIB",
+    address_text: "Mal Pelayanan Publik, Jl. Mgr Sugiyopranoto",
+    latitude: -6.9845,
+    longitude: 110.4085,
+    official_contact: "(024) 3549980",
+    external_url: "",
+    source_name: "Portal Informasi Layanan Publik Semarang (Simulasi Pilot)",
+    source_url: "",
+    validation_status: "verified",
+    last_verified_at: nowIso,
+    is_simulated: true,
+  },
+  {
+    id: "svc-6",
+    category_id: "c7",
+    category: categories[6],
+    region_id: "r3",
+    region: regions[2],
+    name: "Permohonan Bibit & Revitalisasi Taman Lingkungan",
+    agency_name: "Dinas Perumahan & Kawasan Permukiman Semarang",
+    summary: "Dukungan bibit pohon peneduh dan pendampingan penataan ruang terbuka hijau tingkat RT/RW.",
+    requirements_json: JSON.stringify(["Surat pengantar RW/komunitas", "Foto rencana lokasi tanam", "Daftar penanggung jawab perawatan"]),
+    procedures_json: JSON.stringify(["Ajukan permohonan jumlah & jenis bibit", "Survei kesiapan lahan bersama petugas", "Pengambilan bibit di kebun pembibitan kota"]),
+    operating_hours: "Senin sampai Kamis, 08.30 sampai 14.30 WIB",
+    address_text: "Kebun Bibit Disperkim, Banyumanik",
+    latitude: -7.0672,
+    longitude: 110.415,
+    official_contact: "(024) 7478812",
+    external_url: "",
+    source_name: "Direktori Ruang Hijau Kota Semarang (Simulasi Pilot)",
     source_url: "",
     validation_status: "verified",
     last_verified_at: nowIso,
@@ -1206,7 +1279,7 @@ export async function handleStaticDemoApi<T>(
   }
 
   if (pathname === "/api/v1/uploads" && method === "POST") {
-    return { data: { url: "/uploads/demo-park-before.svg" } as T };
+    return { data: { url: "/images/impact-before.jpg" } as T };
   }
 
   return { data: [] as T };

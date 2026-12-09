@@ -209,7 +209,7 @@ export default function DashboardActionNetworkPage() {
           {networkItems.map((item) => (
             <div key={item.report.id} className="min-w-[82vw] sm:min-w-[340px] lg:min-w-0 shape-leaf bg-white border border-[#DCE4DB] p-5 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="shape-dossier-tag bg-[#1C2B24] pl-2.5 py-0.5 text-xs font-bold text-[#F28C38] font-mono tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EEF3FA] border border-[#BFDBFE] text-[#163A70] text-xs font-semibold tabular-nums">
                   {item.report.tracking_code}
                 </span>
                 <div className="flex items-center gap-1.5">

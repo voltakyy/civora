@@ -2,15 +2,104 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Clock, MapPin, Phone, Search, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Building2,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  FileCheck2,
+  HeartPulse,
+  MapPin,
+  Phone,
+  PhoneCall,
+  Recycle,
+  Search,
+  ShieldCheck,
+  Trees,
+} from "lucide-react";
 import { PublicNavbar } from "@/components/civora/PublicNavbar";
 import { Footer } from "@/components/civora/Footer";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import { Button, EmptyState, buttonClasses, cn } from "@/components/ui/primitives";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, withBasePath } from "@/lib/api";
 import { formatDate, safeParseJsonArray } from "@/lib/format";
 import { Category, PublicService } from "@/lib/types";
+
+interface ServiceVisualMeta {
+  image: string;
+  alt: string;
+  accentBg: string;
+  accentText: string;
+  Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+}
+
+function getServiceVisual(svc: PublicService): ServiceVisualMeta {
+  const id = svc.id;
+  if (id === "svc-1") {
+    return {
+      image: "/images/svc-ikd.jpg",
+      alt: "Ilustrasi aktivasi Identitas Kependudukan Digital Semarang",
+      accentBg: "bg-[#EEF3FA]",
+      accentText: "text-[#163A70]",
+      Icon: CreditCard,
+    };
+  }
+  if (id === "svc-2") {
+    return {
+      image: "/images/svc-waste.jpg",
+      alt: "Ilustrasi layanan Bank Sampah dan penimbangan warga Semarang",
+      accentBg: "bg-[#EDF7F5]",
+      accentText: "text-[#0F6D5C]",
+      Icon: Recycle,
+    };
+  }
+  if (id === "svc-3") {
+    return {
+      image: "/images/svc-health.jpg",
+      alt: "Ilustrasi Posyandu dan konsultasi sanitasi lingkungan",
+      accentBg: "bg-[#F0F6FF]",
+      accentText: "text-[#163A70]",
+      Icon: HeartPulse,
+    };
+  }
+  if (id === "svc-4") {
+    return {
+      image: "/images/report-pju.jpg",
+      alt: "Dokumentasi layanan tanggap darurat PJU dan call center 112",
+      accentBg: "bg-[#FEF2F2]",
+      accentText: "text-[#B42318]",
+      Icon: PhoneCall,
+    };
+  }
+  if (id === "svc-5") {
+    return {
+      image: "/images/svc-ikd.jpg",
+      alt: "Ilustrasi sinkronisasi Kartu Keluarga dan surat pindah online",
+      accentBg: "bg-[#EEF3FA]",
+      accentText: "text-[#163A70]",
+      Icon: FileCheck2,
+    };
+  }
+  if (id === "svc-6") {
+    return {
+      image: "/images/prop-green.jpg",
+      alt: "Suasana ruang terbuka hijau dan taman lingkungan Semarang",
+      accentBg: "bg-[#EDF7F5]",
+      accentText: "text-[#0F6D5C]",
+      Icon: Trees,
+    };
+  }
+  return {
+    image: "/images/svc-hero.jpg",
+    alt: `Ilustrasi layanan ${svc.name}`,
+    accentBg: "bg-[#EEF3FA]",
+    accentText: "text-[#163A70]",
+    Icon: BookOpen,
+  };
+}
 
 interface ServiceTicketItem {
   code: string;
@@ -129,25 +218,49 @@ export default function ServicesPage() {
       ]
     : [];
 
+  const directoryPoints: MapMarkerPoint[] = services.map((svc) => ({
+    id: svc.id,
+    title: svc.name,
+    subtitle: `${svc.address_text} · ${svc.operating_hours || "Senin - Jumat"}`,
+    latitude: svc.latitude || svc.region?.center_lat || -6.9889,
+    longitude: svc.longitude || svc.region?.center_lng || 110.4158,
+    status: "verified",
+    href: "/services",
+  }));
+
+  const selectedVisual = selectedService ? getServiceVisual(selectedService) : null;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
       <PublicNavbar />
 
       <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-        {selectedService ? (
+        {selectedService && selectedVisual ? (
           /* Full Service Detail Page View (replacing modal popup) */
           <div className="space-y-5">
-            <div className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
-              <div>
-                <div className="text-xs font-semibold text-[#163A70] mb-1">
-                  {selectedService.agency_name}
+            <div className="shape-card bg-white border border-[#E2E8F0] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="space-y-2 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold">
+                    Layanan Tervalidasi
+                  </span>
+                  <span className="text-xs font-semibold text-[#163A70]">{selectedService.agency_name}</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">{selectedService.name}</h1>
-                <p className="mt-1 text-sm text-[#475467]">{selectedService.summary}</p>
+                <p className="text-sm text-[#475467] max-w-2xl">{selectedService.summary}</p>
+                <div className="pt-1">
+                  <Button variant="outline" size="sm" onClick={() => setSelectedService(null)}>
+                    Kembali ke Semua Layanan
+                  </Button>
+                </div>
               </div>
-              <Button variant="outline" size="sm" onClick={() => setSelectedService(null)}>
-                Semua Layanan
-              </Button>
+              <div className="w-full lg:w-64 h-36 rounded-[14px] overflow-hidden border border-[#E2E8F0] bg-[#EEF3FA] shrink-0">
+                <img
+                  src={withBasePath(selectedVisual.image)}
+                  alt={selectedVisual.alt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
 
             {bannerMsg && (
@@ -326,47 +439,115 @@ export default function ServicesPage() {
           </div>
         ) : (
           /* Services Directory Grid */
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
-              <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-                  Direktori Informasi Layanan Publik
-                </h1>
-                <p className="mt-1 text-sm text-[#475467]">
-                  Cari syarat, prosedur, jam layanan, dan ajukan permohonan layanan resmi Kota Semarang.
-                </p>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-medium text-[#475467]">
-                {services.length} Layanan Tervalidasi
-              </span>
-            </div>
+          <div className="space-y-6">
+            {/* Editorial Civic Hero Banner with Custom Illustration */}
+            <section className="shape-card bg-white border border-[#E2E8F0] overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3FA] text-[#163A70] text-xs font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Portal Layanan Tervalidasi Pemerintah Kota Semarang</span>
+                  </div>
+                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0F172A] leading-tight">
+                    Direktori Informasi Layanan Publik
+                  </h1>
+                  <p className="text-sm sm:text-[15px] text-[#475467] max-w-2xl leading-relaxed">
+                    Temukan syarat berkas, alur prosedur, lokasi loket terdekat di Semarang, dan ajukan permohonan layanan warga tanpa antre panjang.
+                  </p>
+                  <div className="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+                    <div className="rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2.5">
+                      <div className="text-lg font-bold text-[#0F172A] tabular-nums">{services.length}</div>
+                      <div className="text-[11px] font-medium text-[#667085]">Layanan Aktif</div>
+                    </div>
+                    <div className="rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2.5">
+                      <div className="text-lg font-bold text-[#0F6D5C] tabular-nums">100%</div>
+                      <div className="text-[11px] font-medium text-[#667085]">Syarat Transparan</div>
+                    </div>
+                    <div className="rounded-[12px] bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2.5">
+                      <div className="text-lg font-bold text-[#163A70] tabular-nums">112</div>
+                      <div className="text-[11px] font-medium text-[#667085]">Siaga Darurat</div>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <a href="#peta-layanan" className={buttonClasses({ variant: "primary", size: "sm" })}>
+                      Lihat Sebaran Loket Semarang
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <Link href="/issues" className={buttonClasses({ variant: "outline", size: "sm" })}>
+                      Pantau Peta Laporan
+                    </Link>
+                  </div>
+                </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="relative sm:col-span-2">
-                <Search className="w-4 h-4 text-[#667085] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
-                <input
-                  type="search"
-                  aria-label="Cari layanan publik"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Cari layanan (KTP, Puskesmas, Bank Sampah, PJU)..."
-                  className="w-full h-10 pl-10 pr-4 rounded-full border border-[#E2E8F0] bg-white text-sm text-[#0F172A]"
-                />
+                <div className="lg:col-span-5 h-56 sm:h-64 lg:h-full min-h-[260px] bg-[#EEF3FA] border-t lg:border-t-0 lg:border-l border-[#E2E8F0] relative overflow-hidden">
+                  <img
+                    src={withBasePath("/images/svc-hero.jpg")}
+                    alt="Ilustrasi warga mengakses layanan publik digital Pemerintah Kota Semarang"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
-              <select
-                aria-label="Filter kategori layanan"
-                value={categoryId}
-                onChange={(e) => setCategoryId(e.target.value)}
-                className="shape-input-studio h-10 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
-              >
-                <option value="">Semua Kategori Layanan</option>
+            </section>
+
+            {/* Quick Category Pills + Search Bar */}
+            <section className="space-y-3" aria-label="Pencarian dan filter layanan">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCategoryId("")}
+                  className={cn(
+                    "px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors",
+                    categoryId === ""
+                      ? "bg-[#163A70] text-white border-[#163A70]"
+                      : "bg-white text-[#475467] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                  )}
+                >
+                  Semua Kategori
+                </button>
                 {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setCategoryId(c.id)}
+                    className={cn(
+                      "px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors",
+                      categoryId === c.id
+                        ? "bg-[#163A70] text-white border-[#163A70]"
+                        : "bg-white text-[#475467] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                    )}
+                  >
                     {c.name}
-                  </option>
+                  </button>
                 ))}
-              </select>
-            </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="relative sm:col-span-2">
+                  <Search className="w-4 h-4 text-[#667085] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <input
+                    type="search"
+                    aria-label="Cari layanan publik"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Cari layanan (IKD, Kartu Keluarga, Bank Sampah, Posyandu, 112)..."
+                    className="w-full h-10 pl-10 pr-4 rounded-full border border-[#E2E8F0] bg-white text-sm text-[#0F172A]"
+                  />
+                </div>
+                <select
+                  aria-label="Filter kategori layanan"
+                  value={categoryId}
+                  onChange={(e) => setCategoryId(e.target.value)}
+                  className="shape-input-studio h-10 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
+                >
+                  <option value="">Semua Kategori Layanan</option>
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </section>
 
             {services.length === 0 ? (
               <EmptyState
@@ -385,38 +566,89 @@ export default function ServicesPage() {
                 }
               />
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {services.map((svc, idx) => (
-                  <article
-                    key={svc.id}
-                    className="shape-card bg-white border border-[#E2E8F0] p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition-shadow"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="w-10 h-10 rounded-full bg-[#EEF3FA] text-[#163A70] grid place-items-center">
-                          <BookOpen className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums">
-                          SVC-0{idx + 1}
-                        </span>
-                      </div>
-                      <div className="text-xs font-semibold text-[#163A70]">{svc.agency_name}</div>
-                      <h2 className="text-base font-bold text-[#0F172A]">{svc.name}</h2>
-                      <p className="text-xs sm:text-sm text-[#475467] leading-relaxed">{svc.summary}</p>
-                    </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {services.map((svc, idx) => {
+                  const visual = getServiceVisual(svc);
+                  const DomainIcon = visual.Icon;
+                  return (
+                    <article
+                      key={svc.id}
+                      className="shape-card bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
+                    >
+                      <div>
+                        <div className={cn("relative h-40 w-full overflow-hidden border-b border-[#E2E8F0]", visual.accentBg)}>
+                          <img
+                            src={withBasePath(visual.image)}
+                            alt={visual.alt}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute top-3 left-3 flex items-center gap-2">
+                            <span
+                              className={cn(
+                                "w-8 h-8 rounded-full bg-white/95 border border-[#E2E8F0] grid place-items-center shadow-xs",
+                                visual.accentText
+                              )}
+                            >
+                              <DomainIcon className="w-4 h-4" aria-hidden={true} />
+                            </span>
+                          </div>
+                          <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-[6px] bg-white/95 border border-[#B7E4DC] text-[#0F5C55] text-[11px] font-semibold tabular-nums shadow-xs">
+                            SVC-0{idx + 1}
+                          </span>
+                        </div>
 
-                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
-                      <span className="text-xs text-[#667085] flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                        {svc.operating_hours || "Senin - Jumat"}
-                      </span>
-                      <Button variant="primary" size="sm" onClick={() => openDetail(svc)}>
-                        Akses Layanan
-                      </Button>
-                    </div>
-                  </article>
-                ))}
+                        <div className="p-5 space-y-2">
+                          <div className="text-xs font-semibold text-[#163A70]">{svc.agency_name}</div>
+                          <h2 className="text-base font-bold text-[#0F172A] leading-snug">{svc.name}</h2>
+                          <p className="text-xs sm:text-sm text-[#475467] leading-relaxed">{svc.summary}</p>
+                          <div className="pt-1 flex items-center gap-1.5 text-xs text-[#667085]">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 text-[#163A70]" aria-hidden="true" />
+                            <span className="truncate">{svc.address_text}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="px-5 py-3.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+                        <span className="text-xs text-[#667085] flex items-center gap-1.5 min-w-0">
+                          <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{svc.operating_hours || "Senin - Jumat"}</span>
+                        </span>
+                        <Button variant="primary" size="sm" className="shrink-0" onClick={() => openDetail(svc)}>
+                          Akses Layanan
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
+            )}
+
+            {/* Semarang Service Counters Map */}
+            {services.length > 0 && (
+              <section id="peta-layanan" className="shape-card bg-white border border-[#E2E8F0] p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base sm:text-lg font-bold text-[#0F172A] flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
+                      Peta Sebaran Loket &amp; Pos Layanan Semarang
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#475467]">
+                      Cek lokasi kantor kecamatan, Mal Pelayanan Publik, posyandu, dan posko 112 sebelum berkunjung.
+                    </p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#EEF3FA] text-[#163A70] text-xs font-semibold">
+                    {services.length} Titik Layanan Terpetakan
+                  </span>
+                </div>
+                <div className="rounded-[14px] overflow-hidden border border-[#E2E8F0]">
+                  <CivicMap
+                    markers={directoryPoints}
+                    center={[-7.015, 110.435]}
+                    zoom={12}
+                    heightClass="h-72 sm:h-80"
+                  />
+                </div>
+              </section>
             )}
           </div>
         )}

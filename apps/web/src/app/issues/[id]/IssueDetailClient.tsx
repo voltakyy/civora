@@ -160,7 +160,7 @@ export function IssueDetailClient() {
               <article className="space-y-6 pb-8 border-b border-[#DCE4DB]">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-3 py-1 text-xs font-bold font-mono tabular-nums">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums">
                       {data.report.tracking_code}
                     </span>
                     <StatusBadge status={data.report.status} />

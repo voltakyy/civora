@@ -10,11 +10,11 @@ import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import {
   ActionabilityBadge,
   EmptyState,
-  KineticLink,
   StatusBadge,
   UrgencyBadge,
+  buttonClasses,
+  cn,
 } from "@/components/ui/primitives";
-import { MaskedHeadline } from "@/components/ui/motion";
 import { apiFetch, withBasePath } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { Category, Region, Report } from "@/lib/types";
@@ -30,7 +30,7 @@ const STATUS_TABS = [
 
 export default function IssuesPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, can } = useAuth();
   const [reports, setReports] = useState<Report[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [regions, setRegions] = useState<Region[]>([]);
@@ -117,70 +117,72 @@ export default function IssuesPage() {
     : [-7.022, 110.435];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
+    <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
       <PublicNavbar />
 
       <main
         id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6"
+        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
       >
-        {/* Grounded Place + Recency Context Line + Display Headline */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#DCE4DB]">
+        {/* Clean Institutional Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="text-xs font-medium text-[#55685E] flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span className="font-semibold text-[#1F6F54]">Kota Semarang</span>
-              <span aria-hidden="true">·</span>
+            <div className="text-xs font-medium text-[#475467] flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-semibold text-[#163A70]">Kota Semarang</span>
+              <span aria-hidden="true">&middot;</span>
               <span>Tembalang, Pedurungan, Banyumanik &amp; Semarang Tengah</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{reports.length} titik aktif</span>
+              <span aria-hidden="true">&middot;</span>
+              <span className="font-semibold text-[#0F172A] tabular-nums">{reports.length} titik aktif</span>
             </div>
-            <MaskedHeadline
-              immediate
-              text="Peta Laporan Warga Semarang"
-              as="h1"
-              className="text-3xl sm:text-4xl lg:text-[3rem] font-bold tracking-[-0.025em] text-[#1C2B24] leading-[1.08]"
-            />
-            <p className="text-sm text-[#43544B]">
-              Dari lampu jalan mati di Jl. Pandanaran hingga sumbatan saluran Banyumanik, klik pin untuk melihat tindak lanjutnya.
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0F172A] leading-tight">
+              Peta &amp; Daftar Laporan Warga Semarang
+            </h1>
+            <p className="text-sm text-[#475467]">
+              Pantau sebaran masalah lapangan, beri dukungan warga, dan lacak status penanganannya secara langsung.
             </p>
           </div>
-          <KineticLink href="/dashboard/reports/new" label="Laporkan Masalah" tone="primary" size="lg" />
+          {(can("createReport") || !user) && (
+            <Link href="/dashboard/reports/new" className={buttonClasses({ variant: "primary", size: "md" })}>
+              Laporkan Masalah
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
-        {/* HERO MAP FIRST: Large Interactive Semarang Map in Primary Viewport */}
-        <section aria-label="Peta interaktif sebaran laporan Kota Semarang" className="space-y-2.5">
-          <div className="shape-leaf overflow-hidden border border-[#DCE4DB] bg-white">
+        {/* Interactive Semarang Map */}
+        <section aria-label="Peta interaktif sebaran laporan Kota Semarang" className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-3">
+          <div className="rounded-[12px] overflow-hidden border border-[#E2E8F0]">
             <CivicMap
               markers={markers}
               center={mapCenter}
               zoom={hoveredReport ? 15 : 12}
-              heightClass="h-[340px] sm:h-[400px] lg:h-[430px]"
+              heightClass="h-[320px] sm:h-[380px] lg:h-[410px]"
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#55685E]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475467]">
             <span>
               {hoveredReport
                 ? `Menyorot ${hoveredReport.tracking_code}: ${hoveredReport.title} (${hoveredReport.address_text})`
-                : "Klik pin warna hijau (selesai), oranye (diteruskan ke dinas), atau abu tua (sedang diproses/terverifikasi)."}
+                : "Arahkan kursor ke kartu laporan untuk menyorot titiknya di peta, atau klik pin untuk membuka detail."}
             </span>
-            <span className="tabular-nums font-medium text-[#1C2B24]">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3FA] text-[#163A70] font-semibold tabular-nums">
               {markers.length} titik tampil
             </span>
           </div>
         </section>
 
-        {/* Quiet Inline Filters & Typographic Underline Status Tabs */}
-        <section aria-label="Filter dan daftar laporan" className="space-y-4 pt-2">
+        {/* Efficient Search, Dropdowns & Pill Status Tabs */}
+        <section aria-label="Filter dan daftar laporan" className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative lg:col-span-2">
-              <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#667085] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
                 aria-label="Cari jalan atau laporan"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari jalan (Jl. Pandanaran, Tembalang...) atau kode CVR"
-                className="shape-input-studio w-full h-11 pl-10 pr-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24] placeholder:text-[#55685E]"
+                className="w-full h-10 pl-10 pr-4 rounded-full border border-[#E2E8F0] bg-white text-sm text-[#0F172A] placeholder:text-[#667085]"
               />
             </div>
 
@@ -188,7 +190,7 @@ export default function IssuesPage() {
               aria-label="Filter kategori laporan"
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="shape-input-studio h-10 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
             >
               <option value="">Semua Kategori</option>
               {categories.map((c) => (
@@ -202,7 +204,7 @@ export default function IssuesPage() {
               aria-label="Filter kecamatan"
               value={regionId}
               onChange={(e) => setRegionId(e.target.value)}
-              className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="shape-input-studio h-10 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
             >
               <option value="">Semua Kecamatan</option>
               {regions.map((r) => (
@@ -214,7 +216,7 @@ export default function IssuesPage() {
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-6 border-b border-[#DCE4DB]"
+            className="flex flex-wrap items-center gap-2"
             role="group"
             aria-label="Filter status laporan"
           >
@@ -226,11 +228,12 @@ export default function IssuesPage() {
                   type="button"
                   onClick={() => setStatus(tab.value)}
                   aria-pressed={active}
-                  className={`py-2.5 text-xs sm:text-sm border-b-2 transition-colors whitespace-nowrap ${
+                  className={cn(
+                    "px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap",
                     active
-                      ? "border-[#1F6F54] text-[#1C2B24] font-bold"
-                      : "border-transparent text-[#55685E] font-medium hover:text-[#1C2B24]"
-                  }`}
+                      ? "bg-[#163A70] text-white border-[#163A70]"
+                      : "bg-white text-[#475467] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                  )}
                 >
                   {tab.label}
                 </button>
@@ -239,30 +242,41 @@ export default function IssuesPage() {
           </div>
         </section>
 
-        {/* Grounded Issues Ledger Below Map */}
+        {/* Clean Structured Report Cards */}
         {loading ? (
-          <div className="py-12 text-center text-sm text-[#55685E]">
+          <div className="py-12 text-center text-sm text-[#475467]">
             Memuat laporan warga Semarang...
           </div>
         ) : reports.length === 0 ? (
           <EmptyState
             title="Tidak ada laporan sesuai filter"
             description="Ubah kata kunci pencarian atau pilih semua status untuk melihat seluruh laporan Semarang."
-            action={<KineticLink href="/dashboard/reports/new" label="Laporkan Masalah" tone="primary" />}
+            action={
+              (can("createReport") || !user) ? (
+                <Link href="/dashboard/reports/new" className={buttonClasses({ variant: "primary", size: "sm" })}>
+                  Laporkan Masalah
+                </Link>
+              ) : undefined
+            }
           />
         ) : (
-          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 divide-y divide-[#DCE4DB] border-b border-[#DCE4DB]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {reports.map((rep) => {
               const isHighlighted = hoveredReport?.id === rep.id;
+              const coverMedia = rep.media?.[rep.media.length - 1] || rep.media?.[0];
               return (
-                <li
+                <article
                   key={rep.id}
-                  data-active={isHighlighted ? "true" : "false"}
                   onMouseEnter={() => setHoveredReport(rep)}
                   onMouseLeave={() => setHoveredReport(null)}
-                  className="civic-ruled-row py-5 px-2.5 sm:px-3 transition-colors"
+                  className={cn(
+                    "shape-card bg-white border p-5 flex flex-col justify-between gap-4 transition-all",
+                    isHighlighted
+                      ? "border-[#163A70] shadow-md"
+                      : "border-[#E2E8F0] shadow-xs hover:border-[#CBD5E1]"
+                  )}
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
@@ -271,7 +285,7 @@ export default function IssuesPage() {
                               ? "Data Simulasi Pilot Kota Semarang (Techcomfest 2027)"
                               : undefined
                           }
-                          className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-bold font-mono tabular-nums"
+                          className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums"
                         >
                           {rep.tracking_code}
                         </span>
@@ -281,66 +295,68 @@ export default function IssuesPage() {
                       <UrgencyBadge urgency={rep.urgency} />
                     </div>
 
-                    <Link href={`/issues/${rep.id}`} className="block group space-y-1">
-                      <h2 className="text-base sm:text-lg font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
-                        {rep.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-[#43544B] line-clamp-1">
-                        {rep.description}
-                      </p>
-                    </Link>
-
-                    {rep.media && rep.media.length > 0 && (
-                      <div className="flex gap-2.5 overflow-x-auto pt-0.5">
-                        {rep.media.slice(0, 3).map((m) => (
+                    <div className="flex items-start gap-4">
+                      <Link href={`/issues/${rep.id}`} className="flex-1 min-w-0 group space-y-1.5">
+                        <h2 className="text-base font-bold text-[#0F172A] group-hover:text-[#163A70] transition-colors leading-snug">
+                          {rep.title}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[#475467] line-clamp-2 leading-relaxed">
+                          {rep.description}
+                        </p>
+                      </Link>
+                      {coverMedia && (
+                        <Link
+                          href={`/issues/${rep.id}`}
+                          className="w-24 h-20 rounded-[10px] overflow-hidden border border-[#E2E8F0] shrink-0 bg-[#F8FAFC]"
+                        >
                           <img
-                            key={m.id}
-                            src={withBasePath(m.file_url)}
-                            alt={m.caption || rep.title}
-                            width={112}
-                            height={76}
-                            className="shape-leaf w-28 h-19 object-cover border border-[#DCE4DB] shrink-0"
+                            src={withBasePath(coverMedia.file_url)}
+                            alt={coverMedia.caption || rep.title}
+                            className="w-full h-full object-cover"
                           />
-                        ))}
-                      </div>
-                    )}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-[#55685E]">
-                      <div className="flex flex-wrap items-center gap-3 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 truncate max-w-[260px]">
-                          <MapPin className="w-3.5 h-3.5 text-[#1F6F54] shrink-0" aria-hidden="true" />
-                          <span className="truncate">{rep.address_text}</span>
-                        </span>
-                        <span className="tabular-nums">{formatDate(rep.created_at)}</span>
-                      </div>
+                  <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#667085]">
+                    <div className="flex flex-wrap items-center gap-3 min-w-0">
+                      <span className="inline-flex items-center gap-1.5 truncate max-w-[240px]">
+                        <MapPin className="w-3.5 h-3.5 text-[#163A70] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{rep.address_text}</span>
+                      </span>
+                      <span className="tabular-nums">{formatDate(rep.created_at)}</span>
+                    </div>
 
-                      <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4">
+                      {(can("createReport") || can("voteProposal") || !user) && (
                         <button
                           type="button"
                           onClick={() => handleToggleSupport(rep.id)}
-                          className={`inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums transition-colors ${
+                          className={cn(
+                            "inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums transition-colors",
                             rep.user_supported
-                              ? "text-[#1F6F54] font-bold"
-                              : "text-[#43544B] hover:text-[#1C2B24]"
-                          }`}
+                              ? "text-[#163A70] font-bold"
+                              : "text-[#475467] hover:text-[#0F172A]"
+                          )}
                         >
                           <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Dukung · {rep.support_count}</span>
+                          <span>Dukung ({rep.support_count})</span>
                         </button>
-                        <Link
-                          href={`/issues/${rep.id}`}
-                          className="civic-studio-link gap-1 text-xs font-bold text-[#1C2B24]"
-                        >
-                          <span>Detail</span>
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </Link>
-                      </div>
+                      )}
+                      <Link
+                        href={`/issues/${rep.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#163A70] hover:text-[#0F2B54]"
+                      >
+                        <span>Detail</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
-                </li>
+                </article>
               );
             })}
-          </ul>
+          </div>
         )}
       </main>
 

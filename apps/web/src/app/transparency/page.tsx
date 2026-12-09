@@ -251,7 +251,7 @@ export default function TransparencyPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/issues/${log.report_id}`}
-                      className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-bold font-mono tabular-nums"
+                      className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums"
                     >
                       {log.tracking_code}
                     </Link>

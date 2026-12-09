@@ -73,6 +73,14 @@
     caret-color: var(--color-primary);
   }
 
+  .font-mono,
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-sans) !important;
+    font-feature-settings: "zero" 0 !important;
+  }
+
   ::selection {
     background-color: #DBE7F7;
     color: #0F2B54;
