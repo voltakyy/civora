@@ -34,7 +34,7 @@ interface ContributionSummary {
 }
 
 export default function ProfilePage() {
-  const { memberships, refreshSession } = useAuth();
+  const { memberships, roleMeta, can, refreshSession } = useAuth();
   const [summary, setSummary] = useState<ContributionSummary | null>(null);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -188,7 +188,26 @@ export default function ProfilePage() {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-base font-extrabold text-[#1C2B24] flex items-center gap-2 pb-2 border-b border-[#DCE4DB]">
+            <div className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#0F172A]">Peran &amp; Kewenangan Aktif</h3>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3FA] text-[#163A70] text-xs font-semibold">
+                  {roleMeta.title}
+                </span>
+              </div>
+              <p className="text-xs text-[#475467]">{roleMeta.summary}</p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {can("manageRbac") && (
+                  <Link href="/dashboard/admin" className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#163A70] text-white text-xs font-semibold">
+                    Kelola Peran &amp; Akses
+                  </Link>
+                )}
+                <Link href="/login" className="inline-flex items-center px-3.5 py-1.5 rounded-[10px] border border-[#CBD5E1] bg-white text-[#0F172A] text-xs font-semibold">
+                  Keluar &amp; Ganti Akun
+                </Link>
+              </div>
+            </div>
+            <h3 className="text-base font-bold text-[#0F172A] flex items-center gap-2 pb-2 border-b border-[#E2E8F0]">
               <Building2 className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
               Keanggotaan Organisasi
             </h3>

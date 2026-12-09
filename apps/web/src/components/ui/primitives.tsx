@@ -30,15 +30,15 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   const base =
-    "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shape-stepped-tab border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F6F54] disabled:opacity-55 disabled:pointer-events-none";
+    "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163A70] disabled:opacity-55 disabled:pointer-events-none transition-colors";
   const variants: Record<ButtonVariant, string> = {
-    primary: "bg-[#1F6F54] text-white hover:bg-[#175540] shadow-xs",
-    secondary: "bg-[#1C2B24] text-white hover:bg-[#2C4137] shadow-xs",
-    accent: "bg-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] shadow-xs font-bold",
+    primary: "bg-[#163A70] text-white hover:bg-[#0F2B54] rounded-full shadow-xs",
+    secondary: "bg-[#0F2442] text-white hover:bg-[#163A70] rounded-[10px] shadow-xs",
+    accent: "bg-[#163A70] text-white hover:bg-[#0F2B54] rounded-full shadow-xs font-semibold",
     outline:
-      "bg-white text-[#1C2B24] border border-[#6D8276]/55 hover:border-[#1F6F54] hover:bg-[#FAF8F3]",
-    ghost: "bg-transparent text-[#43544B] hover:text-[#1C2B24] hover:bg-[#CDE7D8]/45",
-    danger: "bg-[#A93232] text-white hover:bg-[#8A2626]",
+      "bg-white text-[#0F172A] border border-[#CBD5E1] rounded-[10px] hover:border-[#163A70] hover:text-[#163A70] hover:bg-[#EEF3FA]",
+    ghost: "bg-transparent text-[#475467] rounded-[10px] hover:text-[#0F172A] hover:bg-[#EEF3FA]",
+    danger: "bg-[#B42318] text-white rounded-full hover:bg-[#912018]",
   };
   const sizes: Record<ButtonSize, string> = {
     sm: "min-h-10 px-3.5 text-xs",
@@ -86,18 +86,18 @@ export function KineticLink({
   className?: string;
 }) {
   const tones = {
-    primary: "bg-[#1F6F54] border-[#1F6F54] text-white hover:bg-[#175540]",
-    dark: "bg-[#1C2B24] border-[#1C2B24] text-white hover:bg-[#2C4137]",
-    accent: "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] font-bold",
-    light: "bg-white text-[#1C2B24] border-[#1C2B24]/25 hover:border-[#1F6F54] hover:bg-[#FAF8F3]",
+    primary: "bg-[#163A70] border-[#163A70] text-white hover:bg-[#0F2B54] rounded-full",
+    dark: "bg-[#0F2442] border-[#0F2442] text-white hover:bg-[#163A70] rounded-full",
+    accent: "bg-[#163A70] border-[#163A70] text-white hover:bg-[#0F2B54] rounded-full font-semibold",
+    light: "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#163A70] hover:bg-[#EEF3FA] rounded-[10px]",
   };
-  const pad = size === "lg" ? "px-6 py-2.5 min-h-12 text-sm" : "px-4 py-2 min-h-10 text-xs sm:text-sm";
+  const pad = size === "lg" ? "px-6 py-2.5 min-h-11 text-sm" : "px-4 py-2 min-h-9 text-xs sm:text-sm";
 
   return (
     <Link
       href={href}
       className={cn(
-        "btn-editorial shape-stepped-tab inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shadow-xs transition-colors",
+        "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap border shadow-xs transition-colors",
         tones[tone],
         pad,
         className
@@ -127,12 +127,12 @@ export function KineticButton({
   className?: string;
 }) {
   const tones = {
-    primary: "bg-[#1F6F54] border-[#1F6F54] text-white hover:bg-[#175540]",
-    dark: "bg-[#1C2B24] border-[#1C2B24] text-white hover:bg-[#2C4137]",
-    accent: "bg-[#F28C38] border-[#F28C38] text-[#1C2B24] hover:bg-[#E07B28] font-bold",
-    light: "bg-white text-[#1C2B24] border-[#1C2B24]/25 hover:border-[#1F6F54] hover:bg-[#FAF8F3]",
+    primary: "bg-[#163A70] border-[#163A70] text-white hover:bg-[#0F2B54] rounded-full",
+    dark: "bg-[#0F2442] border-[#0F2442] text-white hover:bg-[#163A70] rounded-full",
+    accent: "bg-[#163A70] border-[#163A70] text-white hover:bg-[#0F2B54] rounded-full font-semibold",
+    light: "bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#163A70] hover:bg-[#EEF3FA] rounded-[10px]",
   };
-  const pad = size === "lg" ? "px-6 py-2.5 min-h-12 text-sm" : "px-4 py-2 min-h-10 text-xs sm:text-sm";
+  const pad = size === "lg" ? "px-6 py-2.5 min-h-11 text-sm" : "px-4 py-2 min-h-9 text-xs sm:text-sm";
 
   return (
     <button
@@ -140,7 +140,7 @@ export function KineticButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "btn-editorial shape-stepped-tab inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap shadow-xs transition-colors disabled:opacity-55 disabled:pointer-events-none",
+        "btn-editorial inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap border shadow-xs transition-colors disabled:opacity-55 disabled:pointer-events-none",
         tones[tone],
         pad,
         className

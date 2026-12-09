@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Megaphone, PlusCircle } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
+import { CivicMap } from "@/components/civora/CivicMap";
 import { Button } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
@@ -11,7 +12,7 @@ import { Category, Proposal, Region } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
 
 export default function DashboardVoicePage() {
-  const { user, memberships } = useAuth();
+  const { can } = useAuth();
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [regions, setRegions] = useState<Region[]>([]);
@@ -24,13 +25,11 @@ export default function DashboardVoicePage() {
   const [proposedSolution, setProposedSolution] = useState("");
   const [expectedImpact, setExpectedImpact] = useState("");
   const [addressText, setAddressText] = useState("");
+  const [pinLat, setPinLat] = useState(-7.0545);
+  const [pinLng, setPinLng] = useState(110.4382);
   const [saving, setSaving] = useState(false);
 
-  const isReviewer =
-    user?.system_role === "admin" ||
-    memberships.some(
-      (m) => m.organization?.type === "authority" && m.organization.verification_status === "verified"
-    );
+  const isReviewer = can("verifyReportStatus");
 
   const loadAll = useCallback(async () => {
     apiFetch<Proposal[]>("/api/v1/proposals")
@@ -59,7 +58,6 @@ export default function DashboardVoicePage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const reg = regions.find((r) => r.id === regId);
       await apiFetch("/api/v1/proposals", {
         method: "POST",
         body: JSON.stringify({
@@ -69,8 +67,8 @@ export default function DashboardVoicePage() {
           problem_context: problemContext,
           proposed_solution: proposedSolution,
           expected_impact: expectedImpact,
-          latitude: reg?.center_lat ?? -7.05,
-          longitude: reg?.center_lng ?? 110.43,
+          latitude: pinLat,
+          longitude: pinLng,
           address_text: addressText,
         }),
       });
@@ -99,10 +97,12 @@ export default function DashboardVoicePage() {
       title="CIVORA Voice: Usulan Pembangunan"
       subtitle="Ajukan gagasan lingkungan dan pantau status evaluasi mitra."
       actions={
-        <Button size="sm" onClick={() => setCreateOpen(true)}>
-          <PlusCircle className="w-4 h-4" aria-hidden="true" />
-          Ajukan Usulan Baru
-        </Button>
+        can("createReport") ? (
+          <Button size="sm" onClick={() => setCreateOpen(true)}>
+            <PlusCircle className="w-4 h-4" aria-hidden="true" />
+            Ajukan Usulan Baru
+          </Button>
+        ) : undefined
       }
     >
       <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
@@ -264,6 +264,29 @@ export default function DashboardVoicePage() {
                 value={expectedImpact}
                 onChange={(e) => setExpectedImpact(e.target.value)}
                 className="w-full h-11 px-4 rounded-2xl border border-[#DCE4DB] bg-[#FAF8F3] text-sm"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-[#0F172A]">Pin Lokasi Sasaran Usulan (Peta Semarang)</span>
+              <span className="text-[#475467] tabular-nums">
+                {pinLat.toFixed(4)}, {pinLng.toFixed(4)}
+              </span>
+            </div>
+            <div className="rounded-[12px] overflow-hidden border border-[#E2E8F0]">
+              <CivicMap
+                markers={[]}
+                center={[pinLat, pinLng]}
+                zoom={13}
+                heightClass="h-48"
+                pickerMode
+                selectedPos={{ lat: pinLat, lng: pinLng }}
+                onPickLocation={(lat: number, lng: number) => {
+                  setPinLat(lat);
+                  setPinLng(lng);
+                }}
               />
             </div>
           </div>

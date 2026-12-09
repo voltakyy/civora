@@ -61,7 +61,7 @@ function SeatRing({ registered, quota }: { registered: number; quota: number }) 
 
 export default function CommunityPage() {
   const router = useRouter();
-  const { user, memberships } = useAuth();
+  const { user, memberships, roleMeta, can } = useAuth();
   const [tab, setTab] = useState<"network" | "activities" | "orgs">("network");
   const [networkItems, setNetworkItems] = useState<ActionNetworkItem[]>([]);
   const [activities, setActivities] = useState<Activity[]>([]);
@@ -358,23 +358,29 @@ export default function CommunityPage() {
                             </div>
                           </div>
 
-                          <Button
-                            variant={isReg ? "outline" : "primary"}
-                            className="w-full"
-                            onClick={() => handleVolunteer(act.id, isReg)}
-                          >
-                            {isReg ? (
-                              <>
-                                <CheckCircle2 className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
-                                Terdaftar (Batalkan)
-                              </>
-                            ) : (
-                              <>
-                                <Users className="w-4 h-4" aria-hidden="true" />
-                                Ikut Relawan
-                              </>
-                            )}
-                          </Button>
+                          {can("joinVolunteer") || !user ? (
+                            <Button
+                              variant={isReg ? "outline" : "primary"}
+                              className="w-full"
+                              onClick={() => handleVolunteer(act.id, isReg)}
+                            >
+                              {isReg ? (
+                                <>
+                                  <CheckCircle2 className="w-4 h-4 text-[#0F6D5C]" aria-hidden="true" />
+                                  Terdaftar (Batalkan)
+                                </>
+                              ) : (
+                                <>
+                                  <Users className="w-4 h-4" aria-hidden="true" />
+                                  Ikut Relawan
+                                </>
+                              )}
+                            </Button>
+                          ) : (
+                            <div className="text-center text-xs text-[#667085] font-medium py-2 border border-[#E2E8F0] rounded-[10px] bg-white">
+                              Pemantauan Kuota &middot; {roleMeta.title}
+                            </div>
+                          )}
                         </div>
                       </article>
                     </RevealStage>

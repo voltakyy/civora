@@ -31,7 +31,7 @@ import { useAuth } from "@/components/providers/AuthProvider";
 
 export default function VoicePage() {
   const router = useRouter();
-  const { user, memberships } = useAuth();
+  const { user, memberships, can } = useAuth();
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState("");
@@ -231,15 +231,21 @@ export default function VoicePage() {
                       <span className="text-sm font-medium text-[#CDE7D8] ml-2">dukungan</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <Button
-                        size="sm"
-                        variant={featured.user_voted ? "outline" : "primary"}
-                        onClick={() => handleVote(featured.id)}
-                        className="flex-1"
-                      >
-                        <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                        {featured.user_voted ? "Didukung" : "Dukung"}
-                      </Button>
+                      {can("voteProposal") || !user ? (
+                        <Button
+                          size="sm"
+                          variant={featured.user_voted ? "outline" : "primary"}
+                          onClick={() => handleVote(featured.id)}
+                          className="flex-1"
+                        >
+                          <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                          {featured.user_voted ? "Didukung" : "Dukung"}
+                        </Button>
+                      ) : (
+                        <span className="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">
+                          Mode Peninjauan
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={() => openDetail(featured.id)}

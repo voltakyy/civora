@@ -1,11 +1,21 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { BookOpen, History, PlusCircle, ShieldAlert, Tags, Users } from "lucide-react";
+import { BookOpen, History, PlusCircle, ShieldAlert, ShieldCheck, Tags, Users } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
-import { Button } from "@/components/ui/primitives";
+import { Button, cn } from "@/components/ui/primitives";
 import { apiFetch } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
+import {
+  CIVORA_ROLES,
+  CivoraRoleId,
+  RBAC_CAPABILITIES,
+  RbacAuditEntry,
+  RbacCapabilityKey,
+  appendRbacAuditLog,
+  loadRbacAuditLog,
+  saveRbacMatrix,
+} from "@/lib/rbac";
 import { Category, Region, User } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
 
@@ -31,8 +41,32 @@ interface AuditLogRow {
 }
 
 export default function AdminGovernancePage() {
-  const { user } = useAuth();
-  const [tab, setTab] = useState<"users" | "categories" | "services" | "audit">("users");
+  const { user, rbacMatrix } = useAuth();
+  const [tab, setTab] = useState<"rbac" | "users" | "categories" | "services" | "audit">("rbac");
+  const [rbacAudit, setRbacAudit] = useState<RbacAuditEntry[]>([]);
+
+  useEffect(() => {
+    setRbacAudit(loadRbacAuditLog());
+  }, []);
+
+  const handleToggleRbac = (roleKey: CivoraRoleId, capKey: RbacCapabilityKey, nextVal: boolean) => {
+    if (roleKey === "admin" && capKey === "manageRbac") return;
+    const nextMatrix = {
+      ...rbacMatrix,
+      [roleKey]: {
+        ...rbacMatrix[roleKey],
+        [capKey]: nextVal,
+      },
+    };
+    saveRbacMatrix(nextMatrix);
+    appendRbacAuditLog(
+      `${user?.full_name || "Admin Kota"} (Admin Kota)`,
+      `Ubah izin ${capKey} untuk peran ${roleKey} -> ${nextVal ? "Aktif" : "Nonaktif"}`,
+      "Diizinkan"
+    );
+    setRbacAudit(loadRbacAuditLog());
+    setNotice(`Kewenangan ${capKey} untuk ${roleKey} diperbarui.`);
+  };
 
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [categories, setCategories] = useState<AdminCategoryRow[]>([]);
@@ -185,9 +219,10 @@ export default function AdminGovernancePage() {
       <div
         role="tablist"
         aria-label="Bagian tata kelola admin"
-        className="flex flex-wrap gap-6 border-b border-[#DCE4DB]"
+        className="flex flex-wrap gap-6 border-b border-[#E2E8F0]"
       >
         {[
+          { id: "rbac" as const, label: "Matriks Peran (RBAC)", icon: ShieldCheck },
           { id: "users" as const, label: `Pengguna (${users.length})`, icon: Users },
           { id: "categories" as const, label: `Kategori (${categories.length})`, icon: Tags },
           { id: "services" as const, label: "Tambah Layanan", icon: BookOpen },
@@ -202,18 +237,126 @@ export default function AdminGovernancePage() {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(item.id)}
-              className={`border-b-2 inline-flex items-center gap-1.5 px-1 py-3 text-xs sm:text-sm transition-colors ${
+              className={cn(
+                "border-b-2 inline-flex items-center gap-1.5 px-1 py-3 text-xs sm:text-sm transition-colors",
                 active
-                  ? "border-[#1F6F54] text-[#1C2B24] font-bold"
-                  : "border-transparent text-[#55685E] hover:text-[#1C2B24] font-semibold"
-              }`}
+                  ? "border-[#163A70] text-[#0F172A] font-bold"
+                  : "border-transparent text-[#667085] hover:text-[#0F172A] font-semibold"
+              )}
             >
-              <Icon className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
+              <Icon className="w-3.5 h-3.5 text-[#163A70]" aria-hidden="true" />
               {item.label}
             </button>
           );
         })}
       </div>
+
+      {tab === "rbac" && (
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {CIVORA_ROLES.map((r) => {
+              const count = Object.values(rbacMatrix[r.id] || {}).filter(Boolean).length;
+              return (
+                <article key={r.id} className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-2 shadow-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3FA] text-[#163A70] text-[11px] font-semibold">
+                      {r.title}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-[11px] font-semibold tabular-nums">
+                      {count} / {RBAC_CAPABILITIES.length} izin
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475467] leading-relaxed">{r.summary}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="shape-card bg-white border border-[#E2E8F0] overflow-x-auto shadow-xs">
+            <div className="px-5 py-4 border-b border-[#E2E8F0]">
+              <h2 className="text-sm font-bold text-[#0F172A]">Matriks Kewenangan Peran (RBAC)</h2>
+              <p className="text-xs text-[#667085] mt-0.5">
+                Perubahan izin langsung memfilter navigasi sidebar, tombol aksi, serta perlindungan rute 403.
+              </p>
+            </div>
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475467]">
+                <tr>
+                  <th className="py-3 px-4 font-bold">Kewenangan &amp; Modul</th>
+                  {CIVORA_ROLES.map((r) => (
+                    <th key={r.id} className="py-3 px-4 font-bold text-center">
+                      {r.title}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                {RBAC_CAPABILITIES.map((cap) => (
+                  <tr key={cap.key}>
+                    <td className="py-3 px-4">
+                      <div className="font-semibold text-[#0F172A]">{cap.label}</div>
+                      <div className="text-[11px] text-[#667085]">{cap.scope}</div>
+                    </td>
+                    {CIVORA_ROLES.map((r) => {
+                      const checked = Boolean(rbacMatrix[r.id]?.[cap.key]);
+                      const locked = r.id === "admin" && cap.key === "manageRbac";
+                      return (
+                        <td key={r.id} className="py-3 px-4 text-center">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            disabled={locked}
+                            onChange={(e) => handleToggleRbac(r.id, cap.key, e.target.checked)}
+                            aria-label={`${cap.label} untuk ${r.title}`}
+                            className="w-4 h-4 accent-[#163A70]"
+                          />
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="shape-card bg-white border border-[#E2E8F0] overflow-x-auto shadow-xs">
+            <div className="px-5 py-3.5 border-b border-[#E2E8F0]">
+              <h2 className="text-sm font-bold text-[#0F172A]">Log Audit Akses &amp; Disposisi RBAC</h2>
+            </div>
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475467]">
+                <tr>
+                  <th className="py-2.5 px-4 font-bold">Waktu</th>
+                  <th className="py-2.5 px-4 font-bold">Aktor</th>
+                  <th className="py-2.5 px-4 font-bold">Aktivitas</th>
+                  <th className="py-2.5 px-4 font-bold">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                {rbacAudit.map((lg, i) => (
+                  <tr key={`${lg.time}-${i}`}>
+                    <td className="py-2.5 px-4 tabular-nums text-[#667085]">{lg.time}</td>
+                    <td className="py-2.5 px-4 font-semibold text-[#0F172A]">{lg.actor}</td>
+                    <td className="py-2.5 px-4 text-[#475467]">{lg.action}</td>
+                    <td className="py-2.5 px-4">
+                      <span
+                        className={cn(
+                          "px-2 py-0.5 rounded-full text-[11px] font-semibold",
+                          lg.status.includes("403")
+                            ? "bg-[#FEF3F2] text-[#B42318]"
+                            : "bg-[#EDF7F5] text-[#0F6D5C]"
+                        )}
+                      >
+                        {lg.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {tab === "users" && (
         <div className="shape-leaf bg-white border border-[#DCE4DB] overflow-x-auto civic-page-mount">

@@ -55,7 +55,7 @@ interface ReportDetailData {
 export function IssueDetailClient() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const { user, memberships } = useAuth();
+  const { user, memberships, can } = useAuth();
   const [data, setData] = useState<ReportDetailData | null>(null);
   const [loading, setLoading] = useState(true);
   const [commentBody, setCommentBody] = useState("");
@@ -228,15 +228,17 @@ export function IssueDetailClient() {
                 )}
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                  <Button
-                    variant={data.user_supported ? "secondary" : "outline"}
-                    onClick={handleSupport}
-                    className="transition-transform active:scale-95"
-                  >
-                    <ThumbsUp className="w-4 h-4" aria-hidden="true" />
-                    {data.user_supported ? "Didukung" : "Konfirmasi & Dukung"} (
-                    <span className="tabular-nums">{data.report.support_count}</span>)
-                  </Button>
+                  {(can("voteProposal") || !user) && (
+                    <Button
+                      variant={data.user_supported ? "secondary" : "outline"}
+                      onClick={handleSupport}
+                      className="transition-transform active:scale-95"
+                    >
+                      <ThumbsUp className="w-4 h-4" aria-hidden="true" />
+                      {data.user_supported ? "Didukung" : "Konfirmasi & Dukung"} (
+                      <span className="tabular-nums">{data.report.support_count}</span>)
+                    </Button>
+                  )}
 
                   {(data.report.actionability === "community_solvable" ||
                     data.report.actionability === "hybrid") &&

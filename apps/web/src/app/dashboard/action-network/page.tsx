@@ -12,7 +12,7 @@ import { ActionNetworkItem, Activity, ActivityRegistration, Category } from "@/l
 import { useAuth } from "@/components/providers/AuthProvider";
 
 export default function DashboardActionNetworkPage() {
-  const { user, memberships } = useAuth();
+  const { user, memberships, can } = useAuth();
   const [networkItems, setNetworkItems] = useState<ActionNetworkItem[]>([]);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [actCategories, setActCategories] = useState<Category[]>([]);
@@ -44,7 +44,7 @@ export default function DashboardActionNetworkPage() {
       m.organization?.verification_status === "verified" &&
       (m.organization.type === "community" || m.organization.type === "educational")
   );
-  const canManage = user?.system_role === "admin" || eligibleOrgs.length > 0;
+  const canManage = can("manageCampaigns") || eligibleOrgs.length > 0;
 
   const loadAll = useCallback(async () => {
     apiFetch<ActionNetworkItem[]>("/api/v1/action-network")

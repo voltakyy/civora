@@ -2,6 +2,18 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
+import {
+  CivoraRoleId,
+  CivoraRoleMeta,
+  DEFAULT_RBAC_MATRIX,
+  RbacCapabilityKey,
+  RbacMatrix,
+  appendRbacAuditLog,
+  canRole,
+  deriveRoleId,
+  getRoleMeta,
+  loadRbacMatrix,
+} from "@/lib/rbac";
 import { OrganizationMember, User } from "@/lib/types";
 
 interface AuthState {
@@ -9,6 +21,10 @@ interface AuthState {
   memberships: OrganizationMember[];
   unreadNotifications: number;
   loading: boolean;
+  roleId: CivoraRoleId;
+  roleMeta: CivoraRoleMeta;
+  rbacMatrix: RbacMatrix;
+  can: (cap: RbacCapabilityKey) => boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (payload: { email: string; password: string; full_name: string; phone?: string }) => Promise<void>;
   logout: () => Promise<void>;
@@ -22,6 +38,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [memberships, setMemberships] = useState<OrganizationMember[]>([]);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [rbacMatrix, setRbacMatrix] = useState<RbacMatrix>(DEFAULT_RBAC_MATRIX);
+
+  useEffect(() => {
+    setRbacMatrix(loadRbacMatrix());
+    const onMatrixChange = () => setRbacMatrix(loadRbacMatrix());
+    window.addEventListener("civora-rbac-updated", onMatrixChange);
+    return () => window.removeEventListener("civora-rbac-updated", onMatrixChange);
+  }, []);
 
   const refreshSession = useCallback(async () => {
     try {
@@ -59,9 +83,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined" && res.data.access_token) {
       window.localStorage.setItem("civora_access_token", res.data.access_token);
     }
-    setUser(res.data.user);
-    setMemberships(res.data.memberships || []);
+    const nextUser = res.data.user;
+    const nextMem = res.data.memberships || [];
+    setUser(nextUser);
+    setMemberships(nextMem);
     setUnreadNotifications(res.data.unread_notifications || 0);
+    const derived = getRoleMeta(deriveRoleId(nextUser, nextMem));
+    appendRbacAuditLog(`${nextUser.full_name} (${derived.title})`, "Autentikasi sesi masuk ruang kerja", "Diizinkan");
   };
 
   const register = async (payload: { email: string; password: string; full_name: string; phone?: string }) => {
@@ -83,6 +111,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
+    const prevUser = user;
+    const prevRole = getRoleMeta(deriveRoleId(user, memberships));
     try {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
     } catch {
@@ -91,10 +121,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       window.localStorage.removeItem("civora_access_token");
     }
+    if (prevUser) {
+      appendRbacAuditLog(`${prevUser.full_name} (${prevRole.title})`, "Keluar dari sesi ruang kerja", "Diizinkan");
+    }
     setUser(null);
     setMemberships([]);
     setUnreadNotifications(0);
   };
+
+  const roleId = deriveRoleId(user, memberships);
+  const roleMeta = getRoleMeta(roleId);
+  const can = useCallback(
+    (cap: RbacCapabilityKey) => canRole(roleId, cap, rbacMatrix),
+    [roleId, rbacMatrix]
+  );
 
   return (
     <AuthContext.Provider
@@ -103,6 +143,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         memberships,
         unreadNotifications,
         loading,
+        roleId,
+        roleMeta,
+        rbacMatrix,
+        can,
         login,
         register,
         logout,

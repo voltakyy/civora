@@ -5,15 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, LayoutDashboard, Menu, ShieldCheck, X } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { KineticLink, buttonClasses, cn } from "@/components/ui/primitives";
+import { GovMasthead } from "@/components/civora/GovMasthead";
+import { buttonClasses, cn } from "@/components/ui/primitives";
 
 const NAV_ITEMS = [
-  { href: "/issues", label: "Laporan" },
+  { href: "/services", label: "Layanan Publik" },
+  { href: "/issues", label: "Peta Laporan" },
+  { href: "/voice", label: "Aspirasi Warga" },
   { href: "/community", label: "Action Network" },
-  { href: "/voice", label: "CIVORA Voice" },
-  { href: "/services", label: "Layanan" },
   { href: "/transparency", label: "Transparansi" },
-  { href: "/about", label: "Tentang" },
 ];
 
 export function PublicNavbar() {
@@ -24,177 +24,161 @@ export function PublicNavbar() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-      }
+      if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCE4DB]/85 bg-[#FAF8F3]/98">
-      <a href="#main-content" className="skip-link">
-        Langsung ke konten utama
-      </a>
+    <div className="sticky top-0 z-[900]">
+      <GovMasthead />
+      <header className="border-b border-[#E2E8F0] bg-white">
+        <a href="#main-content" className="skip-link">
+          Langsung ke konten utama
+        </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-11 group">
-          <div className="shape-stepped-tab border-transparent w-10 h-10 bg-[#1F6F54] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <ShieldCheck className="w-5 h-5 text-[#CDE7D8]" aria-hidden="true" />
-          </div>
-          <div className="leading-none">
-            <span className="font-extrabold text-base tracking-tight text-[#1C2B24] block">
-              CIVORA
-            </span>
-            <span className="text-[11px] font-medium text-[#55685E]">
-              Rumah Aksi Warga
-            </span>
-          </div>
-        </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-10 group">
+            <div className="w-9 h-9 rounded-[10px] bg-[#0F2442] text-white flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+              <ShieldCheck className="w-5 h-5 text-[#93C5FD]" aria-hidden="true" />
+            </div>
+            <div className="leading-none">
+              <span className="font-bold text-base tracking-tight text-[#0F172A] block">
+                CIVORA
+              </span>
+              <span className="text-[11px] font-medium text-[#667085]">
+                Pemerintah Kota Semarang
+              </span>
+            </div>
+          </Link>
 
-        <nav
-          aria-label="Utama"
-          className="hidden lg:flex items-center gap-6"
-        >
-          {NAV_ITEMS.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "py-2 text-sm whitespace-nowrap transition-colors border-b-2",
-                  active
-                    ? "border-[#1F6F54] text-[#1C2B24] font-bold"
-                    : "border-transparent text-[#43544B] font-medium hover:text-[#1C2B24] hover:border-[#DCE4DB]"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+          <nav aria-label="Utama" className="hidden lg:flex items-center gap-6">
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "py-2 text-sm whitespace-nowrap transition-colors border-b-2",
+                    active
+                      ? "border-[#163A70] text-[#163A70] font-semibold"
+                      : "border-transparent text-[#475467] font-medium hover:text-[#163A70] hover:border-[#CBD5E1]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
-          {user ? (
-            <>
-              <Link
-                href="/dashboard/notifications"
-                className="relative min-w-10 min-h-10 inline-flex items-center justify-center text-[#43544B] hover:text-[#1C2B24] transition-colors"
-                aria-label={`Notifikasi${unreadNotifications > 0 ? `, ${unreadNotifications} belum dibaca` : ""}`}
-              >
-                <Bell className="w-4 h-4" aria-hidden="true" />
-                {unreadNotifications > 0 && (
-                  <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-[#A93232] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
-                    {unreadNotifications}
-                  </span>
-                )}
-              </Link>
-              <Link
-                href="/dashboard"
-                className={buttonClasses({
-                  variant: "outline",
-                  size: "sm",
-                  className: "px-4",
-                })}
-              >
-                <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
-                Ruang Kerja
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="civic-studio-link px-2 min-h-10 text-sm font-semibold text-[#1C2B24]"
-              >
-                Masuk
-              </Link>
-              <KineticLink
-                href="/dashboard/reports/new"
-                label="Laporkan Isu"
-                tone="primary"
-              />
-            </>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="mobile-nav-menu"
-          className="lg:hidden shape-stepped-tab inline-flex items-center gap-2 px-3.5 min-h-10 bg-white text-sm font-semibold text-[#1C2B24] hover:border-[#1F6F54]"
-        >
-          {open ? (
-            <X className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Menu className="w-4 h-4" aria-hidden="true" />
-          )}
-          <span>Menu</span>
-        </button>
-      </div>
-
-      {open && (
-        <nav
-          id="mobile-nav-menu"
-          aria-label="Navigasi seluler"
-          className="lg:hidden border-t border-white/10 bg-[#1C2B24] text-[#FAF8F3] px-5 py-6 space-y-2"
-        >
-          {NAV_ITEMS.map((item, idx) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "flex items-center justify-between px-4 min-h-12 rounded-2xl text-base font-bold transition-colors",
-                  active
-                    ? "bg-[#1F6F54] text-white"
-                    : "text-[#D8E6DD] hover:bg-white/10 hover:text-white"
-                )}
-              >
-                <span>{item.label}</span>
-                <span className="text-xs font-medium text-[#CDE7D8] tabular-nums">
-                  0{idx + 1}
-                </span>
-              </Link>
-            );
-          })}
-          <div className="pt-4 mt-2 border-t border-white/15 flex flex-col gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {user ? (
-              <Link
-                href="/dashboard"
-                onClick={() => setOpen(false)}
-                className={buttonClasses({ variant: "primary", className: "w-full" })}
-              >
-                Buka Ruang Kerja ({user.full_name})
-              </Link>
+              <>
+                <Link
+                  href="/dashboard/notifications"
+                  className="relative w-9 h-9 rounded-full bg-white border border-[#E2E8F0] inline-flex items-center justify-center text-[#475467] hover:border-[#CBD5E1] hover:text-[#0F172A] transition-colors"
+                  aria-label={`Notifikasi${unreadNotifications > 0 ? `, ${unreadNotifications} belum dibaca` : ""}`}
+                >
+                  <Bell className="w-4 h-4" aria-hidden="true" />
+                  {unreadNotifications > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[#B42318] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                      {unreadNotifications}
+                    </span>
+                  )}
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className={buttonClasses({ variant: "primary", size: "sm", className: "px-4" })}
+                >
+                  <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
+                  Buka Portal
+                </Link>
+              </>
             ) : (
               <>
                 <Link
                   href="/login"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center min-h-12 px-5 shape-stepped-tab border-[#CDE7D8]/35 text-white font-semibold text-sm hover:bg-white/10"
+                  className={buttonClasses({ variant: "outline", size: "sm", className: "px-4" })}
                 >
-                  Masuk / Akun Demo
+                  Masuk
                 </Link>
                 <Link
-                  href="/register"
-                  onClick={() => setOpen(false)}
-                  className={buttonClasses({ variant: "primary", className: "w-full" })}
+                  href="/dashboard"
+                  className={buttonClasses({ variant: "primary", size: "sm", className: "px-4" })}
                 >
-                  Daftar Akun Warga
+                  Buka Portal
                 </Link>
               </>
             )}
           </div>
-        </nav>
-      )}
-    </header>
+
+          <button
+            type="button"
+            className="lg:hidden w-9 h-9 rounded-full border border-[#E2E8F0] inline-flex items-center justify-center text-[#0F172A] hover:bg-[#F8FAFC]"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-public-menu"
+            aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          >
+            {open ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+          </button>
+        </div>
+
+        {open && (
+          <div
+            id="mobile-public-menu"
+            className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-4 space-y-1.5"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "block rounded-[10px] px-3.5 py-2.5 text-sm font-medium",
+                    active ? "bg-[#EEF3FA] text-[#163A70] font-semibold" : "text-[#475467] hover:bg-[#F8FAFC]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
+              {user ? (
+                <Link
+                  href="/dashboard"
+                  onClick={() => setOpen(false)}
+                  className={buttonClasses({ variant: "primary", className: "w-full" })}
+                >
+                  Buka Portal
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className={buttonClasses({ variant: "outline", className: "w-full" })}
+                  >
+                    Masuk
+                  </Link>
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setOpen(false)}
+                    className={buttonClasses({ variant: "primary", className: "w-full" })}
+                  >
+                    Buka Portal
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </header>
+    </div>
   );
 }

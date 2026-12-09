@@ -1,37 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Gotong Royong Palette */
-  --color-primary: #1F6F54;
-  --color-primary-hover: #175540;
-  --color-secondary: #1C2B24;
-  --color-secondary-hover: #2C4137;
-  --color-accent: #F28C38;
-  --color-accent-hover: #E07B28;
-  --color-accent-soft: #CDE7D8;
-  --color-accent-wash: #E9F5EE;
+  /* Sovereign Navy & Alabaster Institutional Gov Palette */
+  --color-primary: #163A70;
+  --color-primary-hover: #0F2B54;
+  --color-secondary: #0F2442;
+  --color-secondary-hover: #163A70;
+  --color-accent: #163A70;
+  --color-accent-hover: #0F2B54;
+  --color-accent-soft: #EEF3FA;
+  --color-accent-wash: #EEF3FA;
 
-  --color-bg: #FAF8F3;
+  --color-bg: #F3F5F9;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F5F2EA;
-  --color-heading: #1C2B24;
-  --color-body: #43544B;
-  --color-muted: #55685E;
-  --color-border: #DCE4DB;
-  --color-border-strong: #6D8276;
+  --color-surface-subtle: #F8FAFC;
+  --color-heading: #0F172A;
+  --color-body: #475467;
+  --color-muted: #667085;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
 
-  --color-success: #1F6F54;
-  --color-success-bg: #E9F5EE;
-  --color-warning: #9A4F0C;
-  --color-warning-bg: #FDF2E6;
-  --color-danger: #A93232;
-  --color-danger-bg: #FBECEC;
-  --color-info: #1D5B6B;
-  --color-info-bg: #EAF3F5;
+  --color-success: #0F6D5C;
+  --color-success-bg: #EDF7F5;
+  --color-warning: #9A5B13;
+  --color-warning-bg: #FEF7EC;
+  --color-danger: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-info: #163A70;
+  --color-info-bg: #EEF3FA;
+
+  --r-xl: 18px;
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 6px;
+  --r-pill: 999px;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-studio: cubic-bezier(0.62, 0.05, 0.01, 0.99);
@@ -40,7 +46,14 @@
 @layer base {
   html {
     color-scheme: light;
-    scrollbar-color: #6D8276 #FAF8F3;
+    font-size: 14px;
+    scrollbar-color: #CBD5E1 #F3F5F9;
+  }
+
+  @media (min-width: 1600px) {
+    html {
+      font-size: 15px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -54,20 +67,21 @@
     overflow-x: clip;
     background-color: var(--color-bg);
     color: var(--color-body);
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    font-feature-settings: "zero" 0;
     -webkit-font-smoothing: antialiased;
     caret-color: var(--color-primary);
   }
 
   ::selection {
-    background-color: rgba(205, 231, 216, 0.72);
-    color: var(--color-heading);
+    background-color: #DBE7F7;
+    color: #0F2B54;
   }
 
   h1,
   .font-editorial-display {
-    font-family: var(--font-display), Georgia, serif;
-    font-variation-settings: "SOFT" 45, "WONK" 1;
+    font-family: var(--font-display);
+    font-feature-settings: "zero" 0;
     color: var(--color-heading);
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -78,7 +92,8 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-heading);
+    font-feature-settings: "zero" 0;
     color: var(--color-heading);
     font-style: normal;
     overflow-wrap: anywhere;
@@ -152,84 +167,50 @@
 }
 
 /* =========================================================
-   CIVORA NON-BOXY SHAPE LANGUAGE (Gotong Royong Studio)
+   CIVORA 4-SHAPE ARCHITECTURAL SYSTEM (Sovereign Navy)
    ========================================================= */
 
-/* Subtle organic Gotong Royong leaf silhouettes */
-.shape-leaf {
-  border-radius: 2.25rem 0.65rem 2.25rem 2.25rem;
-}
-
-.shape-leaf-flip {
-  border-radius: 0.65rem 2.25rem 2.25rem 2.25rem;
-}
-
-.shape-arch {
-  border-radius: 999px 999px 1.5rem 1.5rem;
-}
-
+.shape-leaf,
+.shape-leaf-flip,
+.shape-arch,
 .shape-arch-soft {
-  border-radius: 4.5rem 4.5rem 1.5rem 1.5rem;
+  border-radius: var(--r-lg);
 }
 
-/* Architectural diagonal chamfer bevel cut */
-.shape-chamfer {
-  clip-path: polygon(
-    22px 0,
-    100% 0,
-    100% calc(100% - 22px),
-    calc(100% - 22px) 100%,
-    0 100%,
-    0 22px
-  );
-}
-
+.shape-chamfer,
 .shape-chamfer-lg {
-  clip-path: polygon(
-    32px 0,
-    100% 0,
-    100% calc(100% - 32px),
-    calc(100% - 32px) 100%,
-    0 100%,
-    0 32px
-  );
+  border-radius: var(--r-xl);
 }
 
-/* Architectural folded-ear dossier stamp for tracking IDs & sequence tokens (solid fill, upright left spine) */
 .shape-dossier-tag {
-  border-radius: 2px;
-  padding-right: 0.9rem;
-  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  border-radius: var(--r-sm);
+  padding-right: 0.75rem;
 }
 
-/* Asymmetric stepped architectural tab for interactive filters & tab rails (preserves unbroken border) */
 .shape-stepped-tab {
-  border-radius: 3px 14px 3px 14px;
-  border: 1px solid rgba(28, 43, 36, 0.14);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--color-border);
 }
 
-/* Compact stepped badge harmonizing with dossier stamps */
 .shape-badge-leaf {
-  border-radius: 3px 10px 3px 10px;
+  border-radius: var(--r-pill);
 }
 
-/* Tactile asymmetric architectural form control */
 .shape-input-studio {
-  border-radius: 5px 14px 5px 14px;
+  border-radius: var(--r-md);
 }
 
 @supports (corner-shape: squircle) {
-  .shape-stepped-tab {
-    corner-shape: squircle;
-    border-radius: 5px 16px 5px 16px;
-  }
-
-  .shape-badge-leaf {
-    corner-shape: squircle;
-    border-radius: 4px 12px 4px 12px;
-  }
-
-  .shape-input-studio {
+  .shape-leaf,
+  .shape-leaf-flip,
+  .shape-arch,
+  .shape-arch-soft,
+  .shape-chamfer,
+  .shape-chamfer-lg,
+  .civic-cushion,
+  .civic-card,
+  .civic-shell-outer,
+  .civic-shell-inner {
     corner-shape: squircle;
   }
 }
@@ -281,43 +262,43 @@
 /* Warm architectural cushions kept selective */
 .civic-cushion {
   background: var(--color-surface);
-  border-radius: 2rem 0.75rem 2rem 2rem;
-  border: 1px solid rgba(220, 228, 219, 0.78);
-  box-shadow: 0 18px 44px -22px rgba(28, 43, 36, 0.1);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
 }
 
 .civic-cushion-soft {
   background: var(--color-surface-subtle);
-  border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
-  border: 1px solid rgba(220, 228, 219, 0.78);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--color-border);
 }
 
 .civic-stage-dark {
   background: var(--color-secondary);
-  color: #FAF8F3;
-  border-radius: 2.5rem 0.85rem 2.5rem 2.5rem;
+  color: #F8FAFC;
+  border-radius: var(--r-xl);
 }
 
 .civic-shell-outer {
-  background: rgba(28, 43, 36, 0.035);
-  border: 1px solid rgba(220, 228, 219, 0.85);
-  border-radius: 2rem 0.75rem 2rem 2rem;
+  background: rgba(15, 23, 42, 0.025);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-xl);
   padding: 0.375rem;
 }
 
 .civic-shell-inner {
   background: var(--color-surface);
-  border: 1px solid rgba(220, 228, 219, 0.9);
-  border-radius: calc(2rem - 0.375rem) 0.5rem calc(2rem - 0.375rem) calc(2rem - 0.375rem);
-  box-shadow: 0 16px 38px -18px rgba(28, 43, 36, 0.11);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  box-shadow: 0 8px 22px rgba(15, 36, 66, 0.07);
 }
 
 .civic-card {
   background: var(--color-surface);
-  border: 1px solid rgba(220, 228, 219, 0.82);
-  border-radius: 1.75rem 0.6rem 1.75rem 1.75rem;
-  box-shadow: 0 8px 24px -14px rgba(28, 43, 36, 0.07);
-  transition: border-color 0.25s var(--ease-studio), box-shadow 0.35s var(--ease-studio);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s var(--ease-studio), box-shadow 0.25s var(--ease-studio);
 }
 
 /* Open zero-box ruled editorial row with left indicator sweep */
@@ -645,8 +626,9 @@ dialog::backdrop {
 }
 
 .leaflet-container {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  z-index: 10;
+  font-family: var(--font-sans);
+  isolation: isolate;
+  z-index: 1 !important;
 }
 
 @media print {

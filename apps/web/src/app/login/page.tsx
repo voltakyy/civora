@@ -3,44 +3,43 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { KineticButton } from "@/components/ui/primitives";
-import { MaskedHeadline, RevealStage } from "@/components/ui/motion";
+import { ArrowLeft, Layers, Lock, Mail, ShieldCheck, Users } from "lucide-react";
+import { GovMasthead } from "@/components/civora/GovMasthead";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { buttonClasses, cn } from "@/components/ui/primitives";
 
 const DEMO_ACCOUNTS = [
   {
-    roleTag: "Citizen",
-    label: "Warga & Relawan",
+    roleTag: "Warga Pilot",
+    label: "Raka Pratama",
     email: "warga@civora.id",
     desc: "Buat laporan berpeta, dukung usulan CIVORA Voice, daftar relawan.",
   },
   {
-    roleTag: "Community",
-    label: "Pengurus Komunitas (Verified)",
+    roleTag: "Komunitas Hijau",
+    label: "Sari Kusuma",
     email: "komunitas@civora.id",
-    desc: "Inisiasi aksi di Action Network & unggah bukti Before/After.",
+    desc: "Kelola kampanye, buka shift relawan & unggah bukti Before/After.",
   },
   {
-    roleTag: "Authority",
-    label: "Mitra Instansi (Simulasi)",
+    roleTag: "Mitra Instansi",
+    label: "Budi Santoso",
     email: "dinas@civora.id",
-    desc: "Terima eskalasi laporan, perbarui progres, dan tanggapi usulan.",
+    desc: "Disposisi laporan, proses antrean layanan, dan ekspor audit.",
   },
   {
-    roleTag: "Admin",
-    label: "Administrator Platform",
+    roleTag: "Admin Kota",
+    label: "Nadia Admin",
     email: "admin@civora.id",
-    desc: "Verifikasi organisasi baru, moderasi laporan & klasifikasi jalur.",
+    desc: "Tata kelola RBAC, verifikasi organisasi & moderasi lintas modul.",
   },
 ];
 
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("warga@civora.id");
+  const [password, setPassword] = useState("Password123!");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -51,7 +50,7 @@ export default function LoginPage() {
       await login(targetEmail, targetPass);
       router.push("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal masuk");
+      setError(err instanceof Error ? err.message : "Gagal masuk ke ruang kerja.");
     } finally {
       setLoading(false);
     }
@@ -63,145 +62,183 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
-      <PublicNavbar />
+    <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
+      <GovMasthead fullWidth />
 
-      <main
-        id="main-content"
-        className="flex-1 civic-page-mount max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-9 items-start"
-      >
-        {/* Asymmetric Arch-Soft Form Sheet (HOMELLO airiness without stiff borders) */}
-        <RevealStage variant="slide-up" className="lg:col-span-6">
-          <section className="shape-arch-soft bg-white border border-[#DCE4DB] p-7 sm:p-11 space-y-6 shadow-sm">
-            <div className="space-y-2 pt-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1F6F54]">
-                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                Portal Akses Ekosistem CIVORA
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
+        {/* Sovereign Navy Geometric Rings Panel */}
+        <aside
+          className="lg:col-span-5 relative overflow-hidden bg-[#0F2442] text-[#F8FAFC] p-7 sm:p-10 flex flex-col justify-between gap-8"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 105% 12%, rgba(255,255,255,0.06) 0 140px, transparent 141px), radial-gradient(circle at 105% 12%, rgba(255,255,255,0.04) 0 240px, transparent 241px), radial-gradient(circle at -8% 96%, rgba(255,255,255,0.05) 0 180px, transparent 181px)",
+          }}
+        >
+          <div className="space-y-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CBD5E1] hover:text-white"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              Kembali ke Beranda Publik
+            </Link>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[10px] bg-white text-[#0F2442] grid place-items-center shrink-0">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               </div>
-              <MaskedHeadline
-                immediate
-                text="Masuk ke Ruang Kerja"
-                as="h1"
-                className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#1C2B24]"
-              />
-              <p className="text-xs sm:text-sm text-[#43544B]">
-                Kelola laporan, daftar relawan, atau pantau aksi wilayah.
+              <div>
+                <div className="font-bold text-base text-white">CIVORA</div>
+                <div className="text-xs text-[#B6C8E4]">Pemerintah Kota Semarang</div>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <h1 className="text-2xl sm:text-[1.72rem] font-bold leading-snug text-white">
+                Akses Terpadu Berbasis Peran untuk Layanan &amp; Tata Kelola Kota
+              </h1>
+              <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-md">
+                Masuk menggunakan akun warga, penggerak komunitas, pegawai dinas mitra, atau
+                administrator kota. Hak akses modul dan kewenangan disposisi disesuaikan otomatis.
+              </p>
+            </div>
+
+            <ul className="space-y-3 text-xs sm:text-sm text-[#E2E8F0]">
+              <li className="flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#93C5FD] mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  <strong className="text-white">Pemisahan Kewenangan (RBAC):</strong> Warga melapor
+                  dan ikut relawan; Komunitas mengelola kampanye; Instansi memverifikasi disposisi.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Layers className="w-4 h-4 text-[#93C5FD] mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  <strong className="text-white">Jejak Audit Transparan:</strong> Setiap perubahan
+                  status laporan dan moderasi peran tercatat permanen.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Users className="w-4 h-4 text-[#93C5FD] mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  <strong className="text-white">Satu Akun Terintegrasi:</strong> Peta Laporan,
+                  CIVORA Voice, Layanan Publik, dan Transparansi APBD.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="text-xs text-[#94A3B8]">
+            Mode Simulasi Pilot Semarang &middot; Pilih akun di kanan atau masukkan kredensial Anda.
+          </div>
+        </aside>
+
+        {/* Auth Card */}
+        <main id="main-content" className="lg:col-span-7 p-5 sm:p-10 flex items-center justify-center">
+          <section className="shape-card w-full max-w-md bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-sm space-y-5">
+            <div>
+              <h2 className="text-xl font-bold text-[#0F172A]">Masuk ke Ruang Kerja CIVORA</h2>
+              <p className="mt-1 text-xs sm:text-sm text-[#475467]">
+                Masukkan email dan kata sandi akun Anda atau pilih akun pilot di bawah.
               </p>
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="shape-leaf border border-[#A93232]/35 bg-[#FBECEC] px-4 py-3 text-xs font-semibold text-[#A93232]"
+                className="rounded-[10px] border border-[#FECACA] bg-[#FEF3F2] px-3.5 py-2.5 text-xs font-semibold text-[#B42318]"
               >
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="space-y-1.5">
-                <label htmlFor="login-email" className="text-xs font-bold text-[#1C2B24] block">
-                  Alamat Email
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div className="space-y-1">
+                <label htmlFor="login-email" className="text-xs font-bold text-[#0F172A]">
+                  Email Akun
                 </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <div className="relative flex items-center">
+                  <Mail className="w-4 h-4 text-[#667085] absolute left-3.5 pointer-events-none" aria-hidden="true" />
                   <input
                     id="login-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@email.id"
-                    className="shape-input-studio w-full h-12 pl-11 pr-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                    placeholder="nama@civora.id"
+                    className="shape-input-studio w-full h-10 pl-10 pr-3 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="login-password" className="text-xs font-bold text-[#1C2B24] block">
+              <div className="space-y-1">
+                <label htmlFor="login-pass" className="text-xs font-bold text-[#0F172A]">
                   Kata Sandi
                 </label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <div className="relative flex items-center">
+                  <Lock className="w-4 h-4 text-[#667085] absolute left-3.5 pointer-events-none" aria-hidden="true" />
                   <input
-                    id="login-password"
+                    id="login-pass"
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Masukkan kata sandi"
-                    className="shape-input-studio w-full h-12 pl-11 pr-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white transition-colors"
+                    placeholder="Password123!"
+                    className="shape-input-studio w-full h-10 pl-10 pr-3 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
                   />
                 </div>
               </div>
 
-              <KineticButton
+              <button
                 type="submit"
                 disabled={loading}
-                label={loading ? "Memverifikasi sesi..." : "Masuk ke Ruang Kerja"}
-                tone="primary"
-                size="lg"
-                className="w-full"
-              />
+                className={buttonClasses({ variant: "primary", className: "w-full min-h-10" })}
+              >
+                {loading ? "Memverifikasi..." : "Masuk ke Ruang Kerja"}
+              </button>
             </form>
 
-            <p className="text-xs text-center text-[#55685E] pt-2">
-              Belum memiliki akun warga?{" "}
-              <Link href="/register" className="civic-studio-link font-bold text-[#1F6F54]">
-                Daftar Sekarang
-              </Link>
-            </p>
-          </section>
-        </RevealStage>
-
-        {/* Chamfered Dark Vault Switcher (Unboxed interactive ruled items inside) */}
-        <RevealStage variant="arch-unfold" delayMs={100} className="lg:col-span-6">
-          <aside className="shape-chamfer-lg bg-[#1C2B24] text-[#FAF8F3] p-7 sm:p-10 space-y-6 shadow-md">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/15 pb-5">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#CDE7D8]">
-                  Akses Evaluasi &amp; Demonstrasi
-                </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
-                  Akun Demo Multi-Role (1 Klik)
-                </h2>
+            <div className="pt-4 border-t border-[#E2E8F0] space-y-2.5">
+              <div className="text-xs font-semibold text-[#475467]">
+                Akun Simulasi Pilot (1-Klik)
               </div>
-              <span className="shape-dossier-tag bg-[#CDE7D8] pl-3 py-1 text-xs font-bold text-[#1C2B24] tabular-nums">
-                Pass: civora2027
-              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {DEMO_ACCOUNTS.map((acc) => {
+                  const active = email === acc.email;
+                  return (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => {
+                        setEmail(acc.email);
+                        setPassword("Password123!");
+                        submitLogin(acc.email, "Password123!");
+                      }}
+                      className={cn(
+                        "rounded-[10px] border p-2.5 text-left transition-colors",
+                        active
+                          ? "border-[#163A70] bg-[#EEF3FA]"
+                          : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#163A70] hover:bg-[#EEF3FA]"
+                      )}
+                    >
+                      <div className="text-xs font-bold text-[#0F172A]">{acc.roleTag}</div>
+                      <div className="text-[11px] text-[#667085]">{acc.label}</div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="divide-y divide-white/12">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  disabled={loading}
-                  onClick={() => submitLogin(acc.email, "civora2027")}
-                  className="group w-full text-left py-3.5 px-3 -mx-3 shape-stepped-tab border-transparent hover:bg-white/10 hover:pl-4 transition-all duration-300"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-white flex items-center gap-2.5">
-                      <span className="shape-dossier-tag bg-[#CDE7D8] text-[#1C2B24] pl-2.5 py-0.5 text-[10px] font-extrabold uppercase">
-                        {acc.roleTag}
-                      </span>
-                      {acc.label}
-                    </span>
-                    <span className="text-xs text-[#CDE7D8] inline-flex items-center gap-1">
-                      {acc.email}
-                      <ArrowRight
-                        className="w-3.5 h-3.5 opacity-60 transition-transform duration-300 group-hover:opacity-100 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#D8E6DD] mt-1.5 leading-relaxed">{acc.desc}</p>
-                </button>
-              ))}
+            <div className="text-center text-xs text-[#667085]">
+              Belum punya akun warga?{" "}
+              <Link href="/register" className="font-semibold text-[#163A70] hover:underline">
+                Daftar Akun Baru
+              </Link>
             </div>
-          </aside>
-        </RevealStage>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
