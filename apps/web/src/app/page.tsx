@@ -2,15 +2,47 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Megaphone, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, SlidersHorizontal } from "lucide-react";
 import { PublicNavbar } from "@/components/civora/PublicNavbar";
 import { Footer } from "@/components/civora/Footer";
 import { buttonClasses } from "@/components/ui/primitives";
 import { apiFetch, withBasePath } from "@/lib/api";
 import { AnalyticsOverview } from "@/lib/types";
 
+const CAPABILITY_INDEX = [
+  {
+    code: "01",
+    title: "Peta & Pelaporan Geospasial",
+    desc: "Tandai titik isu langsung pada peta Semarang lengkap dengan pemeriksaan duplikat 400 meter dan lini masa tindak lanjut.",
+    href: "/issues",
+    cta: "Buka Peta Laporan",
+  },
+  {
+    code: "02",
+    title: "Direktori Layanan Publik Terpadu",
+    desc: "Cek syarat berkas, lokasi loket Disdukcapil hingga Puskesmas, dan ajukan permohonan layanan warga tanpa antre panjang.",
+    href: "/services",
+    cta: "Buka Layanan",
+  },
+  {
+    code: "03",
+    title: "Musyawarah & Kuorum Aspirasi",
+    desc: "Ajukan gagasan penataan lingkungan beserta pin koordinat peta, galang suara warga, dan ikuti tanggapan dinas mitra.",
+    href: "/voice",
+    cta: "Buka CIVORA Voice",
+  },
+  {
+    code: "04",
+    title: "Action Network & Audit Before/After",
+    desc: "Hubungkan isu lapangan dengan aksi relawan komunitas dan dokumentasi perbandingan foto sebelum serta sesudah penanganan.",
+    href: "/community",
+    cta: "Lihat Action Network",
+  },
+];
+
 export default function HomePage() {
   const [stats, setStats] = useState<AnalyticsOverview | null>(null);
+  const [sliderPos, setSliderPos] = useState(50);
 
   useEffect(() => {
     apiFetch<AnalyticsOverview>("/api/v1/analytics/overview")
@@ -19,26 +51,29 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
+    <div className="min-h-screen flex flex-col bg-[#F6F8FB]">
       <PublicNavbar />
 
       <main id="main-content" className="flex-1">
-        {/* Hero */}
-        <section className="bg-white border-b border-[#E2E8F0] py-10 sm:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <h1 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-[#0F172A] leading-tight">
-                Layanan Publik, Peta Laporan Wilayah, dan Musyawarah Warga Semarang dalam Satu Portal
+        {/* Band 1: Asymmetric Editorial Civic Hero */}
+        <section className="bg-white border-b border-[#E8EDF3] py-10 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#163A70]">
+                Pemerintah Kota Semarang &middot; Portal Partisipasi &amp; Layanan
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.015em] text-[#0F172A] leading-[1.15]">
+                Layanan Publik, Peta Laporan, dan Musyawarah Warga dalam Satu Pintu
               </h1>
               <p className="text-sm sm:text-base text-[#475467] leading-relaxed max-w-xl">
                 CIVORA menghubungkan warga, komunitas lapangan, dan dinas teknis Kota Semarang untuk
-                pengajuan layanan digital, pelaporan geospasial terverifikasi, serta pemantauan
-                dampak secara terbuka.
+                pelaporan isu geospasial, pengurusan layanan harian, dan pemantauan bukti tuntas secara terbuka.
               </p>
-              <div className="pt-1 flex flex-wrap items-center gap-3">
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/login"
-                  className={buttonClasses({ variant: "primary", size: "md", className: "px-5" })}
+                  className={buttonClasses({ variant: "primary", size: "md", className: "px-6" })}
                 >
                   Masuk ke Portal
                 </Link>
@@ -49,151 +84,174 @@ export default function HomePage() {
                   Jelajahi Peta Semarang
                 </Link>
               </div>
-              <div className="pt-4 mt-2 border-t border-[#E2E8F0] grid grid-cols-3 gap-3">
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-[#163A70] tabular-nums">
+
+              <div className="pt-5 mt-2 border-t border-[#E8EDF3] grid grid-cols-3 divide-x divide-[#E8EDF3]">
+                <div className="pr-3">
+                  <div className="text-xl sm:text-2xl font-bold text-[#0F2442] tabular-nums">
                     {stats ? stats.kpis.total_reports : 8} Titik
                   </div>
-                  <div className="text-xs text-[#667085]">Laporan Terpetakan</div>
+                  <div className="text-xs text-[#64748B]">Laporan Terpetakan</div>
                 </div>
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-[#163A70] tabular-nums">
+                <div className="px-4">
+                  <div className="text-xl sm:text-2xl font-bold text-[#0F6D5C] tabular-nums">
                     {stats ? `${stats.kpis.resolution_rate_percent}%` : "25%"}
                   </div>
-                  <div className="text-xs text-[#667085]">Rasio Penyelesaian</div>
+                  <div className="text-xs text-[#64748B]">Rasio Penyelesaian</div>
                 </div>
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-[#163A70] tabular-nums">
+                <div className="pl-4">
+                  <div className="text-xl sm:text-2xl font-bold text-[#0F2442] tabular-nums">
                     {stats ? `${stats.kpis.total_volunteer_hours}j` : "138.5j"}
                   </div>
-                  <div className="text-xs text-[#667085]">Jam Aksi Relawan</div>
+                  <div className="text-xs text-[#64748B]">Jam Aksi Relawan</div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="shape-card overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
+            <div className="lg:col-span-6 space-y-2.5">
+              <div className="rounded-[14px] overflow-hidden border border-[#E8EDF3] bg-[#F8FAFC]">
                 <img
                   src={withBasePath("/images/prop-mobility.jpg")}
                   alt="Koridor trotoar dan jalur sepeda modern di Kota Semarang"
                   className="w-full aspect-[16/10] object-cover block"
                 />
-                <div className="px-4 py-3 bg-white border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475467]">
-                  <span>Koridor Simpang Lima - Pandanaran &middot; Pemantauan Real-Time</span>
-                  <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] font-semibold">
-                    Pilot 2027
-                  </span>
-                </div>
+              </div>
+              <div className="flex items-center justify-between text-xs text-[#64748B] px-0.5">
+                <span>Koridor Simpang Lima - Pandanaran, Kota Semarang</span>
+                <span className="font-medium text-[#0F6D5C]">Data Wilayah Tervalidasi</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Three Pillars */}
-        <section className="py-10 sm:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
-                  Tiga Pilar Utama Ruang Kerja Publik
-                </h2>
-                <p className="mt-1 text-sm text-[#475467]">
-                  Seluruh kanal terintegrasi dengan data lapangan, lokasi GPS akurat, dan riwayat status resmi.
-                </p>
+        {/* Band 2: Editorial Ruled Capabilities Index (No 3-Card AI Slop Grid) */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#163A70]">
+                Arsitektur Ruang Kerja
               </div>
-              <Link href="/dashboard" className={buttonClasses({ variant: "outline", size: "sm" })}>
-                Lihat Semua Modul
-              </Link>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] leading-snug">
+                Satu Alur Jelas dari Laporan Warga hingga Bukti Nyata
+              </h2>
+              <p className="text-sm text-[#475467] leading-relaxed">
+                Setiap warga, komunitas penggerak, maupun instansi dinas mendapatkan kewenangan yang
+                terpisah jelas agar penanganan masalah lapangan berjalan efektif.
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#163A70] hover:text-[#0F2442]"
+                >
+                  <span>Buka Ruang Kerja Portal</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <article className="shape-card bg-white border border-[#E2E8F0] p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition-shadow">
-                <div className="space-y-2.5">
-                  <div className="w-11 h-11 rounded-full bg-[#EEF3FA] text-[#163A70] grid place-items-center">
-                    <MapPin className="w-5 h-5" aria-hidden="true" />
+            <div className="lg:col-span-7 border-t border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+              {CAPABILITY_INDEX.map((item) => (
+                <Link
+                  key={item.code}
+                  href={item.href}
+                  className="group py-5 flex items-start justify-between gap-5 hover:bg-white/60 px-2 sm:px-3 transition-colors"
+                >
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <span className="text-sm font-bold text-[#163A70] tabular-nums pt-0.5 shrink-0">
+                      {item.code}
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-base sm:text-lg font-semibold text-[#0F172A] group-hover:text-[#163A70] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#475467] leading-relaxed max-w-xl">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="text-base font-bold text-[#0F172A]">Pelaporan Geospasial Akurat</h3>
-                  <p className="text-sm text-[#475467] leading-relaxed">
-                    Tandai titik isu langsung pada peta Semarang dengan pemeriksaan duplikat 400 meter,
-                    foto bukti lapangan, dan log status permanen.
-                  </p>
-                </div>
-                <Link href="/issues" className="text-xs font-bold text-[#163A70] hover:underline">
-                  Buka Peta Laporan
+                  <ArrowRight
+                    className="w-4 h-4 text-[#64748B] group-hover:text-[#163A70] group-hover:translate-x-1 transition-all shrink-0 mt-1.5"
+                    aria-hidden="true"
+                  />
                 </Link>
-              </article>
-
-              <article className="shape-card bg-white border border-[#E2E8F0] p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition-shadow">
-                <div className="space-y-2.5">
-                  <div className="w-11 h-11 rounded-full bg-[#EDF7F5] text-[#0F6D5C] grid place-items-center">
-                    <Megaphone className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#0F172A]">Musyawarah &amp; Kuorum Aspirasi</h3>
-                  <p className="text-sm text-[#475467] leading-relaxed">
-                    Ajukan gagasan penataan wilayah lengkap dengan pin koordinat, galang dukungan
-                    1-akun-1-suara, dan ikuti diskusi resmi bersama dinas mitra.
-                  </p>
-                </div>
-                <Link href="/voice" className="text-xs font-bold text-[#163A70] hover:underline">
-                  Buka CIVORA Voice
-                </Link>
-              </article>
-
-              <article className="shape-card bg-white border border-[#E2E8F0] p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition-shadow">
-                <div className="space-y-2.5">
-                  <div className="w-11 h-11 rounded-full bg-[#FEF7EC] text-[#9A5B13] grid place-items-center">
-                    <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#0F172A]">Layanan Digital &amp; Transparansi</h3>
-                  <p className="text-sm text-[#475467] leading-relaxed">
-                    Akses direktori layanan publik Disdukcapil, Puskesmas, PJU, serta pantau progres
-                    proyek dan bukti Before/After lapangan secara terbuka.
-                  </p>
-                </div>
-                <Link href="/services" className="text-xs font-bold text-[#163A70] hover:underline">
-                  Buka Portal Layanan
-                </Link>
-              </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Verified Field Evidence */}
-        <section className="bg-white border-t border-[#E2E8F0] py-10 sm:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
-                  Bukti Dampak Lapangan Terverifikasi
-                </h2>
-                <p className="mt-1 text-sm text-[#475467]">
-                  Taman RW 04 Tembalang (CVR-2027-0001): 420 kg sampah terangkut bersama 24 relawan Komunitas Hijau.
-                </p>
+        {/* Band 3: Interactive Before / After Proof Showcase */}
+        <section className="bg-white border-t border-[#E8EDF3] py-12 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#0F6D5C]">
+                Bukti Penanganan Terverifikasi
               </div>
-              <Link href="/transparency" className={buttonClasses({ variant: "outline", size: "sm" })}>
-                Uji Slider Before / After
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] leading-snug">
+                Taman RW 04 Tembalang: Sebelum &amp; Sesudah Aksi
+              </h2>
+              <p className="text-sm text-[#475467] leading-relaxed">
+                Geser pembanding foto di samping untuk melihat hasil kolaborasi 24 relawan dalam
+                mengangkut 420 kg sampah plastik dan menata ulang drainase tepi taman.
+              </p>
+              <div className="grid grid-cols-2 gap-4 py-3 border-y border-[#E8EDF3]">
+                <div>
+                  <div className="text-xl font-bold text-[#0F172A] tabular-nums">420 kg</div>
+                  <div className="text-xs text-[#64748B]">Sampah Terangkut</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-[#0F6D5C] tabular-nums">24 Relawan</div>
+                  <div className="text-xs text-[#64748B]">72 Jam Kontribusi</div>
+                </div>
+              </div>
+              <Link
+                href="/transparency"
+                className={buttonClasses({ variant: "outline", size: "sm" })}
+              >
+                Buka Observatorium Transparansi
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="shape-card relative overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
-                <img
-                  src={withBasePath("/images/impact-before.jpg")}
-                  alt="Kondisi Taman RW 04 sebelum pembersihan"
-                  className="w-full aspect-[16/10] object-cover block"
-                />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F2442]/88 text-white text-xs font-semibold">
-                  Sebelum Aksi
-                </span>
-              </div>
-              <div className="shape-card relative overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
+            <div className="lg:col-span-7">
+              <div className="relative w-full aspect-[16/10] rounded-[14px] overflow-hidden border border-[#E8EDF3] bg-[#F8FAFC] select-none">
                 <img
                   src={withBasePath("/images/impact-after.jpg")}
                   alt="Kondisi Taman RW 04 sesudah revitalisasi"
-                  className="w-full aspect-[16/10] object-cover block"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-                <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0F6D5C]/90 text-white text-xs font-semibold">
-                  Sesudah Aksi &middot; Terverifikasi
+                <div
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                >
+                  <img
+                    src={withBasePath("/images/impact-before.jpg")}
+                    alt="Kondisi Taman RW 04 sebelum pembersihan"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <label htmlFor="landing-compare" className="visually-hidden">
+                  Geser perbandingan sebelum dan sesudah aksi
+                </label>
+                <input
+                  id="landing-compare"
+                  type="range"
+                  min={5}
+                  max={95}
+                  value={sliderPos}
+                  onChange={(e) => setSliderPos(Number(e.target.value))}
+                  className="absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize"
+                />
+                <div
+                  className="absolute top-0 bottom-0 z-10 w-0.5 bg-white shadow pointer-events-none"
+                  style={{ left: `${sliderPos}%` }}
+                >
+                  <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0F2442] text-white border-2 border-white shadow-md flex items-center justify-center">
+                    <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                </div>
+                <span className="absolute bottom-3 left-3 z-10 rounded-[6px] bg-[#0F2442]/85 text-white px-2.5 py-1 text-[11px] font-semibold pointer-events-none">
+                  Sebelum Aksi
+                </span>
+                <span className="absolute bottom-3 right-3 z-10 rounded-[6px] bg-[#0F6D5C]/90 text-white px-2.5 py-1 text-[11px] font-semibold pointer-events-none">
+                  Sesudah Aksi
                 </span>
               </div>
             </div>

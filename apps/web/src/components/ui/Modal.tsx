@@ -55,19 +55,19 @@ export function Modal({
         }
         pressedOutsideRef.current = false;
       }}
-      className={`w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto bg-white text-[#1C2B24] shape-leaf border border-[#DCE4DB] shadow-lg p-0`}
+      className={`w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] overflow-y-auto bg-white text-[#0F172A] rounded-[14px] border border-[#E8EDF3] shadow-lg p-0`}
     >
-      <div className="sticky top-0 z-10 bg-white border-b border-[#DCE4DB] px-6 sm:px-7 py-5 flex items-start justify-between gap-4">
+      <div className="sticky top-0 z-10 bg-white border-b border-[#E8EDF3] px-6 sm:px-7 py-5 flex items-start justify-between gap-4">
         <div className="space-y-0.5 min-w-0">
-          <h2 id={headingId} className="text-lg sm:text-xl font-bold text-[#1C2B24] leading-snug">
+          <h2 id={headingId} className="text-lg sm:text-xl font-semibold text-[#0F172A] leading-snug">
             {title}
           </h2>
-          {subtitle && <p className="text-xs sm:text-sm text-[#55685E]">{subtitle}</p>}
+          {subtitle && <p className="text-xs sm:text-sm text-[#64748B]">{subtitle}</p>}
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-full border border-[#DCE4DB] bg-[#FAF8F3] text-[#43544B] hover:border-[#1F6F54] hover:text-[#1C2B24] transition-colors shrink-0"
+          className="inline-flex items-center justify-center min-w-9 min-h-9 rounded-full border border-[#E8EDF3] bg-[#F8FAFC] text-[#475467] hover:border-[#163A70] hover:text-[#0F172A] transition-colors shrink-0"
           aria-label="Tutup dialog"
         >
           <X className="w-4 h-4" aria-hidden="true" />

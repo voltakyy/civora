@@ -135,73 +135,67 @@ export function IssueDetailClient() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/issues"
-            className="civic-studio-link gap-2 text-sm font-semibold text-[#1C2B24] min-h-10"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#163A70] hover:text-[#0F2442]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Kembali ke Peta &amp; Daftar Laporan</span>
           </Link>
         </div>
 
-        <StudioSectionHead
-          label="Kota Semarang · Rekam Akuntabilitas Laporan"
-          meta={data?.report.tracking_code || "CVR-2027"}
-        />
-
         {loading ? (
-          <div className="py-12 text-center text-sm text-[#55685E]">
+          <div className="py-12 text-center text-sm text-[#64748B]">
             Memuat detail akuntabilitas laporan...
           </div>
         ) : !data ? (
-          <div className="py-12 text-center text-sm text-[#55685E]">
+          <div className="py-12 text-center text-sm text-[#64748B]">
             Laporan tidak ditemukan.
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 items-start">
-            <div className="lg:col-span-8 space-y-9">
-              <article className="space-y-6 pb-8 border-b border-[#DCE4DB]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-8">
+              <article className="space-y-5 pb-7 border-b border-[#E8EDF3]">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xs font-semibold text-[#64748B] tabular-nums">
                       {data.report.tracking_code}
                     </span>
+                    <span className="text-[#CBD5E1]" aria-hidden="true">&middot;</span>
                     <StatusBadge status={data.report.status} />
                     <ActionabilityBadge actionability={data.report.actionability} />
                     <SimulationBadge isSimulated={data.report.is_simulated} />
                   </div>
-                  <UrgencyBadge urgency={data.report.urgency} />
+                  <UrgencyBadge
+                    urgency={data.report.urgency}
+                    resolved={data.report.status === "resolved" || data.report.status === "rejected"}
+                  />
                 </div>
 
-                <MaskedHeadline
-                  immediate
-                  text={data.report.title}
-                  as="h1"
-                  className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
-                />
+                <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.015em] text-[#0F172A] leading-[1.14]">
+                  {data.report.title}
+                </h1>
 
-                <div className="flex flex-wrap items-center gap-5 text-xs text-[#55685E] py-3 border-y border-[#DCE4DB]/75">
+                <div className="flex flex-wrap items-center gap-5 text-xs text-[#64748B] py-3 border-y border-[#E8EDF3]">
                   <span className="inline-flex items-center gap-1.5">
-                    <UserIcon className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
-                    Pelapor: <strong className="text-[#1C2B24]">{data.reporter_name}</strong>
+                    <UserIcon className="w-3.5 h-3.5 text-[#163A70]" aria-hidden="true" />
+                    Pelapor: <strong className="text-[#0F172A]">{data.reporter_name}</strong>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-[#163A70]" aria-hidden="true" />
                     {data.report.address_text} ({data.report.region?.name})
                   </span>
                   <span className="tabular-nums">{formatDateTime(data.report.created_at)}</span>
                 </div>
 
-                <p className="text-base sm:text-lg text-[#1C2B24] leading-relaxed whitespace-pre-line">
+                <p className="text-sm sm:text-base text-[#334155] leading-relaxed whitespace-pre-line">
                   {data.report.description}
                 </p>
 
                 {data.media && data.media.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-                    {data.media.map((m, idx) => (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    {data.media.map((m) => (
                       <figure
                         key={m.id}
-                        className={`overflow-hidden border border-[#DCE4DB] bg-white ${
-                          idx % 2 === 0 ? "shape-arch-soft" : "shape-leaf"
-                        }`}
+                        className="overflow-hidden rounded-[12px] border border-[#E8EDF3] bg-white"
                       >
                         <button
                           type="button"
@@ -214,12 +208,12 @@ export function IssueDetailClient() {
                             alt={m.caption || "Dokumentasi laporan"}
                             width={600}
                             height={240}
-                            className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="w-full h-52 object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         </button>
-                        <figcaption className="px-5 py-3 text-xs text-[#55685E] flex items-center justify-between gap-2">
+                        <figcaption className="px-4 py-2.5 text-xs text-[#64748B] flex items-center justify-between gap-2">
                           <span>{m.caption || "Foto dokumentasi"}</span>
-                          <span className="uppercase font-bold text-[10px] text-[#1F6F54]">
+                          <span className="uppercase font-semibold text-[10px] text-[#163A70]">
                             {m.stage}
                           </span>
                         </figcaption>
@@ -233,7 +227,6 @@ export function IssueDetailClient() {
                     <Button
                       variant={data.user_supported ? "secondary" : "outline"}
                       onClick={handleSupport}
-                      className="transition-transform active:scale-95"
                     >
                       <ThumbsUp className="w-4 h-4" aria-hidden="true" />
                       {data.user_supported ? "Didukung" : "Konfirmasi & Dukung"} (
@@ -262,28 +255,26 @@ export function IssueDetailClient() {
               </article>
 
               {data.linked_activities && data.linked_activities.length > 0 && (
-                <RevealStage variant="curtain" className="space-y-4">
-                  <h2 className="text-xl font-extrabold text-[#1C2B24] flex items-center gap-2">
-                    <HandHeart className="w-5 h-5 text-[#1F6F54]" aria-hidden="true" />
+                <div className="space-y-4">
+                  <h2 className="text-xl font-semibold text-[#0F172A] flex items-center gap-2">
+                    <HandHeart className="w-5 h-5 text-[#163A70]" aria-hidden="true" />
                     Aksi Kolaboratif Terkait (Action Network)
                   </h2>
                   {data.linked_activities.map((act) =>
                     act.impact_report ? (
-                      <div key={act.id} className="shape-arch-soft bg-white p-5 border border-[#DCE4DB]">
-                        <BeforeAfterCard impact={act.impact_report} activity={act} />
-                      </div>
+                      <BeforeAfterCard key={act.id} impact={act.impact_report} activity={act} />
                     ) : (
                       <div
                         key={act.id}
-                        className="shape-ticket p-6 flex flex-wrap items-center justify-between gap-4"
+                        className="rounded-[12px] bg-white border border-[#E8EDF3] p-5 flex flex-wrap items-center justify-between gap-4"
                       >
                         <div className="space-y-1">
-                          <div className="text-xs font-bold text-[#1F6F54]">
+                          <div className="text-xs font-semibold text-[#163A70]">
                             {act.organization?.name}
                           </div>
-                          <h3 className="text-base font-bold text-[#1C2B24]">{act.title}</h3>
-                          <p className="text-xs text-[#55685E] tabular-nums">
-                            {act.registered_count}/{act.volunteer_quota} relawan terdaftar ·{" "}
+                          <h3 className="text-base font-semibold text-[#0F172A]">{act.title}</h3>
+                          <p className="text-xs text-[#64748B] tabular-nums">
+                            {act.registered_count}/{act.volunteer_quota} relawan terdaftar &middot;{" "}
                             {act.location_name}
                           </p>
                         </div>
@@ -291,52 +282,52 @@ export function IssueDetailClient() {
                       </div>
                     )
                   )}
-                </RevealStage>
+                </div>
               )}
 
-              <RevealStage variant="slide-up" className="space-y-4">
-                <h2 className="text-xl font-extrabold text-[#1C2B24]">
+              <div className="space-y-4">
+                <h2 className="text-xl font-semibold text-[#0F172A]">
                   Riwayat Status &amp; Audit Trail
                 </h2>
                 <ReportTimeline logs={data.status_logs} />
-              </RevealStage>
+              </div>
 
-              <section className="pt-4 border-t border-[#DCE4DB] space-y-5">
+              <section className="pt-4 border-t border-[#E8EDF3] space-y-5">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-[#1F6F54]" aria-hidden="true" />
-                  <h2 className="text-lg font-extrabold text-[#1C2B24]">
+                  <MessageSquare className="w-5 h-5 text-[#163A70]" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold text-[#0F172A]">
                     Informasi Tambahan &amp; Diskusi ({data.comments.length})
                   </h2>
                 </div>
 
-                <div className="divide-y divide-[#DCE4DB] border-t border-[#DCE4DB]">
+                <div className="divide-y divide-[#F1F5F9] rounded-[12px] bg-white border border-[#E8EDF3]">
                   {data.comments.length === 0 ? (
-                    <p className="py-5 text-sm text-[#55685E]">
+                    <p className="p-5 text-sm text-[#64748B]">
                       Belum ada informasi tambahan dari warga maupun mitra.
                     </p>
                   ) : (
                     data.comments.map((cm) => (
                       <div
                         key={cm.id}
-                        className={`py-4 px-3 space-y-1.5 ${
-                          cm.is_official ? "bg-[#E9F5EE]/65" : ""
+                        className={`p-4 space-y-1.5 ${
+                          cm.is_official ? "bg-[#F8FAFC]" : ""
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex items-center gap-2 font-bold text-[#1C2B24]">
+                          <div className="flex items-center gap-2 font-semibold text-[#0F172A]">
                             <span>{cm.user?.full_name || "Warga"}</span>
                             {cm.is_official && (
-                              <span className="shape-badge-leaf inline-flex items-center gap-1 bg-[#1C2B24] text-white px-2.5 py-0.5 text-[10px]">
-                                <ShieldCheck className="w-3 h-3 text-[#CDE7D8]" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-1 rounded-[6px] bg-[#EEF3FA] text-[#163A70] px-2 py-0.5 text-[11px] font-semibold">
+                                <ShieldCheck className="w-3 h-3" aria-hidden="true" />
                                 {cm.organization?.name || "Resmi"}
                               </span>
                             )}
                           </div>
-                          <span className="text-[#55685E] tabular-nums">
+                          <span className="text-[#64748B] tabular-nums">
                             {formatDateTime(cm.created_at)}
                           </span>
                         </div>
-                        <p className="text-sm text-[#1C2B24] leading-relaxed">{cm.body}</p>
+                        <p className="text-sm text-[#334155] leading-relaxed">{cm.body}</p>
                       </div>
                     ))
                   )}
@@ -353,7 +344,7 @@ export function IssueDetailClient() {
                       value={commentBody}
                       onChange={(e) => setCommentBody(e.target.value)}
                       placeholder="Tambahkan informasi kondisi lapangan atau tanggapan..."
-                      className="w-full shape-leaf border border-[#6D8276]/45 bg-white p-4 text-sm text-[#1C2B24]"
+                      className="w-full rounded-[10px] border border-[#CBD5E1] bg-white p-3.5 text-sm text-[#0F172A]"
                     />
                     <Button type="submit" disabled={submitting || !commentBody.trim()}>
                       <Send className="w-4 h-4" aria-hidden="true" />
@@ -361,9 +352,9 @@ export function IssueDetailClient() {
                     </Button>
                   </form>
                 ) : (
-                  <div className="shape-leaf bg-[#E9F5EE] p-4 text-xs text-[#1C2B24] flex items-center justify-between gap-3">
+                  <div className="rounded-[10px] bg-white border border-[#E8EDF3] p-4 text-xs text-[#475467] flex items-center justify-between gap-3">
                     <span>Masuk untuk menambahkan informasi atau komentar lapangan.</span>
-                    <Link href="/login" className="civic-studio-link font-bold text-[#1F6F54]">
+                    <Link href="/login" className="font-semibold text-[#163A70] hover:underline">
                       Masuk
                     </Link>
                   </div>
@@ -372,14 +363,14 @@ export function IssueDetailClient() {
             </div>
 
             <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-              <div className="shape-leaf-flip bg-[#1C2B24] text-white p-6 space-y-4 shadow-md">
+              <div className="rounded-[14px] bg-white border border-[#E8EDF3] p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-bold text-white">Titik Koordinat Laporan</h2>
-                  <span className="shape-dossier-tag bg-[#1F6F54] text-white pl-2.5 py-0.5 text-[11px] font-bold">
+                  <h2 className="text-sm font-semibold text-[#0F172A]">Titik Koordinat Laporan</h2>
+                  <span className="text-xs font-medium text-[#0F6D5C]">
                     GPS Terpetakan
                   </span>
                 </div>
-                <div className="shape-chamfer overflow-hidden bg-white">
+                <div className="rounded-[10px] overflow-hidden border border-[#E8EDF3]">
                   <CivicMap
                     center={[data.report.latitude, data.report.longitude]}
                     zoom={15}
@@ -396,24 +387,24 @@ export function IssueDetailClient() {
                     ]}
                   />
                 </div>
-                <div className="text-xs text-[#CDE7D8] tabular-nums">
+                <div className="text-xs text-[#64748B] tabular-nums">
                   Lat: {data.report.latitude.toFixed(5)}, Lng: {data.report.longitude.toFixed(5)}
                 </div>
 
-                <div className="pt-4 border-t border-white/15 space-y-3 text-xs text-[#D8E6DD]">
+                <div className="pt-4 border-t border-[#F1F5F9] space-y-3 text-xs text-[#475467]">
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-[#CDE7D8]/80">
+                    <span className="block text-[11px] uppercase tracking-wider text-[#64748B]">
                       Kategori
                     </span>
-                    <strong className="text-sm text-white">
+                    <strong className="text-sm text-[#0F172A]">
                       {data.report.category?.name || "Lingkungan & Fasilitas"}
                     </strong>
                   </div>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-[#CDE7D8]/80">
+                    <span className="block text-[11px] uppercase tracking-wider text-[#64748B]">
                       Instansi Terkait
                     </span>
-                    <strong className="text-sm text-white">
+                    <strong className="text-sm text-[#0F172A]">
                       {data.report.assigned_org
                         ? data.report.assigned_org.name
                         : "Ditangani jalur komunitas / menunggu penerusan"}
@@ -422,8 +413,8 @@ export function IssueDetailClient() {
                 </div>
 
                 {data.report.status === "resolved" && (
-                  <div className="rounded-2xl bg-[#1F6F54] p-3.5 flex items-start gap-2 text-xs text-white">
-                    <CheckCircle2 className="w-4 h-4 text-[#F28C38] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="rounded-[10px] bg-[#EDF7F5] border border-[#B7E4DC] p-3 flex items-start gap-2 text-xs text-[#0F6D5C]">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       Laporan berstatus Selesai pada {formatDateTime(data.report.resolved_at)}.
                     </span>

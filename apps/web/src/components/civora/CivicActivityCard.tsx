@@ -41,62 +41,54 @@ export function CivicActivityCard({
   const isCompleted = activity.status === "completed";
 
   return (
-    <article className="shape-card bg-white border border-[#E2E8F0] overflow-hidden flex items-stretch shadow-xs hover:border-[#CBD5E1] transition-colors">
-      {/* Left Rail: Calendar Date & Time Block */}
-      <div className="w-[74px] sm:w-[82px] shrink-0 border-r border-[#E2E8F0] bg-[#EEF3FA] text-[#163A70] flex flex-col items-center justify-center p-2.5 text-center">
-        <span className="text-[10px] font-bold uppercase tracking-wider">{cal.month}</span>
-        <span className="text-xl font-extrabold leading-none tabular-nums my-1 text-[#0F2442]">
+    <article className="rounded-[12px] bg-white border border-[#E8EDF3] hover:border-[#CBD5E1] transition-colors flex items-stretch overflow-hidden">
+      {/* Subtle Calendar Date Column */}
+      <div className="w-[68px] sm:w-[74px] shrink-0 border-r border-[#F1F5F9] flex flex-col items-center justify-center p-2.5 text-center">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#163A70]">{cal.month}</span>
+        <span className="text-xl font-bold leading-none tabular-nums my-1 text-[#0F2442]">
           {cal.day}
         </span>
-        <span className="text-[11px] font-semibold tabular-nums">{cal.time}</span>
+        <span className="text-[11px] font-medium text-[#64748B] tabular-nums">{cal.time}</span>
       </div>
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 p-4 flex flex-col justify-between gap-3">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold text-[#163A70]">{activity.organization?.name}</span>
-              <span
-                className={cn(
-                  "px-2.5 py-0.5 rounded-full border text-xs font-semibold",
-                  isCompleted
-                    ? "bg-[#EDF7F5] border-[#B7E4DC] text-[#0F6D5C]"
-                    : "bg-[#EEF3FA] border-[#BFDBFE] text-[#163A70]"
-                )}
-              >
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-[#163A70]">{activity.organization?.name}</span>
+              <span aria-hidden="true" className="text-[#CBD5E1]">&middot;</span>
+              <span className={cn("font-medium", isCompleted ? "text-[#0F6D5C]" : "text-[#475467]")}>
                 {isCompleted ? "Selesai" : "Kuota Tersedia"}
               </span>
               <SimulationBadge isSimulated={activity.is_simulated} />
             </div>
-            <span className="text-xs font-bold text-[#0F172A] tabular-nums">
-              {activity.registered_count} / {activity.volunteer_quota} relawan
+            <span className="font-semibold text-[#0F172A] tabular-nums">
+              {activity.registered_count}/{activity.volunteer_quota}
             </span>
           </div>
 
-          <h3 className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
+          <h3 className="text-[15px] sm:text-base font-semibold text-[#0F172A] leading-snug">
             {activity.title}
           </h3>
           <p className="text-xs text-[#475467] line-clamp-2">{activity.description}</p>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#667085]">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#64748B]">
             <span className="inline-flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#163A70] shrink-0" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate max-w-[230px]">{activity.location_name}</span>
             </span>
             {activity.linked_report && (
               <Link
                 href={`/issues/${activity.linked_report.id}`}
-                className="inline-flex items-center gap-1 font-semibold text-[#163A70] hover:underline tabular-nums"
+                className="font-medium text-[#163A70] hover:underline tabular-nums"
               >
-                {activity.linked_report.tracking_code}
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                &middot; {activity.linked_report.tracking_code}
               </Link>
             )}
           </div>
 
-          {/* Volunteer Capacity Bar */}
-          <div className="w-full h-1.5 rounded-full bg-[#EEF3FA] overflow-hidden">
+          <div className="w-full h-1 rounded-full bg-[#EFF3F8] overflow-hidden pt-0">
             <div
               className="h-full bg-[#163A70] rounded-full transition-all"
               style={{ width: `${ratio}%` }}
@@ -104,9 +96,9 @@ export function CivicActivityCard({
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="pt-2.5 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-[#667085] tabular-nums">
+        {/* Feather Footer */}
+        <div className="pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-[#64748B] tabular-nums">
             Terisi {ratio}% kapasitas
           </span>
 
@@ -117,7 +109,7 @@ export function CivicActivityCard({
                 type="button"
                 onClick={() => onJoinToggle(activity.id, isReg)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-colors",
+                  "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors",
                   isReg
                     ? "bg-white border border-[#CBD5E1] text-[#0F172A] hover:border-[#163A70]"
                     : "bg-[#0F2442] text-white hover:bg-[#163A70]"
@@ -126,7 +118,7 @@ export function CivicActivityCard({
                 {isReg ? (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#0F6D5C]" aria-hidden="true" />
-                    <span>Terdaftar (Batalkan)</span>
+                    <span>Terdaftar</span>
                   </>
                 ) : (
                   <>
@@ -138,7 +130,7 @@ export function CivicActivityCard({
               </button>
             )}
             {!extraActions && !canJoin && (
-              <span className="px-3 py-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium text-[#667085]">
+              <span className="text-xs font-medium text-[#64748B]">
                 Pemantauan Kuota{roleLabel ? ` · ${roleLabel}` : ""}
               </span>
             )}

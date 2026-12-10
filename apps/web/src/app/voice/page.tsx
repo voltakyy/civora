@@ -124,46 +124,40 @@ export default function VoicePage() {
       subtitle="Dukung gagasan prioritas warga dan pantau tanggapan mitra secara terbuka."
     >
       <div className="space-y-6">
-        <StudioSectionHead
-          label="Kota Semarang · Musyawarah Digital"
-          meta={`${proposals.length} Usulan Warga`}
-        />
-
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-xl">
-            <MaskedHeadline
-              immediate
-              text="Aspirasi & Usulan Pembangunan Warga"
-              as="h1"
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#1C2B24] leading-[1.08]"
-            />
-            <p className="text-xs sm:text-sm text-[#43544B]">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] leading-tight">
+              Aspirasi &amp; Usulan Pembangunan Warga
+            </h1>
+            <p className="text-xs sm:text-sm text-[#475467]">
               Dukung gagasan prioritas warga dan pantau tanggapan mitra secara terbuka.
             </p>
-            <p className="text-xs text-[#55685E]">
+            <p className="text-xs text-[#64748B]">
               Catatan: Dukungan warga menjadi masukan musyawarah terbuka, bukan keputusan alokasi anggaran otomatis.
             </p>
           </div>
-          <KineticLink href="/dashboard/voice" label="Ajukan Usulan" tone="primary" size="lg" />
+          <Link href="/dashboard/voice" className="inline-flex items-center justify-center rounded-full bg-[#163A70] text-white px-5 h-10 text-xs font-semibold hover:bg-[#0F2B54] transition-colors shrink-0">
+            Ajukan Usulan
+          </Link>
         </div>
 
-        <div className="py-3.5 border-y border-[#DCE4DB] grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="py-3 border-y border-[#E8EDF3] grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative sm:col-span-2">
-            <Search className="w-4 h-4 text-[#55685E] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#64748B] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="search"
               aria-label="Cari usulan warga"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari gagasan atau usulan warga..."
-              className="shape-input-studio w-full h-11 pl-10 pr-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+              className="w-full h-10 pl-10 pr-4 rounded-full border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
             />
           </div>
           <select
             aria-label="Filter kategori usulan"
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="shape-input-studio h-11 px-4 border border-[#6D8276]/45 bg-white text-sm text-[#1C2B24]"
+            className="h-10 px-3.5 rounded-[8px] border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
           >
             <option value="">Semua Kategori Usulan</option>
             {categories.map((c) => (
@@ -179,83 +173,78 @@ export default function VoicePage() {
             icon={<Megaphone className="w-5 h-5" aria-hidden="true" />}
             title="Belum ada usulan yang cocok"
             description="Ubah pencarian atau kirim gagasan perbaikan lingkungan."
-            action={<KineticLink href="/dashboard/voice" label="Tulis Usulan" tone="primary" />}
           />
         ) : (
-          <div className="space-y-8">
-            {/* #01 Spotlight Proposal inside Soft Sage Arch-Top Showcase */}
+          <div className="space-y-6">
             {featured && (
-              <RevealStage variant="arch-unfold">
-                <article className="shape-arch-soft bg-[#E9F5EE] border border-[#1F6F54]/20 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  <div className="lg:col-span-8 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="shape-dossier-tag bg-[#1F6F54] text-white pl-3 py-0.5 text-xs font-extrabold">
-                        #01 Prioritas Dukungan
-                      </span>
-                      <span className="shape-badge-leaf bg-white border border-[#DCE4DB] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
-                        {featured.category?.name || "Usulan Warga"}
-                      </span>
-                      <SimulationBadge isSimulated={featured.is_simulated} />
-                    </div>
-                    <button type="button" onClick={() => openDetail(featured.id)} className="text-left group block">
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors">
-                        {featured.title}
-                      </h2>
-                    </button>
-                    <p className="text-xs sm:text-sm text-[#43544B] line-clamp-2 leading-relaxed">
-                      {featured.proposed_solution}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
-                        {featured.address_text || featured.region?.name}
-                      </span>
-                      <span>{featured.author?.full_name || "Warga"}</span>
-                      <span className="tabular-nums">{formatDate(featured.created_at)}</span>
-                    </div>
+              <article className="rounded-[12px] bg-white border border-[#E8EDF3] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-8 space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-semibold text-[#163A70]">#01 Prioritas Dukungan</span>
+                    <span className="text-[#CBD5E1]">&middot;</span>
+                    <span className="font-medium text-[#475467]">
+                      {featured.category?.name || "Usulan Warga"}
+                    </span>
+                    <SimulationBadge isSimulated={featured.is_simulated} />
                   </div>
+                  <button type="button" onClick={() => openDetail(featured.id)} className="text-left group block">
+                    <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A] group-hover:text-[#163A70] transition-colors">
+                      {featured.title}
+                    </h2>
+                  </button>
+                  <p className="text-xs sm:text-sm text-[#475467] line-clamp-2 leading-relaxed">
+                    {featured.proposed_solution}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#64748B]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#163A70]" aria-hidden="true" />
+                      {featured.address_text || featured.region?.name}
+                    </span>
+                    <span>{featured.author?.full_name || "Warga"}</span>
+                    <span className="tabular-nums">{formatDate(featured.created_at)}</span>
+                  </div>
+                </div>
 
-                  <div className="lg:col-span-4 shape-leaf bg-[#1C2B24] text-white p-5 space-y-3">
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#CDE7D8]">
-                        Suara Warga
-                      </span>
-                      <span className="text-xs font-semibold text-[#CDE7D8]">
-                        {PROPOSAL_STATUS_LABELS[featured.status] || featured.status}
-                      </span>
-                    </div>
-                    <div className="text-3xl font-extrabold text-white tabular-nums">
-                      <CountUpValue value={featured.support_count} />
-                      <span className="text-sm font-medium text-[#CDE7D8] ml-2">dukungan</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      {can("voteProposal") || !user ? (
-                        <Button
-                          size="sm"
-                          variant={featured.user_voted ? "outline" : "primary"}
-                          onClick={() => handleVote(featured.id)}
-                          className="flex-1"
-                        >
-                          <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          {featured.user_voted ? "Didukung" : "Dukung"}
-                        </Button>
-                      ) : (
-                        <span className="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">
-                          Mode Peninjauan
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => openDetail(featured.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CDE7D8] hover:text-white transition-colors px-2 py-2"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span className="tabular-nums">{featured.comment_count ?? 0} diskusi</span>
-                      </button>
-                    </div>
+                <div className="lg:col-span-4 rounded-[12px] bg-[#0F2442] text-white p-5 space-y-3">
+                  <div className="flex items-baseline justify-between text-xs">
+                    <span className="font-semibold uppercase tracking-wider text-[#93C5FD]">
+                      Suara Warga
+                    </span>
+                    <span className="text-[#CBD5E1]">
+                      {PROPOSAL_STATUS_LABELS[featured.status] || featured.status}
+                    </span>
                   </div>
-                </article>
-              </RevealStage>
+                  <div className="text-3xl font-bold text-white tabular-nums">
+                    <CountUpValue value={featured.support_count} />
+                    <span className="text-sm font-medium text-[#CBD5E1] ml-2">dukungan</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {can("voteProposal") || !user ? (
+                      <Button
+                        size="sm"
+                        variant={featured.user_voted ? "outline" : "primary"}
+                        onClick={() => handleVote(featured.id)}
+                        className="flex-1 bg-white text-[#0F2442] hover:bg-[#EEF3FA]"
+                      >
+                        <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        {featured.user_voted ? "Didukung" : "Dukung"}
+                      </Button>
+                    ) : (
+                      <span className="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold">
+                        Mode Peninjauan
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => openDetail(featured.id)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CBD5E1] hover:text-white transition-colors px-2 py-2"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="tabular-nums">{featured.comment_count ?? 0} diskusi</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
             )}
 
             {/* #02+ Structured Quorum Proposal Grid */}

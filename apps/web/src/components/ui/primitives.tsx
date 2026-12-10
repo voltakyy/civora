@@ -190,46 +190,46 @@ export function StudioSectionHead({
 export function StatusBadge({ status }: { status: ReportStatus }) {
   const styles: Record<ReportStatus, { bg: string; text: string; icon: React.ReactNode }> = {
     submitted: {
-      bg: "bg-[#F8FAFC] border-[#CBD5E1]",
+      bg: "bg-[#F8FAFC] border-[#E2E8F0]",
       text: "text-[#475467]",
-      icon: <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      icon: <Send className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     under_review: {
-      bg: "bg-[#FFF7ED] border-[#FED7AA]",
-      text: "text-[#C2410C]",
-      icon: <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      bg: "bg-[#FFF7ED] border-[#FED7AA]/70",
+      text: "text-[#B45309]",
+      icon: <Eye className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     verified: {
-      bg: "bg-[#EEF3FA] border-[#BFDBFE]",
+      bg: "bg-[#EEF3FA] border-[#BFDBFE]/70",
       text: "text-[#163A70]",
-      icon: <FileCheck2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      icon: <FileCheck2 className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     forwarded_to_authority: {
-      bg: "bg-[#EFF6FF] border-[#93C5FD]",
+      bg: "bg-[#EFF6FF] border-[#BFDBFE]/70",
       text: "text-[#1D4ED8]",
-      icon: <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      icon: <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     in_progress: {
-      bg: "bg-[#FEF7EC] border-[#FDE68A]",
-      text: "text-[#9A5B13]",
-      icon: <Wrench className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      bg: "bg-[#FEF7EC] border-[#FDE68A]/70",
+      text: "text-[#B45309]",
+      icon: <Wrench className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     resolved: {
-      bg: "bg-[#EDF7F5] border-[#B7E4DC]",
+      bg: "bg-[#EDF7F5] border-[#B7E4DC]/70",
       text: "text-[#0F6D5C]",
-      icon: <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      icon: <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
     rejected: {
-      bg: "bg-[#FEF2F2] border-[#FECACA]",
+      bg: "bg-[#FEF2F2] border-[#FECACA]/70",
       text: "text-[#B42318]",
-      icon: <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+      icon: <XCircle className="w-3 h-3 shrink-0" aria-hidden="true" />,
     },
   };
   const cfg = styles[status] || styles.submitted;
   return (
     <span
       className={cn(
-        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        "rounded-[6px] inline-flex items-center gap-1.5 border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap",
         cfg.bg,
         cfg.text
       )}
@@ -247,15 +247,15 @@ export function ActionabilityBadge({ actionability }: { actionability: Actionabi
     { cls: string; icon: React.ReactNode }
   > = {
     community_solvable: {
-      cls: "bg-[#EDF7F5] text-[#0F6D5C] border-[#B7E4DC]",
+      cls: "text-[#0F6D5C]",
       icon: <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     hybrid: {
-      cls: "bg-[#EEF3FA] text-[#163A70] border-[#BFDBFE]",
+      cls: "text-[#163A70]",
       icon: <GitMerge className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     authority_only: {
-      cls: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
+      cls: "text-[#475467]",
       icon: <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
   };
@@ -263,7 +263,7 @@ export function ActionabilityBadge({ actionability }: { actionability: Actionabi
   return (
     <span
       className={cn(
-        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        "inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap",
         cfg.cls
       )}
     >

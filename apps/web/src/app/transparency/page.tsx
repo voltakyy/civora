@@ -122,65 +122,65 @@ export default function TransparencyPage() {
 
         {/* Single Chamfered Dark Cockpit Stage with 4 open rule-divided animated metrics */}
         <RevealStage variant="arch-unfold">
-          <section className="shape-chamfer-lg bg-[#1C2B24] text-white p-6 sm:p-8">
+          <section className="rounded-[14px] bg-[#0F2442] text-white p-6 sm:p-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x lg:divide-white/15 tabular-nums">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <ShieldCheck className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
-                  <span>Verified Reports</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
+                  <ShieldCheck className="w-4 h-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span>Laporan Terverifikasi</span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white">
+                <div className="text-3xl sm:text-4xl font-bold text-white">
                   {kpis ? <CountUpValue value={kpis.verified_reports} /> : "..."}
                 </div>
-                <p className="text-xs text-[#D8E6DD]">
+                <p className="text-xs text-[#CBD5E1]">
                   Dari {kpis?.total_reports ?? "..."} laporan
                 </p>
               </div>
 
               <div className="space-y-1.5 lg:pl-7">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <CheckCircle2 className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
-                  <span>Resolution Rate</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
+                  <CheckCircle2 className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
+                  <span>Rasio Penyelesaian</span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white">
+                <div className="text-3xl sm:text-4xl font-bold text-white">
                   {kpis ? (
                     <CountUpValue value={kpis.resolution_rate_percent} decimals={1} suffix="%" />
                   ) : (
                     "..."
                   )}
                 </div>
-                <p className="text-xs text-[#D8E6DD]">
-                  Resolved / Verified ({kpis?.resolved_reports ?? "..."})
+                <p className="text-xs text-[#CBD5E1]">
+                  Tuntas / Terverifikasi ({kpis?.resolved_reports ?? "..."})
                 </p>
               </div>
 
               <div className="space-y-1.5 lg:pl-7">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <Clock className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
-                  <span>Median Resolution Time</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
+                  <Clock className="w-4 h-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span>Median Penyelesaian</span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-white">
+                <div className="text-3xl sm:text-4xl font-bold text-white">
                   {kpis ? <CountUpValue value={kpis.median_resolution_hours} suffix=" jam" /> : "..."}
                 </div>
-                <p className="text-xs text-[#D8E6DD]">
+                <p className="text-xs text-[#CBD5E1]">
                   Verifikasi hingga selesai
                 </p>
               </div>
 
               <div className="space-y-1.5 lg:pl-7">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#CDE7D8]">
-                  <Users className="w-4 h-4 text-[#CDE7D8]" aria-hidden="true" />
-                  <span>Volunteer Impact</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#5EEAD4]">
+                  <Users className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
+                  <span>Dampak Relawan</span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#CDE7D8]">
+                <div className="text-3xl sm:text-4xl font-bold text-[#5EEAD4]">
                   {kpis ? (
                     <CountUpValue value={kpis.total_volunteer_hours} decimals={1} suffix=" jam" />
                   ) : (
                     "..."
                   )}
                 </div>
-                <p className="text-xs text-[#D8E6DD]">
-                  {kpis?.volunteer_attendances ?? "..."} hadir · {kpis?.completed_activities ?? "..."} aksi
+                <p className="text-xs text-[#CBD5E1]">
+                  {kpis?.volunteer_attendances ?? "..."} hadir &middot; {kpis?.completed_activities ?? "..."} aksi
                 </p>
               </div>
             </div>
@@ -190,24 +190,24 @@ export default function TransparencyPage() {
         {analytics && (
           <RevealStage variant="slide-up" className="space-y-5">
             <div className="flex items-center gap-2.5">
-              <BarChart3 className="w-5 h-5 text-[#1F6F54]" aria-hidden="true" />
-              <h2 className="text-2xl font-extrabold text-[#1C2B24]">Analitik Kebutuhan Wilayah</h2>
+              <BarChart3 className="w-5 h-5 text-[#163A70]" aria-hidden="true" />
+              <h2 className="text-2xl font-semibold text-[#0F172A]">Analitik Kebutuhan Wilayah</h2>
             </div>
             <AnalyticsCharts data={analytics} />
           </RevealStage>
         )}
 
-        {/* Leaf-framed map without outer stacked card wrapper */}
+        {/* Map Section */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-[#1C2B24]">
+            <h2 className="text-2xl font-semibold text-[#0F172A]">
               Peta Geospasial Permasalahan
             </h2>
-            <span className="text-xs font-bold text-[#1F6F54] tabular-nums">
+            <span className="text-xs font-semibold text-[#163A70] tabular-nums">
               {markers.length} titik aktif
             </span>
           </div>
-          <div className="shape-chamfer overflow-hidden bg-white">
+          <div className="rounded-[12px] overflow-hidden border border-[#E8EDF3] bg-white">
             <CivicMap markers={markers} heightClass="h-[360px]" />
           </div>
         </section>
@@ -215,14 +215,14 @@ export default function TransparencyPage() {
         {/* Horizontal Carousel Before/After Gallery */}
         {feed && feed.impact_showcase.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24]">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A]">
               Galeri Before / After Kolaboratif
             </h2>
             <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-3">
               {feed.impact_showcase.map((item) => (
                 <div
                   key={item.impact.id}
-                  className="civic-carousel-card w-[90vw] lg:w-[620px] shrink-0 snap-center shape-arch-soft bg-white border border-[#DCE4DB] p-4"
+                  className="civic-carousel-card w-[90vw] lg:w-[620px] shrink-0 snap-center"
                 >
                   <BeforeAfterCard
                     impact={item.impact}
@@ -237,31 +237,31 @@ export default function TransparencyPage() {
 
         {/* Open Ruled Audit Feed */}
         <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#1C2B24]">Jejak Audit Status Terbaru</h2>
-          <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A]">Jejak Audit Status Terbaru</h2>
+          <ul className="border-t border-[#E8EDF3] divide-y divide-[#E8EDF3] bg-white rounded-[12px] px-4">
             {(feed?.status_feed || []).map((log) => (
               <li
                 key={log.id}
-                className="civic-ruled-row py-4 px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/issues/${log.report_id}`}
-                      className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums"
+                      className="text-xs font-semibold text-[#163A70] hover:underline tabular-nums"
                     >
                       {log.tracking_code}
                     </Link>
                     <StatusBadge status={log.to_status} />
-                    <span className="text-xs sm:text-sm font-bold text-[#1C2B24]">{log.report_title}</span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#0F172A]">{log.report_title}</span>
                   </div>
-                  <p className="text-xs text-[#43544B]">{log.note}</p>
+                  <p className="text-xs text-[#475467]">{log.note}</p>
                 </div>
                 <div className="sm:text-right shrink-0">
-                  <div className="text-xs font-bold text-[#1C2B24]">
+                  <div className="text-xs font-semibold text-[#0F172A]">
                     {log.actor_org_name || log.actor_name}
                   </div>
-                  <div className="text-xs text-[#55685E] tabular-nums">
+                  <div className="text-xs text-[#64748B] tabular-nums">
                     {formatDateTime(log.created_at)}
                   </div>
                 </div>

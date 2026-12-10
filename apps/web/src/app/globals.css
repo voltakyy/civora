@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fredoka", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Fredoka", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Sovereign Navy & Alabaster Institutional Gov Palette */
+  /* Sovereign Navy & Crisp Slate Palette */
   --color-primary: #163A70;
   --color-primary-hover: #0F2B54;
   --color-secondary: #0F2442;
@@ -15,27 +15,27 @@
   --color-accent-soft: #EEF3FA;
   --color-accent-wash: #EEF3FA;
 
-  --color-bg: #F3F5F9;
+  --color-bg: #F6F8FB;
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F8FAFC;
   --color-heading: #0F172A;
   --color-body: #475467;
-  --color-muted: #667085;
-  --color-border: #E2E8F0;
+  --color-muted: #64748B;
+  --color-border: #E8EDF3;
   --color-border-strong: #CBD5E1;
 
   --color-success: #0F6D5C;
   --color-success-bg: #EDF7F5;
-  --color-warning: #9A5B13;
+  --color-warning: #B45309;
   --color-warning-bg: #FEF7EC;
   --color-danger: #B42318;
   --color-danger-bg: #FEF3F2;
   --color-info: #163A70;
   --color-info-bg: #EEF3FA;
 
-  --r-xl: 18px;
-  --r-lg: 14px;
-  --r-md: 10px;
+  --r-xl: 16px;
+  --r-lg: 12px;
+  --r-md: 8px;
   --r-sm: 6px;
   --r-pill: 999px;
 
@@ -91,16 +91,24 @@
     font-family: var(--font-display);
     font-feature-settings: "zero" 0;
     color: var(--color-heading);
-    font-weight: 700;
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 
   h2,
   h3,
-  h4,
+  h4 {
+    font-family: var(--font-heading);
+    font-feature-settings: "zero" 0;
+    color: var(--color-heading);
+    font-weight: 600;
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-sans);
     font-feature-settings: "zero" 0;
     color: var(--color-heading);
     font-style: normal;
@@ -338,7 +346,7 @@
 
 .civic-ruled-row:hover,
 .civic-ruled-row[data-active="true"] {
-  background-color: rgba(205, 231, 216, 0.22);
+  background-color: rgba(22, 58, 112, 0.035);
 }
 
 /* Smooth CSS Grid Accordion */
