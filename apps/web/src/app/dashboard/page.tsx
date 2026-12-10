@@ -2,8 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, CheckCircle2, ClipboardList, HandHeart, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  ClipboardList,
+  Compass,
+  HandHeart,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
+import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { ActionabilityBadge, StatusBadge, buttonClasses } from "@/components/ui/primitives";
 import { apiFetch } from "@/lib/api";
@@ -12,14 +23,14 @@ import { ActionNetworkItem, AnalyticsOverview, Organization, Report } from "@/li
 
 function DashboardGauge({ percent }: { percent: number | null }) {
   const clamped = percent === null ? 0 : Math.max(0, Math.min(100, percent));
-  const r = 52;
+  const r = 46;
   const c = Math.PI * r;
   const offset = c - (clamped / 100) * c;
 
   return (
     <svg
-      viewBox="0 0 132 78"
-      className="w-36 h-22 overflow-visible shrink-0"
+      viewBox="0 0 120 72"
+      className="w-32 h-20 overflow-visible shrink-0"
       role="img"
       aria-label={
         percent === null
@@ -28,35 +39,35 @@ function DashboardGauge({ percent }: { percent: number | null }) {
       }
     >
       <path
-        d="M 14 66 A 52 52 0 0 1 118 66"
+        d="M 14 60 A 46 46 0 0 1 106 60"
         fill="none"
-        stroke="#E2E8F0"
-        strokeWidth="11"
+        stroke="rgba(255,255,255,0.2)"
+        strokeWidth="10"
         strokeLinecap="round"
       />
       <path
-        d="M 14 66 A 52 52 0 0 1 118 66"
+        d="M 14 60 A 46 46 0 0 1 106 60"
         fill="none"
-        stroke="#163A70"
-        strokeWidth="11"
+        stroke="#5EEAD4"
+        strokeWidth="10"
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={offset}
         style={{ transition: "stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1)" }}
       />
       <text
-        x="66"
-        y="55"
+        x="60"
+        y="50"
         textAnchor="middle"
-        className="fill-[#0F172A] font-bold text-[20px] tabular-nums"
+        className="fill-white font-bold text-[19px] tabular-nums"
       >
         {percent === null ? "..." : `${percent}%`}
       </text>
       <text
-        x="66"
-        y="71"
+        x="60"
+        y="66"
         textAnchor="middle"
-        className="fill-[#667085] text-[8.5px] font-semibold uppercase tracking-wider"
+        className="fill-[#CBD5E1] text-[8.5px] font-semibold uppercase tracking-wider"
       >
         Resolusi Kota
       </text>
@@ -75,7 +86,7 @@ export default function DashboardOverviewPage() {
     apiFetch<AnalyticsOverview>("/api/v1/analytics/overview")
       .then((r) => setAnalytics(r.data))
       .catch(() => {});
-    apiFetch<Report[]>("/api/v1/reports?mine=true&limit=5")
+    apiFetch<Report[]>("/api/v1/reports?mine=true&limit=4")
       .then((r) => setMyReports(r.data))
       .catch(() => {});
     apiFetch<ActionNetworkItem[]>("/api/v1/action-network")
@@ -90,12 +101,12 @@ export default function DashboardOverviewPage() {
 
   const roleHeader = {
     warga: {
-      title: "Portal Layanan Digital & Ikhtisar Warga",
-      sub: "Akses layanan publik Kota Semarang, pantau peta pelaporan sekitar, dan ikuti musyawarah warga.",
+      title: "Ikhtisar Ruang Kerja Warga",
+      sub: "Pantau laporan sekitar Semarang, akses layanan publik, dan ikuti musyawarah warga.",
     },
     komunitas: {
       title: "Ruang Kerja Kolaborasi Komunitas",
-      sub: "Kelola kampanye wilayah, buka shift relawan lapangan, serta pantau laporan yang dapat ditindaklanjuti.",
+      sub: "Kelola kampanye wilayah, buka shift relawan lapangan, serta pantau isu yang dapat ditindaklanjuti.",
     },
     instansi: {
       title: "Ruang Kerja Disposisi & Layanan Instansi",
@@ -107,124 +118,295 @@ export default function DashboardOverviewPage() {
     },
   }[roleId];
 
+  const mapMarkers: MapMarkerPoint[] = (analytics?.map_points || []).map((pt) => ({
+    id: pt.id,
+    tracking_code: pt.tracking_code,
+    title: pt.title,
+    subtitle: `${pt.region} · ${pt.category}`,
+    status: pt.status,
+    latitude: pt.latitude,
+    longitude: pt.longitude,
+    href: `/issues/${pt.id}`,
+  }));
+
+  const maxCategoryCount = Math.max(
+    1,
+    ...(analytics?.by_category || []).map((c) => c.count)
+  );
+
   return (
     <DashboardShell
       title={roleHeader.title}
       subtitle={roleHeader.sub}
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-medium text-[#475467]">
+          <span className="px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#163A70]">
             {roleMeta.title} &middot; Kota Semarang
           </span>
-          {can("createReport") && (
-            <Link href="/dashboard/reports/new" className={buttonClasses({ variant: "primary", size: "sm" })}>
-              + Buat Laporan Baru
-            </Link>
-          )}
-          {can("manageCampaigns") && roleId === "komunitas" && (
-            <Link href="/dashboard/action-network" className={buttonClasses({ variant: "outline", size: "sm" })}>
-              Kelola Aksi &amp; Shift
-            </Link>
-          )}
-          {can("verifyReportStatus") && roleId === "instansi" && (
-            <Link href="/dashboard/reports" className={buttonClasses({ variant: "primary", size: "sm" })}>
-              Antrean Disposisi
-            </Link>
-          )}
-          {can("manageRbac") && (
-            <Link href="/dashboard/admin" className={buttonClasses({ variant: "primary", size: "sm" })}>
-              Manajemen Peran &amp; Akses
-            </Link>
-          )}
         </div>
       }
     >
-      {/* Flat Hairline KPI Summary Strip */}
-      <section className="shape-card bg-white border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] overflow-hidden shadow-xs">
-        <div className="p-4 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">Laporan Terverifikasi</div>
-          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
-            {analytics ? analytics.kpis.verified_reports : "..."}
+      {/* 1. Sovereign Navy Command Summary Banner */}
+      <section className="shape-card bg-gradient-to-br from-[#0F2442] via-[#132F5B] to-[#163A70] text-white p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-[#E2E8F0]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5EEAD4]" aria-hidden="true" />
+              <span>Halo, {user?.full_name || "Pengguna"} &middot; {roleMeta.title}</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+              Ringkasan Operasional Kota Semarang Hari Ini
+            </h2>
+            <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+              {analytics
+                ? `${analytics.kpis.resolved_reports} dari ${analytics.kpis.total_reports} laporan wilayah telah tuntas dengan median waktu penyelesaian ${analytics.kpis.median_resolution_hours} jam.`
+                : "Memuat ringkasan operasional laporan, layanan publik, dan aksi relawan Semarang..."}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {can("createReport") && (
+                <Link
+                  href="/dashboard/reports/new"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0F2442] text-xs font-bold hover:bg-[#EEF3FA] transition-colors"
+                >
+                  + Buat Laporan Baru
+                </Link>
+              )}
+              {can("manageCampaigns") && roleId === "komunitas" && (
+                <Link
+                  href="/dashboard/action-network"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 border border-white/25 text-white text-xs font-semibold hover:bg-white/25 transition-colors"
+                >
+                  Kelola Aksi &amp; Shift
+                </Link>
+              )}
+              {can("verifyReportStatus") && roleId === "instansi" && (
+                <Link
+                  href="/dashboard/reports"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0F2442] text-xs font-bold hover:bg-[#EEF3FA] transition-colors"
+                >
+                  Antrean Disposisi Dinas
+                </Link>
+              )}
+              {can("manageRbac") && (
+                <Link
+                  href="/dashboard/admin"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0F2442] text-xs font-bold hover:bg-[#EEF3FA] transition-colors"
+                >
+                  Manajemen Peran &amp; RBAC
+                </Link>
+              )}
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/20 transition-colors"
+              >
+                Direktori Layanan Publik
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <div className="text-xs text-[#475467]">Dari total {analytics?.kpis.total_reports ?? "-"} laporan</div>
-        </div>
-        <div className="p-4 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">Rasio Penyelesaian</div>
-          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
-            {analytics ? `${analytics.kpis.resolution_rate_percent}%` : "..."}
+
+          <div className="flex items-center gap-5 bg-white/10 border border-white/15 rounded-[14px] px-5 py-4 shrink-0 self-start lg:self-auto">
+            <DashboardGauge percent={analytics ? analytics.kpis.resolution_rate_percent : null} />
+            <div className="space-y-2 border-l border-white/15 pl-4 text-xs">
+              <div>
+                <div className="text-[#CBD5E1]">Sedang Diproses</div>
+                <div className="text-base font-bold text-white tabular-nums">
+                  {analytics?.kpis.in_progress_reports ?? "-"} Laporan
+                </div>
+              </div>
+              <div>
+                <div className="text-[#CBD5E1]">Komunitas Aktif</div>
+                <div className="text-base font-bold text-[#5EEAD4] tabular-nums">
+                  {analytics?.kpis.active_communities ?? "-"} Mitra
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="text-xs text-[#475467]">{analytics?.kpis.resolved_reports ?? "-"} tuntas Before/After</div>
-        </div>
-        <div className="p-4 space-y-1">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">Jam Aksi Relawan</div>
-          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
-            {analytics ? `${analytics.kpis.total_volunteer_hours}j` : "..."}
-          </div>
-          <div className="text-xs text-[#475467]">Kolaborasi komunitas &amp; kampus</div>
-        </div>
-        <div className="p-4 flex items-center justify-between gap-2">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">Organisasi Saya</div>
-            <div className="text-2xl font-bold text-[#0F172A] tabular-nums">{memberships.length}</div>
-            <div className="text-xs text-[#475467]">Keanggotaan aktif</div>
-          </div>
-          <DashboardGauge percent={analytics ? analytics.kpis.resolution_rate_percent : null} />
         </div>
       </section>
 
+      {/* 2. Four Distinct Accent KPI Cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-2 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#667085]">Laporan Terverifikasi</span>
+            <span className="w-8 h-8 rounded-full bg-[#EEF3FA] text-[#163A70] grid place-items-center">
+              <ClipboardList className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </div>
+          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            {analytics ? analytics.kpis.verified_reports : "..."}
+          </div>
+          <div className="text-xs text-[#475467]">
+            Dari total {analytics?.kpis.total_reports ?? "-"} laporan masuk
+          </div>
+        </div>
+
+        <div className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-2 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#667085]">Laporan Tuntas</span>
+            <span className="w-8 h-8 rounded-full bg-[#EDF7F5] text-[#0F6D5C] grid place-items-center">
+              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </div>
+          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            {analytics ? analytics.kpis.resolved_reports : "..."}
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+            <div
+              className="h-full bg-[#0F6D5C] rounded-full"
+              style={{ width: `${analytics?.kpis.resolution_rate_percent ?? 0}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-2 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#667085]">Jam Aksi Relawan</span>
+            <span className="w-8 h-8 rounded-full bg-[#EEF3FA] text-[#163A70] grid place-items-center">
+              <HandHeart className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </div>
+          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            {analytics ? `${analytics.kpis.total_volunteer_hours} jam` : "..."}
+          </div>
+          <div className="text-xs text-[#475467]">
+            {analytics?.kpis.volunteer_attendances ?? "-"} kehadiran relawan
+          </div>
+        </div>
+
+        <div className="shape-card bg-white border border-[#E2E8F0] p-4 space-y-2 shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#667085]">Layanan &amp; Aspirasi</span>
+            <span className="w-8 h-8 rounded-full bg-[#FEF7EC] text-[#9A5B13] grid place-items-center">
+              <Compass className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </div>
+          <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            {analytics ? analytics.kpis.total_services + analytics.kpis.total_proposals : "..."}
+          </div>
+          <div className="text-xs text-[#475467]">
+            {memberships.length} keanggotaan organisasi aktif
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Asymmetric Two-Column Operational Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Column: Action Network Queue */}
-        <section className="lg:col-span-7 shape-card bg-white border border-[#E2E8F0] p-5 space-y-4 shadow-xs">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
-                <HandHeart className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
-                Antrean CIVORA Action Network
-              </h2>
-              <p className="text-xs text-[#667085]">
-                Isu terverifikasi yang terhubung ke gerakan relawan dan komunitas Semarang.
-              </p>
+        {/* Left Column: Live Semarang Map + Priority Queue */}
+        <div className="lg:col-span-7 space-y-5">
+          <section className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-3 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
+                  Peta Sebaran Laporan Wilayah Semarang
+                </h2>
+                <p className="text-xs text-[#667085]">
+                  Klik pin untuk melihat detail laporan atau progres tindak lanjut di lapangan.
+                </p>
+              </div>
+              <Link href="/issues" className="text-xs font-semibold text-[#163A70] hover:underline shrink-0">
+                Buka Peta Penuh
+              </Link>
             </div>
-            <Link href="/dashboard/action-network" className="text-xs font-semibold text-[#163A70] hover:underline">
-              Lihat semua
-            </Link>
-          </div>
+            <div className="rounded-[12px] overflow-hidden border border-[#E2E8F0]">
+              <CivicMap
+                markers={mapMarkers}
+                center={[-7.018, 110.435]}
+                zoom={12}
+                heightClass="h-60"
+              />
+            </div>
+          </section>
 
-          <div className="space-y-2.5">
-            {actionItems.length === 0 ? (
-              <div className="text-xs text-[#667085] py-4">Belum ada antrean aktif.</div>
-            ) : (
-              actionItems.map((it) => (
-                <div
-                  key={it.report.id}
-                  className="rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-[11px] font-semibold">
-                        {it.report.tracking_code}
-                      </span>
-                      <StatusBadge status={it.report.status} />
-                      <ActionabilityBadge actionability={it.report.actionability} />
-                    </div>
-                    <div className="text-sm font-bold text-[#0F172A] truncate">{it.report.title}</div>
-                    <div className="text-xs text-[#667085]">{it.report.address_text}</div>
-                  </div>
-                  <Link
-                    href={`/issues/${it.report.id}`}
-                    className={buttonClasses({ variant: "outline", size: "sm" })}
+          <section className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-4 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                  <HandHeart className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
+                  Antrean CIVORA Action Network
+                </h2>
+                <p className="text-xs text-[#667085]">
+                  Isu terverifikasi yang terhubung ke gerakan relawan dan komunitas Semarang.
+                </p>
+              </div>
+              <Link href="/dashboard/action-network" className="text-xs font-semibold text-[#163A70] hover:underline">
+                Lihat semua
+              </Link>
+            </div>
+
+            <div className="space-y-2.5">
+              {actionItems.length === 0 ? (
+                <div className="text-xs text-[#667085] py-4">Belum ada antrean aktif.</div>
+              ) : (
+                actionItems.map((it) => (
+                  <div
+                    key={it.report.id}
+                    className="rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 flex flex-wrap items-center justify-between gap-3"
                   >
-                    Detail
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              ))
-            )}
-          </div>
-        </section>
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="px-2 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-[11px] font-semibold tabular-nums">
+                          {it.report.tracking_code}
+                        </span>
+                        <StatusBadge status={it.report.status} />
+                        <ActionabilityBadge actionability={it.report.actionability} />
+                      </div>
+                      <div className="text-sm font-bold text-[#0F172A] truncate">{it.report.title}</div>
+                      <div className="text-xs text-[#667085]">{it.report.address_text}</div>
+                    </div>
+                    <Link
+                      href={`/issues/${it.report.id}`}
+                      className={buttonClasses({ variant: "outline", size: "sm" })}
+                    >
+                      Detail
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        </div>
 
-        {/* Right Column: Role-specific Panel */}
+        {/* Right Column: Category Breakdown + Role-Specific Panel */}
         <aside className="lg:col-span-5 space-y-5">
+          <section className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-3.5 shadow-xs">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
+                Distribusi Laporan Per Kategori
+              </h2>
+              <Link href="/transparency" className="text-xs font-semibold text-[#163A70] hover:underline">
+                Analitik
+              </Link>
+            </div>
+            {!analytics || analytics.by_category.length === 0 ? (
+              <p className="text-xs text-[#667085]">Memuat rincian kategori...</p>
+            ) : (
+              <div className="space-y-3">
+                {analytics.by_category.map((cat) => {
+                  const pct = Math.round((cat.count / maxCategoryCount) * 100);
+                  return (
+                    <div key={cat.name} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-medium text-[#344054] truncate">{cat.name}</span>
+                        <span className="font-bold text-[#0F172A] tabular-nums">{cat.count}</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-[#EEF3FA] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#163A70]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
           {can("manageRbac") && (
             <section className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
@@ -277,7 +459,7 @@ export default function DashboardOverviewPage() {
                       className="block rounded-[10px] border border-[#E2E8F0] p-3 hover:border-[#163A70] transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-[#163A70]">{r.tracking_code}</span>
+                        <span className="font-semibold text-[#163A70] tabular-nums">{r.tracking_code}</span>
                         <span className="text-[#667085] tabular-nums">{formatDate(r.created_at)}</span>
                       </div>
                       <div className="text-xs font-bold text-[#0F172A] mt-1 truncate">{r.title}</div>
