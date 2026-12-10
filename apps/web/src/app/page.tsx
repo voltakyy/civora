@@ -62,7 +62,7 @@ export default function HomePage() {
               <div className="text-xs font-semibold uppercase tracking-wider text-[#163A70]">
                 Pemerintah Kota Semarang &middot; Portal Partisipasi &amp; Layanan
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.015em] text-[#0F172A] leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-[#0F172A] leading-[1.08]">
                 Layanan Publik, Peta Laporan, dan Musyawarah Warga dalam Satu Pintu
               </h1>
               <p className="text-sm sm:text-base text-[#475467] leading-relaxed max-w-xl">
@@ -130,7 +130,7 @@ export default function HomePage() {
               <div className="text-xs font-semibold uppercase tracking-wider text-[#163A70]">
                 Arsitektur Ruang Kerja
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
                 Satu Alur Jelas dari Laporan Warga hingga Bukti Nyata
               </h2>
               <p className="text-sm text-[#475467] leading-relaxed">
@@ -185,7 +185,7 @@ export default function HomePage() {
               <div className="text-xs font-semibold uppercase tracking-wider text-[#0F6D5C]">
                 Bukti Penanganan Terverifikasi
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
                 Taman RW 04 Tembalang: Sebelum &amp; Sesudah Aksi
               </h2>
               <p className="text-sm text-[#475467] leading-relaxed">

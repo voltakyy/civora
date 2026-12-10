@@ -49,7 +49,7 @@ export default function AboutPage() {
           <div className="text-xs font-semibold uppercase tracking-wider text-[#163A70]">
             Tentang CIVORA &middot; Kota Semarang
           </div>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#0F172A] leading-[1.08] max-w-4xl">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-[#0F172A] leading-[1.06] max-w-4xl">
             Masyarakat Bukan Hanya Penerima Layanan, Melainkan Penggerak Solusi.
           </h1>
           <p className="text-sm sm:text-base text-[#475467] leading-relaxed max-w-2xl">

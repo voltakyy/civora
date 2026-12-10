@@ -170,7 +170,7 @@ export function IssueDetailClient() {
                   />
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-semibold tracking-[-0.015em] text-[#0F172A] leading-[1.14]">
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#0F172A] leading-[1.1]">
                   {data.report.title}
                 </h1>
 
