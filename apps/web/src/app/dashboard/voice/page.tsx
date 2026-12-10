@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Megaphone, PlusCircle } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { CivicMap } from "@/components/civora/CivicMap";
+import { CivicProposalCard } from "@/components/civora/CivicProposalCard";
 import { Button } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
@@ -105,38 +106,19 @@ export default function DashboardVoicePage() {
         ) : undefined
       }
     >
-      <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
-        {proposals.map((p, idx) => (
-          <li
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {proposals.map((p) => (
+          <CivicProposalCard
             key={p.id}
-            className="civic-ruled-row py-4 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
-          >
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 font-extrabold tabular-nums">
-                  #{String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 font-bold">
-                  {p.category?.name}
-                </span>
-                <span className="shape-badge-leaf border border-[#DCE4DB] bg-white px-3 py-0.5 font-semibold text-[#43544B]">
-                  {PROPOSAL_STATUS_LABELS[p.status] || p.status}
-                </span>
-                <span className="text-[#1F6F54] font-bold tabular-nums">
-                  {p.support_count} dukungan
-                </span>
-              </div>
-              <h2 className="text-base sm:text-lg font-extrabold text-[#1C2B24]">{p.title}</h2>
-              <p className="text-xs sm:text-sm text-[#43544B] line-clamp-1">{p.proposed_solution}</p>
-            </div>
-
-            {isReviewer && (
-              <div className="flex items-center gap-2 shrink-0">
+            proposal={p}
+            canVote={false}
+            extraControls={
+              isReviewer ? (
                 <select
                   aria-label={`Ubah status usulan ${p.title}`}
                   value={p.status}
                   onChange={(e) => handleUpdateStatus(p.id, e.target.value)}
-                  className="shape-input-studio h-10 px-3.5 border border-[#6D8276]/55 bg-white text-xs font-semibold text-[#1C2B24]"
+                  className="shape-input-studio h-8 px-2.5 border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A]"
                 >
                   <option value="open">Terbuka</option>
                   <option value="under_review">Ditinjau</option>
@@ -144,11 +126,11 @@ export default function DashboardVoicePage() {
                   <option value="adopted">Diadopsi Program</option>
                   <option value="archived">Diarsipkan</option>
                 </select>
-              </div>
-            )}
-          </li>
+              ) : undefined
+            }
+          />
         ))}
-      </ul>
+      </div>
 
       <Modal
         open={createOpen}

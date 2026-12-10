@@ -3,14 +3,27 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, Camera, Compass, MapPin, Trash2 } from "lucide-react";
+import { AlertTriangle, Camera, CheckCircle2, Compass, Image as ImageIcon, MapPin, Trash2 } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { CivicMap } from "@/components/civora/CivicMap";
-import { ActionabilityBadge, Button, KineticButton } from "@/components/ui/primitives";
-import { RevealStage } from "@/components/ui/motion";
-import { apiFetch, uploadImage, withBasePath } from "@/lib/api";
+import { ActionabilityBadge, Button, cn } from "@/components/ui/primitives";
+import { IS_STATIC_DEMO, apiFetch, uploadImage, withBasePath } from "@/lib/api";
 import { ACTIONABILITY_LABELS, URGENCY_LABELS } from "@/lib/format";
 import { Actionability, Category, Region, Report } from "@/lib/types";
+
+const DEFAULT_DOC_BANNERS = [
+  { url: "/images/impact-before.jpg", label: "Drainase / Taman" },
+  { url: "/images/report-pju.jpg", label: "Lampu Jalan / PJU" },
+  { url: "/images/prop-mobility.jpg", label: "Jalan & Pedestrian" },
+  { url: "/images/prop-community.jpg", label: "Fasilitas Warga" },
+];
+
+function bannerForCategory(catId: string): string {
+  if (catId === "c2") return "/images/report-pju.jpg";
+  if (catId === "c3") return "/images/impact-before.jpg";
+  if (catId === "c1") return "/images/prop-community.jpg";
+  return "/images/impact-before.jpg";
+}
 
 interface TriageSuggestion {
   category_id: string;
@@ -46,6 +59,8 @@ export default function NewReportPage() {
   const [addressText, setAddressText] = useState("");
   const [pos, setPos] = useState({ lat: -7.0555, lng: 110.4401 });
   const [isAnonymous, setIsAnonymous] = useState(false);
+  const [defaultBannerUrl, setDefaultBannerUrl] = useState("/images/impact-before.jpg");
+  const [bannerManuallyPicked, setBannerManuallyPicked] = useState(false);
   const [mediaUrls, setMediaUrls] = useState<string[]>([]);
   const [duplicates, setDuplicates] = useState<DuplicateMatch[]>([]);
 
@@ -59,9 +74,13 @@ export default function NewReportPage() {
     apiFetch<Category[]>("/api/v1/categories?scope=report")
       .then((r) => {
         setCategories(r.data);
-        if (r.data[0]) setCategoryId(r.data[0].id);
+        if (r.data[0]) {
+          setCategoryId(r.data[0].id);
+          setDefaultBannerUrl(bannerForCategory(r.data[0].id));
+        }
       })
       .catch(() => {});
+
     apiFetch<Region[]>("/api/v1/regions")
       .then((r) => {
         setRegions(r.data);
@@ -83,6 +102,13 @@ export default function NewReportPage() {
       .catch(() => setDuplicates([]));
   }, [pos, categoryId]);
 
+  const handleCategoryChange = (cid: string) => {
+    setCategoryId(cid);
+    if (!bannerManuallyPicked) {
+      setDefaultBannerUrl(bannerForCategory(cid));
+    }
+  };
+
   const handleRegionChange = (rid: string) => {
     setRegionId(rid);
     const reg = regions.find((r) => r.id === rid);
@@ -97,8 +123,18 @@ export default function NewReportPage() {
     setUploading(true);
     setError(null);
     try {
-      const url = await uploadImage(file);
-      setMediaUrls((prev) => [...prev.slice(0, 3), url]);
+      if (IS_STATIC_DEMO) {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Gagal membaca file gambar"));
+          reader.readAsDataURL(file);
+        });
+        setMediaUrls((prev) => [...prev.slice(0, 3), dataUrl]);
+      } else {
+        const url = await uploadImage(file);
+        setMediaUrls((prev) => [...prev.slice(0, 3), url]);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal mengunggah foto");
     } finally {
@@ -112,6 +148,7 @@ export default function NewReportPage() {
     setError(null);
     setSubmitting(true);
     try {
+      const effectiveMedia = mediaUrls.length > 0 ? mediaUrls : [defaultBannerUrl];
       const res = await apiFetch<Report>("/api/v1/reports", {
         method: "POST",
         body: JSON.stringify({
@@ -124,7 +161,7 @@ export default function NewReportPage() {
           longitude: pos.lng,
           address_text: addressText,
           is_anonymous: isAnonymous,
-          media_urls: mediaUrls,
+          media_urls: effectiveMedia,
         }),
       });
       router.push(`/issues/${res.data.id}`);
@@ -157,83 +194,85 @@ export default function NewReportPage() {
 
   const applyTriage = () => {
     if (!triage) return;
-    if (triage.category_id) setCategoryId(triage.category_id);
+    if (triage.category_id) {
+      handleCategoryChange(triage.category_id);
+    }
     if (triage.urgency) setUrgency(triage.urgency);
   };
 
+  const activePreviewUrl = mediaUrls[0] || defaultBannerUrl;
   const stepOneReady = title.trim().length >= 5 && description.trim().length >= 10;
   const stepTwoReady = addressText.trim().length > 2;
-  const stepThreeReady = mediaUrls.length > 0;
+  const stepThreeReady = Boolean(activePreviewUrl);
   const completedSteps = (stepOneReady ? 1 : 0) + (stepTwoReady ? 1 : 0) + (stepThreeReady ? 1 : 0);
 
   return (
     <DashboardShell
       title="Buat Laporan Permasalahan Baru"
-      subtitle="Isi detail singkat, tandai titik peta, lalu kirim."
+      subtitle="Isi detail singkat, tandai titik peta Semarang, pilih atau unggah dokumentasi, lalu kirim."
     >
-      {/* Live 3-Stage Form Readiness Stepper Ribbon */}
-      <RevealStage variant="curtain">
-        <div className="shape-chamfer bg-[#1C2B24] text-white px-5 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4 text-xs">
-            {[
-              { code: "01", label: "Detail Masalah", ready: stepOneReady },
-              { code: "02", label: "Titik & Patokan", ready: stepTwoReady },
-              { code: "03", label: "Dokumentasi", ready: stepThreeReady },
-            ].map((st) => (
+      {/* Clean Sovereign Navy Readiness Ribbon */}
+      <div className="shape-card bg-[#0F2442] text-white px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-4 text-xs">
+          {[
+            { code: "01", label: "Detail Masalah", ready: stepOneReady },
+            { code: "02", label: "Titik & Patokan", ready: stepTwoReady },
+            { code: "03", label: "Dokumentasi", ready: stepThreeReady },
+          ].map((st) => (
+            <span
+              key={st.code}
+              className={cn(
+                "inline-flex items-center gap-2 transition-opacity",
+                st.ready ? "opacity-100 text-[#5EEAD4] font-semibold" : "opacity-70 text-[#CBD5E1]"
+              )}
+            >
               <span
-                key={st.code}
-                className={`inline-flex items-center gap-2 transition-opacity ${
-                  st.ready ? "opacity-100 text-[#F28C38] font-bold" : "opacity-65 text-[#D8E6DD]"
-                }`}
+                className={cn(
+                  "w-5 h-5 rounded-full text-[10px] font-bold inline-flex items-center justify-center tabular-nums",
+                  st.ready ? "bg-[#5EEAD4] text-[#0F2442]" : "bg-white/15 text-white"
+                )}
               >
-                <span
-                  className={`w-5 h-5 rounded-full text-[10px] font-extrabold inline-flex items-center justify-center ${
-                    st.ready ? "bg-[#F28C38] text-[#1C2B24]" : "bg-white/15 text-white"
-                  }`}
-                >
-                  {st.code}
-                </span>
-                {st.label}
+                {st.code}
               </span>
-            ))}
+              {st.label}
+            </span>
+          ))}
+        </div>
+        <div className="sm:w-48 space-y-1">
+          <div className="flex justify-between text-[11px] text-[#CBD5E1] tabular-nums">
+            <span>Kelengkapan</span>
+            <span className="font-bold text-[#5EEAD4]">{Math.round((completedSteps / 3) * 100)}%</span>
           </div>
-          <div className="sm:w-48 space-y-1">
-            <div className="flex justify-between text-[11px] text-[#CDE7D8] tabular-nums">
-              <span>Kelengkapan</span>
-              <span className="font-bold text-[#F28C38]">{Math.round((completedSteps / 3) * 100)}%</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-white/15 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#F28C38] transition-all duration-500"
-                style={{ width: `${Math.max(8, Math.round((completedSteps / 3) * 100))}%` }}
-              />
-            </div>
+          <div className="h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[#5EEAD4] transition-all duration-300"
+              style={{ width: `${Math.round((completedSteps / 3) * 100)}%` }}
+            />
           </div>
         </div>
-      </RevealStage>
+      </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* HOMELLO-inspired Spacious, Breathable Cozy Leaf Sheet */}
-        <div className="lg:col-span-7 shape-leaf bg-white border border-[#DCE4DB] p-6 sm:p-9 space-y-6">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 shape-card bg-white border border-[#E2E8F0] p-5 sm:p-7 space-y-5 shadow-xs">
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-[#A93232]/35 bg-[#FBECEC] px-4 py-3 text-xs font-semibold text-[#A93232]"
+              className="rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs font-semibold text-[#B42318]"
             >
               {error}
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="rep-category" className="text-xs font-bold text-[#1C2B24] block">
+              <label htmlFor="rep-category" className="text-xs font-bold text-[#0F172A] block">
                 Kategori Masalah
               </label>
               <select
                 id="rep-category"
                 value={categoryId}
-                onChange={(e) => setCategoryId(e.target.value)}
-                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                onChange={(e) => handleCategoryChange(e.target.value)}
+                className="shape-input-studio w-full h-11 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -244,14 +283,14 @@ export default function NewReportPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="rep-urgency" className="text-xs font-bold text-[#1C2B24] block">
+              <label htmlFor="rep-urgency" className="text-xs font-bold text-[#0F172A] block">
                 Tingkat Urgensi
               </label>
               <select
                 id="rep-urgency"
                 value={urgency}
                 onChange={(e) => setUrgency(e.target.value)}
-                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-11 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
               >
                 <option value="low">Rendah</option>
                 <option value="medium">Sedang</option>
@@ -262,7 +301,7 @@ export default function NewReportPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="rep-title" className="text-xs font-bold text-[#1C2B24] block">
+            <label htmlFor="rep-title" className="text-xs font-bold text-[#0F172A] block">
               Judul Laporan
             </label>
             <input
@@ -273,12 +312,12 @@ export default function NewReportPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Contoh: Saluran air RW 03 tersumbat sampah pasca hujan"
-              className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+              className="shape-input-studio w-full h-11 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="rep-desc" className="text-xs font-bold text-[#1C2B24] block">
+            <label htmlFor="rep-desc" className="text-xs font-bold text-[#0F172A] block">
               Kondisi Lapangan
             </label>
             <textarea
@@ -289,15 +328,15 @@ export default function NewReportPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Kondisi singkat dan dampaknya bagi warga sekitar..."
-              className="shape-input-studio w-full p-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white leading-relaxed"
+              className="shape-input-studio w-full p-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A] leading-relaxed"
             />
           </div>
 
-          {/* Compact Triage Assist Bar */}
-          <div className="shape-leaf border border-[#1F6F54]/25 bg-[#E9F5EE] p-4 space-y-2.5">
+          {/* Triage Assist */}
+          <div className="rounded-[12px] border border-[#BFDBFE] bg-[#EEF3FA] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-bold text-[#1C2B24] flex items-center gap-2">
-                <Compass className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
+              <div className="text-xs font-bold text-[#0F172A] flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
                 Asisten Triage Otomatis
               </div>
               <Button
@@ -313,46 +352,46 @@ export default function NewReportPage() {
             {triage ? (
               <div className="space-y-2 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="shape-badge-leaf bg-white border border-[#DCE4DB] px-2.5 py-0.5 font-bold text-[#1C2B24]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#CBD5E1] font-semibold text-[#0F172A]">
                     {triage.category_name}
                   </span>
-                  <span className="shape-badge-leaf bg-white border border-[#DCE4DB] px-2.5 py-0.5 font-bold text-[#1C2B24]">
-                    Urgensi: {URGENCY_LABELS[triage.urgency] || triage.urgency}
+                  <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#CBD5E1] font-semibold text-[#0F172A]">
+                    Prioritas: {URGENCY_LABELS[triage.urgency] || triage.urgency}
                   </span>
                   <ActionabilityBadge actionability={triage.actionability} />
-                  <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 font-bold tabular-nums">
-                    Prioritas {triage.priority_score}/100
+                  <span className="px-2.5 py-0.5 rounded-[6px] bg-[#0F2442] text-white font-bold tabular-nums">
+                    Skor {triage.priority_score}/100
                   </span>
                 </div>
-                <div className="text-[11px] text-[#43544B]">
-                  {triage.matched_signals.join(", ")} · <em>{triage.disclaimer}</em>
+                <div className="text-[11px] text-[#475467]">
+                  {triage.matched_signals.join(", ")} &middot; <em>{triage.disclaimer}</em>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button type="button" size="sm" variant="primary" onClick={applyTriage}>
                     Terapkan Saran
                   </Button>
-                  <span className="text-[11px] text-[#55685E]">
+                  <span className="text-[11px] text-[#475467]">
                     Jalur {ACTIONABILITY_LABELS[triage.actionability]} tetap ditinjau moderator.
                   </span>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#43544B]">
+              <p className="text-xs text-[#475467]">
                 Isi judul &amp; kondisi lalu klik tombol kanan untuk saran kategori cepat.
               </p>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="rep-region" className="text-xs font-bold text-[#1C2B24] block">
+              <label htmlFor="rep-region" className="text-xs font-bold text-[#0F172A] block">
                 Wilayah / Kecamatan
               </label>
               <select
                 id="rep-region"
                 value={regionId}
                 onChange={(e) => handleRegionChange(e.target.value)}
-                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-11 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -362,7 +401,7 @@ export default function NewReportPage() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="rep-address" className="text-xs font-bold text-[#1C2B24] block">
+              <label htmlFor="rep-address" className="text-xs font-bold text-[#0F172A] block">
                 Patokan Alamat
               </label>
               <input
@@ -372,35 +411,82 @@ export default function NewReportPage() {
                 value={addressText}
                 onChange={(e) => setAddressText(e.target.value)}
                 placeholder="Nama jalan, RT/RW, atau patokan"
-                className="shape-input-studio w-full h-12 px-4 border border-[#DCE4DB] bg-[#FAF8F3] text-sm text-[#1C2B24] focus:bg-white"
+                className="shape-input-studio w-full h-11 px-3.5 border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
               />
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <span className="text-xs font-bold text-[#1C2B24] block">
-              Foto Dokumentasi (Maks. 4 file JPG/PNG/WEBP, 5MB)
-            </span>
-            <label className="inline-flex items-center gap-2 rounded-full border border-dashed border-[#1F6F54] bg-[#E9F5EE]/70 px-5 min-h-11 text-xs font-bold text-[#1C2B24] cursor-pointer hover:bg-[#CDE7D8]/70 transition-colors">
-              <Camera className="w-4 h-4 text-[#1F6F54]" aria-hidden="true" />
-              <span>{uploading ? "Mengunggah..." : "Unggah Foto Kondisi"}</span>
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handleFileUpload}
-                className="hidden"
-                disabled={uploading || mediaUrls.length >= 4}
-              />
-            </label>
+          {/* Sesi Dokumentasi & Banner Default Terpasang Otomatis */}
+          <div className="rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
+                Sesi Dokumentasi &amp; Banner Laporan
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F6D5C] text-[11px] font-semibold">
+                <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+                {mediaUrls.length > 0 ? `${mediaUrls.length} Foto Unggahan Aktif` : "Banner Default Aktif"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div className="sm:col-span-5 h-32 rounded-[10px] overflow-hidden border border-[#CBD5E1] bg-white">
+                <img
+                  src={withBasePath(activePreviewUrl)}
+                  alt="Preview banner dokumentasi laporan"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="sm:col-span-7 space-y-2.5">
+                <p className="text-xs text-[#475467] leading-relaxed">
+                  Setiap laporan otomatis disertai banner dokumentasi agar tampil jelas di halaman Laporan. Anda dapat mengganti template banner atau mengunggah foto lapangan sendiri.
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {DEFAULT_DOC_BANNERS.map((b) => {
+                    const active = mediaUrls.length === 0 && defaultBannerUrl === b.url;
+                    return (
+                      <button
+                        key={b.url}
+                        type="button"
+                        onClick={() => {
+                          setDefaultBannerUrl(b.url);
+                          setBannerManuallyPicked(true);
+                        }}
+                        className={cn(
+                          "px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors",
+                          active
+                            ? "bg-[#163A70] text-white border-[#163A70]"
+                            : "bg-white text-[#475467] border-[#CBD5E1] hover:border-[#163A70]"
+                        )}
+                      >
+                        {b.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <label className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 h-9 text-xs font-semibold text-[#0F172A] cursor-pointer hover:border-[#163A70]">
+                  <Camera className="w-3.5 h-3.5 text-[#163A70]" aria-hidden="true" />
+                  <span>{uploading ? "Memproses..." : "Unggah Foto Sendiri"}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                    disabled={uploading || mediaUrls.length >= 4}
+                  />
+                </label>
+              </div>
+            </div>
+
             {mediaUrls.length > 0 && (
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#E2E8F0]">
                 {mediaUrls.map((url, idx) => (
-                  <div key={url} className="relative w-24 h-20 rounded-2xl overflow-hidden border border-[#DCE4DB]">
-                    <img src={withBasePath(url)} alt="Preview dokumentasi" className="w-full h-full object-cover" />
+                  <div key={idx} className="relative w-20 h-16 rounded-[10px] overflow-hidden border border-[#CBD5E1]">
+                    <img src={withBasePath(url)} alt="Preview unggahan" className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setMediaUrls((prev) => prev.filter((_, i) => i !== idx))}
-                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#1C2B24]/80 text-white flex items-center justify-center"
+                      className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#0F2442]/85 text-white flex items-center justify-center"
                       aria-label="Hapus foto"
                     >
                       <Trash2 className="w-3 h-3" aria-hidden="true" />
@@ -411,39 +497,34 @@ export default function NewReportPage() {
             )}
           </div>
 
-          <label className="flex items-center gap-2.5 text-xs sm:text-sm text-[#1C2B24] cursor-pointer">
+          <label className="flex items-center gap-2.5 text-xs sm:text-sm text-[#0F172A] cursor-pointer">
             <input
               type="checkbox"
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="w-4 h-4 rounded border-[#DCE4DB]"
+              className="w-4 h-4 rounded border-[#CBD5E1]"
             />
             Sembunyikan nama saya di tampilan publik (Anonim)
           </label>
 
-          <KineticButton
-            type="submit"
-            disabled={submitting}
-            label={submitting ? "Mengirim Laporan..." : "Kirim Laporan ke CIVORA"}
-            tone="primary"
-            size="lg"
-            className="w-full"
-          />
+          <Button type="submit" disabled={submitting} variant="primary" size="lg" className="w-full">
+            {submitting ? "Mengirim Laporan..." : "Kirim Laporan ke CIVORA"}
+          </Button>
         </div>
 
-        {/* Dark Leaf-Flip Spatial Map Picker & 400m Duplicate Radar */}
+        {/* Spatial Map Picker & 400m Duplicate Radar */}
         <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-          <div className="shape-leaf-flip bg-[#1C2B24] text-white p-5 sm:p-6 space-y-3.5 shadow-md">
+          <div className="shape-card bg-white border border-[#E2E8F0] p-5 space-y-3.5 shadow-xs">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#F28C38]" aria-hidden="true" />
+              <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[#163A70]" aria-hidden="true" />
                 Klik Peta untuk Menentukan Titik
               </h2>
-              <span className="shape-dossier-tag bg-[#F28C38] text-[#1C2B24] pl-3 py-0.5 text-[11px] font-bold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EEF3FA] border border-[#BFDBFE] text-[#163A70] text-[11px] font-bold tabular-nums">
                 {pos.lat.toFixed(4)}, {pos.lng.toFixed(4)}
               </span>
             </div>
-            <div className="shape-chamfer overflow-hidden bg-white">
+            <div className="rounded-[12px] overflow-hidden border border-[#E2E8F0] bg-white">
               <CivicMap
                 pickerMode
                 selectedPos={pos}
@@ -456,8 +537,8 @@ export default function NewReportPage() {
           </div>
 
           {duplicates.length > 0 && (
-            <div className="shape-chamfer border border-[#9A4F0C]/35 bg-[#FDF2E6] p-5 space-y-3 civic-page-mount">
-              <div className="flex items-start gap-2.5 text-xs font-bold text-[#9A4F0C]">
+            <div className="shape-card border border-[#FED7AA] bg-[#FFF7ED] p-5 space-y-3">
+              <div className="flex items-start gap-2.5 text-xs font-bold text-[#C2410C]">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   Terdeteksi {duplicates.length} laporan serupa dalam radius 400m. Anda dapat
@@ -469,13 +550,13 @@ export default function NewReportPage() {
                   <Link
                     key={d.id}
                     href={`/issues/${d.id}`}
-                    className="block rounded-2xl bg-white border border-[#DCE4DB] p-3.5 hover:border-[#1F6F54] transition-colors"
+                    className="block rounded-[10px] bg-white border border-[#E2E8F0] p-3 hover:border-[#163A70] transition-colors"
                   >
-                    <div className="flex justify-between text-[11px] font-bold text-[#1F6F54] tabular-nums">
+                    <div className="flex justify-between text-[11px] font-bold text-[#163A70] tabular-nums">
                       <span>{d.tracking_code}</span>
-                      <span>~{d.distance_meters}m · {d.support_count} dukungan</span>
+                      <span>~{d.distance_meters}m &middot; {d.support_count} dukungan</span>
                     </div>
-                    <div className="text-xs font-bold text-[#1C2B24] mt-0.5">{d.title}</div>
+                    <div className="text-xs font-bold text-[#0F172A] mt-0.5">{d.title}</div>
                   </Link>
                 ))}
               </div>

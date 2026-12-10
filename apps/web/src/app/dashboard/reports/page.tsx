@@ -4,7 +4,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ClipboardCheck, Compass } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
-import { ActionabilityBadge, Button, StatusBadge } from "@/components/ui/primitives";
+import { CivicReportCard } from "@/components/civora/CivicReportCard";
+import { Button } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import { ACTIONABILITY_LABELS, formatDate, STATUS_LABELS } from "@/lib/format";
@@ -149,55 +150,32 @@ export default function DashboardReportsPage() {
 
       <div>
         {list.length === 0 ? (
-          <div className="shape-leaf bg-white border border-[#DCE4DB] p-10 text-center text-sm text-[#55685E]">
+          <div className="shape-card bg-white border border-[#E2E8F0] p-10 text-center text-sm text-[#667085]">
             Belum ada data laporan pada tab ini.
           </div>
         ) : (
-          <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {list.map((rep) => (
-              <li
+              <CivicReportCard
                 key={rep.id}
-                className="civic-ruled-row py-4 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
-              >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums">
-                      {rep.tracking_code}
-                    </span>
-                    <StatusBadge status={rep.status} />
-                    <ActionabilityBadge actionability={rep.actionability} />
-                  </div>
-                  <Link
-                    href={`/issues/${rep.id}`}
-                    className="text-base font-extrabold text-[#1C2B24] hover:text-[#1F6F54] block truncate transition-colors"
-                  >
-                    {rep.title}
-                  </Link>
-                  <div className="text-xs text-[#55685E] tabular-nums">
-                    {rep.address_text} · {formatDate(rep.created_at)}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link href={`/issues/${rep.id}`}>
-                    <Button size="sm" variant="outline">
-                      Detail <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Button>
-                  </Link>
-                  {canModerate && rep.status !== "resolved" && (
+                report={rep}
+                showThumbnail={true}
+                extraActions={
+                  canModerate && rep.status !== "resolved" ? (
                     <Button
                       size="sm"
-                      variant="primary"
+                      variant="outline"
                       onClick={() => openTransition(rep)}
+                      className="min-h-8 text-xs"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      Update Status
+                      Disposisi
                     </Button>
-                  )}
-                </div>
-              </li>
+                  ) : undefined
+                }
+              />
             ))}
-          </ul>
+          </div>
         )}
       </div>
 

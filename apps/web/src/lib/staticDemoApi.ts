@@ -745,6 +745,54 @@ const reportCommentsMap: Record<string, ReportComment[]> = {
   ],
 };
 
+function getDefaultBannerForCategory(categoryId: string): { url: string; caption: string } {
+  if (categoryId === "c2") {
+    return { url: "/images/report-pju.jpg", caption: "Dokumentasi kondisi infrastruktur / penerangan jalan" };
+  }
+  if (categoryId === "c3") {
+    return { url: "/images/impact-before.jpg", caption: "Dokumentasi kondisi drainase & saluran wilayah" };
+  }
+  return { url: "/images/prop-community.jpg", caption: "Dokumentasi laporan kondisi lapangan warga" };
+}
+
+const DEMO_CREATED_REPORTS_KEY = "civora_demo_created_reports_v1";
+
+function syncCustomReportsFromStorage() {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(DEMO_CREATED_REPORTS_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw) as Report[];
+    if (!Array.isArray(saved)) return;
+    for (let i = saved.length - 1; i >= 0; i--) {
+      const r = saved[i];
+      if (r && r.id && !reportsState.some((existing) => existing.id === r.id)) {
+        reportsState.unshift(r);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function saveCustomReportToStorage(rep: Report) {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(DEMO_CREATED_REPORTS_KEY);
+    const prev = raw ? (JSON.parse(raw) as Report[]) : [];
+    const safeMedia = (rep.media || []).map((m) =>
+      m.file_url.startsWith("data:") && m.file_url.length > 150000
+        ? { ...m, file_url: getDefaultBannerForCategory(rep.category_id).url }
+        : m
+    );
+    const toStore: Report = { ...rep, media: safeMedia };
+    const next = [toStore, ...prev.filter((p) => p.id !== toStore.id)].slice(0, 17);
+    window.localStorage.setItem(DEMO_CREATED_REPORTS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 function getSet(key: string): Set<string> {
   if (typeof window === "undefined") return new Set();
   try {
@@ -814,6 +862,7 @@ export async function handleStaticDemoApi<T>(
   rawPath: string,
   options: RequestInit = {}
 ): Promise<{ data: T; meta?: { page: number; limit: number; total: number } }> {
+  syncCustomReportsFromStorage();
   const method = (options.method || "GET").toUpperCase();
   const [pathname, queryStr] = rawPath.split("?");
   const params = new URLSearchParams(queryStr || "");
@@ -1015,10 +1064,16 @@ export async function handleStaticDemoApi<T>(
     const curUser = getCurrentUser() || users[0];
     const cat = categories.find((c) => c.id === body.category_id) || categories[0];
     const reg = regions.find((r) => r.id === body.region_id) || regions[0];
-    const newId = `rep-${reportsState.length + 1}`;
+    const nextNum = reportsState.length + 1;
+    const newId = `rep-${nextNum}`;
+    const rawMediaUrls = Array.isArray(body.media_urls)
+      ? (body.media_urls as string[]).filter((u) => typeof u === "string" && u.trim().length > 0)
+      : [];
+    const fallbackBanner = getDefaultBannerForCategory(cat.id);
+    const effectiveUrls = rawMediaUrls.length > 0 ? rawMediaUrls : [fallbackBanner.url];
     const newReport: Report = {
       id: newId,
-      tracking_code: `CVR-2027-000${reportsState.length + 1}`,
+      tracking_code: `CVR-2027-${String(nextNum).padStart(4, "0")}`,
       reporter_id: curUser.id,
       category_id: cat.id,
       category: cat,
@@ -1037,18 +1092,17 @@ export async function handleStaticDemoApi<T>(
       support_count: 1,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
-      media: Array.isArray(body.media_urls)
-        ? (body.media_urls as string[]).map((u, idx) => ({
-            id: `m-${Date.now()}-${idx}`,
-            report_id: newId,
-            file_url: u,
-            stage: "initial",
-            caption: "Foto laporan warga",
-            created_at: new Date().toISOString(),
-          }))
-        : [],
+      media: effectiveUrls.map((u, idx) => ({
+        id: `m-${Date.now()}-${idx}`,
+        report_id: newId,
+        file_url: u,
+        stage: "initial",
+        caption: rawMediaUrls.length > 0 ? "Dokumentasi laporan warga" : fallbackBanner.caption,
+        created_at: new Date().toISOString(),
+      })),
     };
     reportsState.unshift(newReport);
+    saveCustomReportToStorage(newReport);
     return { data: newReport as T };
   }
 

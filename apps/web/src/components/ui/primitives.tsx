@@ -278,42 +278,34 @@ export function UrgencyBadge({ urgency, resolved = false }: { urgency: string; r
     return (
       <span
         title="Laporan sudah selesai ditangani"
-        className="rounded-full inline-flex items-center gap-1 border bg-[#F8FAFC] text-[#667085] border-[#E2E8F0] px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6D5C] whitespace-nowrap"
       >
-        <CheckCircle2 className="w-3.5 h-3.5 text-[#0F6D5C] shrink-0" aria-hidden="true" />
-        Arsip Tuntas
+        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span>Tuntas</span>
       </span>
     );
   }
-  const map: Record<string, { cls: string; icon: React.ReactNode }> = {
-    low: {
-      cls: "bg-[#F8FAFC] text-[#475467] border-[#E2E8F0]",
-      icon: <MinusCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-    },
-    medium: {
-      cls: "bg-[#EEF3FA] text-[#163A70] border-[#BFDBFE]",
-      icon: <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-    },
-    high: {
-      cls: "bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA] font-semibold",
-      icon: <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-    },
-    critical: {
-      cls: "bg-[#FEF2F2] text-[#B42318] border-[#FECACA] font-bold",
-      icon: <Flame className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-    },
+  const levels: Record<string, { bars: number; textCls: string; barCls: string }> = {
+    low: { bars: 1, textCls: "text-[#64748B]", barCls: "bg-[#64748B]" },
+    medium: { bars: 2, textCls: "text-[#163A70]", barCls: "bg-[#163A70]" },
+    high: { bars: 3, textCls: "text-[#C2410C]", barCls: "bg-[#EA580C]" },
+    critical: { bars: 3, textCls: "text-[#B42318] font-bold", barCls: "bg-[#DC2626]" },
   };
-  const cfg = map[urgency] || map.medium;
+  const cfg = levels[urgency] || levels.medium;
   return (
     <span
-      title={`Tingkat urgensi: ${URGENCY_LABELS[urgency] || urgency}`}
+      title={`Prioritas ${URGENCY_LABELS[urgency] || urgency}`}
       className={cn(
-        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        cfg.cls
+        "inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap",
+        cfg.textCls
       )}
     >
-      {cfg.icon}
-      {URGENCY_LABELS[urgency] || urgency}
+      <span>{URGENCY_LABELS[urgency] || urgency}</span>
+      <span className="inline-flex items-end gap-[2px] h-3.5" aria-hidden="true">
+        <span className={cn("w-[3px] h-1.5 rounded-[1px]", cfg.bars >= 1 ? cfg.barCls : "bg-[#CBD5E1]")} />
+        <span className={cn("w-[3px] h-2.5 rounded-[1px]", cfg.bars >= 2 ? cfg.barCls : "bg-[#CBD5E1]")} />
+        <span className={cn("w-[3px] h-3.5 rounded-[1px]", cfg.bars >= 3 ? cfg.barCls : "bg-[#CBD5E1]")} />
+      </span>
     </span>
   );
 }

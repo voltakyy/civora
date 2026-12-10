@@ -15,8 +15,9 @@ import {
 } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
+import { CivicReportCard } from "@/components/civora/CivicReportCard";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { ActionabilityBadge, StatusBadge, buttonClasses } from "@/components/ui/primitives";
+import { buttonClasses } from "@/components/ui/primitives";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { ActionNetworkItem, AnalyticsOverview, Organization, Report } from "@/lib/types";
@@ -336,34 +337,16 @@ export default function DashboardOverviewPage() {
               </Link>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {actionItems.length === 0 ? (
                 <div className="text-xs text-[#667085] py-4">Belum ada antrean aktif.</div>
               ) : (
                 actionItems.map((it) => (
-                  <div
+                  <CivicReportCard
                     key={it.report.id}
-                    className="rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-[11px] font-semibold tabular-nums">
-                          {it.report.tracking_code}
-                        </span>
-                        <StatusBadge status={it.report.status} />
-                        <ActionabilityBadge actionability={it.report.actionability} />
-                      </div>
-                      <div className="text-sm font-bold text-[#0F172A] truncate">{it.report.title}</div>
-                      <div className="text-xs text-[#667085]">{it.report.address_text}</div>
-                    </div>
-                    <Link
-                      href={`/issues/${it.report.id}`}
-                      className={buttonClasses({ variant: "outline", size: "sm" })}
-                    >
-                      Detail
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
+                    report={it.report}
+                    showThumbnail={false}
+                  />
                 ))
               )}
             </div>

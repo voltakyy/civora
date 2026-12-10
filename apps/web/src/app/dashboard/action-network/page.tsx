@@ -4,7 +4,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, Camera, CheckCircle2, HandHeart, PlusCircle, Users } from "lucide-react";
 import { DashboardShell } from "@/components/civora/DashboardShell";
-import { ActionabilityBadge, Button, StatusBadge } from "@/components/ui/primitives";
+import { CivicActivityCard } from "@/components/civora/CivicActivityCard";
+import { CivicReportCard } from "@/components/civora/CivicReportCard";
+import { Button } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
 import { apiFetch, uploadImage } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
@@ -201,95 +203,50 @@ export default function DashboardActionNetworkPage() {
       )}
 
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[#1C2B24] flex items-center gap-2">
-          <HandHeart className="w-5 h-5 text-[#1F6F54]" aria-hidden="true" />
+        <h2 className="text-lg font-bold text-[#0F172A] flex items-center gap-2">
+          <HandHeart className="w-5 h-5 text-[#163A70]" aria-hidden="true" />
           Isu Siap Ditindaklanjuti ({networkItems.length})
         </h2>
-        <div className="flex gap-5 overflow-x-auto pb-3 lg:grid lg:grid-cols-2 lg:overflow-visible">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {networkItems.map((item) => (
-            <div key={item.report.id} className="min-w-[82vw] sm:min-w-[340px] lg:min-w-0 shape-leaf bg-white border border-[#DCE4DB] p-5 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded-[6px] bg-[#EEF3FA] border border-[#BFDBFE] text-[#163A70] text-xs font-semibold tabular-nums">
-                  {item.report.tracking_code}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <StatusBadge status={item.report.status} />
-                  <ActionabilityBadge actionability={item.report.actionability} />
-                </div>
-              </div>
-              <h3 className="text-base font-bold text-[#1C2B24]">{item.report.title}</h3>
-              <p className="text-xs text-[#55685E]">{item.report.address_text}</p>
-              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE4DB]">
-                <span className="text-xs text-[#55685E]">
-                  {item.linked_activities.length > 0
-                    ? `${item.linked_activities.length} kegiatan tertaut`
-                    : "Belum ada kegiatan"}
-                </span>
-                {canManage && item.linked_activities.length === 0 && (
+            <CivicReportCard
+              key={item.report.id}
+              report={item.report}
+              showThumbnail={false}
+              extraActions={
+                canManage && item.linked_activities.length === 0 ? (
                   <Button
                     size="sm"
+                    variant="outline"
                     onClick={() => openCreateFromReport(item)}
-                    className="rounded-full"
+                    className="rounded-full min-h-8 text-xs"
                   >
-                    Inisiasi Aksi Komunitas
+                    Inisiasi Aksi
                   </Button>
-                )}
-              </div>
-            </div>
+                ) : undefined
+              }
+            />
           ))}
         </div>
       </section>
 
       <section className="space-y-4 pt-3">
-        <h2 className="text-lg font-extrabold text-[#1C2B24]">Pas Kegiatan Komunitas</h2>
-        <div className="space-y-5">
+        <h2 className="text-lg font-bold text-[#0F172A]">Pas Kegiatan Komunitas</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {activities.map((act) => {
             const isMine = eligibleOrgs.some((o) => o.organization_id === act.organization_id);
-            const ratio = Math.min(100, Math.round((act.registered_count / Math.max(1, act.volunteer_quota)) * 100));
             return (
-              <div
+              <CivicActivityCard
                 key={act.id}
-                className="shape-ticket grid grid-cols-1 md:grid-cols-12 overflow-visible transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                <div className="md:col-span-8 p-5 sm:p-6 space-y-2">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-bold text-[#1F6F54]">{act.organization?.name}</span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-semibold ${
-                        act.status === "completed"
-                          ? "bg-[#E9F5EE] text-[#1F6F54]"
-                          : "bg-[#CDE7D8] text-[#1C2B24]"
-                      }`}
-                    >
-                      {act.status === "completed" ? "Selesai & Terdokumentasi" : "Terbuka"}
-                    </span>
-                    {act.linked_report && (
-                      <span className="shape-dossier-tag bg-[#1C2B24] text-[#F28C38] pl-2.5 py-0.5 text-[10px] font-bold">
-                        Terkait {act.linked_report.tracking_code}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-base sm:text-lg font-extrabold text-[#1C2B24]">{act.title}</div>
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#55685E]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
-                      {formatDateTime(act.start_at)}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 tabular-nums">
-                      <Users className="w-3.5 h-3.5 text-[#F28C38]" aria-hidden="true" />
-                      {act.registered_count}/{act.volunteer_quota} relawan ({ratio}%)
-                    </span>
-                  </div>
-                </div>
-
-                <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-dashed border-[#DCE4DB] p-5 sm:p-6 flex flex-wrap md:flex-col justify-center gap-2 bg-[#FAF8F3]/65 rounded-b-[1.5rem] md:rounded-bl-none md:rounded-r-[1.5rem]">
-                  {(isMine || user?.system_role === "admin") ? (
+                activity={act}
+                extraActions={
+                  isMine || user?.system_role === "admin" ? (
                     <>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => openManageActivity(act.id)}
-                        className="rounded-full"
+                        className="rounded-full min-h-8 text-xs"
                       >
                         Kelola Relawan
                       </Button>
@@ -304,18 +261,16 @@ export default function DashboardActionNetworkPage() {
                             setImpactSummary("");
                             setImpactOpen(true);
                           }}
-                          className="rounded-full"
+                          className="rounded-full min-h-8 text-xs"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          Selesaikan &amp; Lapor Dampak
+                          Tutup &amp; Dampak
                         </Button>
                       )}
                     </>
-                  ) : (
-                    <span className="text-xs text-[#55685E]">Dikelola oleh {act.organization?.name}</span>
-                  )}
-                </div>
-              </div>
+                  ) : undefined
+                }
+              />
             );
           })}
         </div>

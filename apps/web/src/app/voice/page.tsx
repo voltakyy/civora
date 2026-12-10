@@ -14,6 +14,7 @@ import {
   ThumbsUp,
 } from "lucide-react";
 import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
+import { CivicProposalCard } from "@/components/civora/CivicProposalCard";
 import {
   Button,
   EmptyState,
@@ -257,97 +258,19 @@ export default function VoicePage() {
               </RevealStage>
             )}
 
-            {/* #02+ Unboxed Ranked Broadsheet Strips with Smooth Inline Accordion */}
+            {/* #02+ Structured Quorum Proposal Grid */}
             {rest.length > 0 && (
-              <ul className="border-t border-[#DCE4DB] divide-y divide-[#DCE4DB]">
-                {rest.map((p, idx) => {
-                  const isExpanded = expandedId === p.id;
-                  return (
-                    <li key={p.id} className="civic-ruled-row py-4 px-3 sm:px-4 transition-all">
-                      <RevealStage variant="slide-up" delayMs={idx * 55}>
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                          <div className="lg:col-span-8 space-y-1.5">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="shape-dossier-tag bg-[#1C2B24] text-[#CDE7D8] pl-2.5 py-0.5 text-xs font-extrabold tabular-nums">
-                                #{String(idx + 2).padStart(2, "0")}
-                              </span>
-                              <span className="shape-badge-leaf bg-[#CDE7D8] text-[#1C2B24] px-3 py-0.5 text-xs font-bold">
-                                {p.category?.name || "Usulan Warga"}
-                              </span>
-                              <span className="shape-badge-leaf border border-[#DCE4DB] bg-white px-3 py-0.5 text-xs font-semibold text-[#43544B]">
-                                {PROPOSAL_STATUS_LABELS[p.status] || p.status}
-                              </span>
-                              <SimulationBadge isSimulated={p.is_simulated} />
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => openDetail(p.id)}
-                              className="text-left block group"
-                            >
-                              <h2 className="text-lg font-extrabold text-[#1C2B24] group-hover:text-[#1F6F54] transition-colors leading-snug">
-                                {p.title}
-                              </h2>
-                            </button>
-
-                            <div className="text-xs text-[#55685E] flex flex-wrap items-center gap-3.5">
-                              <span className="inline-flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-[#1F6F54]" aria-hidden="true" />
-                                {p.address_text || p.region?.name}
-                              </span>
-                              <span>{p.author?.full_name || "Warga"}</span>
-                              <span className="tabular-nums">{formatDate(p.created_at)}</span>
-                            </div>
-
-                            <div className="shape-accord-panel" data-open={isExpanded ? "true" : "false"}>
-                              <div className="shape-accord-inner pt-2.5 space-y-1.5 text-xs sm:text-sm text-[#43544B]">
-                                <p>
-                                  <strong className="text-[#1C2B24]">Solusi:</strong> {p.proposed_solution}
-                                </p>
-                                <p>
-                                  <strong className="text-[#1F6F54]">Dampak:</strong> {p.expected_impact}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-3">
-                            <Button
-                              size="sm"
-                              variant={p.user_voted ? "primary" : "outline"}
-                              onClick={() => handleVote(p.id)}
-                            >
-                              <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span className="tabular-nums">{p.support_count}</span>
-                            </Button>
-                            <button
-                              type="button"
-                              onClick={() => setExpandedId(isExpanded ? null : p.id)}
-                              className="inline-flex items-center gap-1 text-xs font-bold text-[#1F6F54] hover:underline px-1 py-1.5"
-                            >
-                              <span>{isExpanded ? "Tutup" : "Ringkasan"}</span>
-                              <ChevronDown
-                                className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                                  isExpanded ? "rotate-180" : ""
-                                }`}
-                                aria-hidden="true"
-                              />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => openDetail(p.id)}
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1C2B24] hover:text-[#1F6F54] transition-colors px-1 py-1.5"
-                            >
-                              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                              Diskusi ({p.comment_count ?? 0})
-                            </button>
-                          </div>
-                        </div>
-                      </RevealStage>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {rest.map((p) => (
+                  <CivicProposalCard
+                    key={p.id}
+                    proposal={p}
+                    canVote={can("voteProposal") || !user}
+                    onVote={handleVote}
+                    onOpenDetail={openDetail}
+                  />
+                ))}
+              </div>
             )}
           </div>
         )}

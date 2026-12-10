@@ -3,19 +3,16 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, MapPin, Search, ThumbsUp } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
+import { CivicReportCard } from "@/components/civora/CivicReportCard";
 import {
-  ActionabilityBadge,
   EmptyState,
-  StatusBadge,
-  UrgencyBadge,
   buttonClasses,
   cn,
 } from "@/components/ui/primitives";
-import { apiFetch, withBasePath } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { apiFetch } from "@/lib/api";
 import { Category, Region, Report } from "@/lib/types";
 import { useAuth } from "@/components/providers/AuthProvider";
 
@@ -257,104 +254,17 @@ export default function IssuesPage() {
           />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {reports.map((rep) => {
-              const isHighlighted = hoveredReport?.id === rep.id;
-              const coverMedia = rep.media?.[rep.media.length - 1] || rep.media?.[0];
-              return (
-                <article
-                  key={rep.id}
-                  onMouseEnter={() => setHoveredReport(rep)}
-                  onMouseLeave={() => setHoveredReport(null)}
-                  className={cn(
-                    "shape-card bg-white border p-5 flex flex-col justify-between gap-4 transition-all",
-                    isHighlighted
-                      ? "border-[#163A70] shadow-md"
-                      : "border-[#E2E8F0] shadow-xs hover:border-[#CBD5E1]"
-                  )}
-                >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          title={
-                            rep.is_simulated
-                              ? "Data Simulasi Pilot Kota Semarang (Techcomfest 2027)"
-                              : undefined
-                          }
-                          className="px-2.5 py-0.5 rounded-[6px] bg-[#EDF7F5] border border-[#B7E4DC] text-[#0F5C55] text-xs font-semibold tabular-nums"
-                        >
-                          {rep.tracking_code}
-                        </span>
-                        <StatusBadge status={rep.status} />
-                        <ActionabilityBadge actionability={rep.actionability} />
-                      </div>
-                      <UrgencyBadge
-                        urgency={rep.urgency}
-                        resolved={rep.status === "resolved" || rep.status === "rejected"}
-                      />
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      <Link href={`/issues/${rep.id}`} className="flex-1 min-w-0 group space-y-1.5">
-                        <h2 className="text-base font-bold text-[#0F172A] group-hover:text-[#163A70] transition-colors leading-snug">
-                          {rep.title}
-                        </h2>
-                        <p className="text-xs sm:text-sm text-[#475467] line-clamp-2 leading-relaxed">
-                          {rep.description}
-                        </p>
-                      </Link>
-                      {coverMedia && (
-                        <Link
-                          href={`/issues/${rep.id}`}
-                          className="w-24 h-20 rounded-[10px] overflow-hidden border border-[#E2E8F0] shrink-0 bg-[#F8FAFC]"
-                        >
-                          <img
-                            src={withBasePath(coverMedia.file_url)}
-                            alt={coverMedia.caption || rep.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#667085]">
-                    <div className="flex flex-wrap items-center gap-3 min-w-0">
-                      <span className="inline-flex items-center gap-1.5 truncate max-w-[240px]">
-                        <MapPin className="w-3.5 h-3.5 text-[#163A70] shrink-0" aria-hidden="true" />
-                        <span className="truncate">{rep.address_text}</span>
-                      </span>
-                      <span className="tabular-nums">{formatDate(rep.created_at)}</span>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      {(can("createReport") || can("voteProposal") || !user) && (
-                        <button
-                          type="button"
-                          onClick={() => handleToggleSupport(rep.id)}
-                          className={cn(
-                            "inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums transition-colors",
-                            rep.user_supported
-                              ? "text-[#163A70] font-bold"
-                              : "text-[#475467] hover:text-[#0F172A]"
-                          )}
-                        >
-                          <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Dukung ({rep.support_count})</span>
-                        </button>
-                      )}
-                      <Link
-                        href={`/issues/${rep.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#163A70] hover:text-[#0F2B54]"
-                      >
-                        <span>Detail</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+            {reports.map((rep) => (
+              <CivicReportCard
+                key={rep.id}
+                report={rep}
+                highlighted={hoveredReport?.id === rep.id}
+                onHover={setHoveredReport}
+                canSupport={can("createReport") || can("voteProposal") || !user}
+                onToggleSupport={handleToggleSupport}
+                showThumbnail={true}
+              />
+            ))}
           </div>
         )}
     </WorkspaceOrPublicShell>
