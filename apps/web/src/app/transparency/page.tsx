@@ -3,8 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BarChart3, CheckCircle2, Clock, Download, Printer, ShieldCheck, Users } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { Footer } from "@/components/civora/Footer";
+import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import { AnalyticsCharts } from "@/components/civora/AnalyticsCharts";
 import { BeforeAfterCard } from "@/components/civora/BeforeAfterCard";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
@@ -72,13 +71,11 @@ export default function TransparencyPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
-      <PublicNavbar />
-
-      <main
-        id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8"
-      >
+    <WorkspaceOrPublicShell
+      title="Observatorium Transparansi & Intelijen Wilayah"
+      subtitle="Metrik operasional terbuka, peta wilayah Semarang, grafik sebaran, dan jejak status publik."
+    >
+      <div className="space-y-8">
         <StudioSectionHead
           label="Kota Semarang · Data Operasional Terbuka"
           meta="Data Operasional Terbuka"
@@ -272,9 +269,7 @@ export default function TransparencyPage() {
             ))}
           </ul>
         </section>
-      </main>
-
-      <Footer />
-    </div>
+      </div>
+    </WorkspaceOrPublicShell>
   );
 }

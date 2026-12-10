@@ -13,8 +13,7 @@ import {
   ShieldCheck,
   ThumbsUp,
 } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { Footer } from "@/components/civora/Footer";
+import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import {
   Button,
   EmptyState,
@@ -119,13 +118,11 @@ export default function VoicePage() {
   const rest = sorted.slice(1);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
-      <PublicNavbar />
-
-      <main
-        id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
-      >
+    <WorkspaceOrPublicShell
+      title="Aspirasi & Usulan Pembangunan Warga"
+      subtitle="Dukung gagasan prioritas warga dan pantau tanggapan mitra secara terbuka."
+    >
+      <div className="space-y-6">
         <StudioSectionHead
           label="Kota Semarang · Musyawarah Digital"
           meta={`${proposals.length} Usulan Warga`}
@@ -354,7 +351,7 @@ export default function VoicePage() {
             )}
           </div>
         )}
-      </main>
+      </div>
 
       <Modal
         open={Boolean(selected)}
@@ -465,8 +462,6 @@ export default function VoicePage() {
           </div>
         )}
       </Modal>
-
-      <Footer />
-    </div>
+    </WorkspaceOrPublicShell>
   );
 }

@@ -4,8 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, MapPin, Search, ThumbsUp } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { Footer } from "@/components/civora/Footer";
+import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import {
   ActionabilityBadge,
@@ -117,13 +116,10 @@ export default function IssuesPage() {
     : [-7.022, 110.435];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
-      <PublicNavbar />
-
-      <main
-        id="main-content"
-        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
-      >
+    <WorkspaceOrPublicShell
+      title="Peta & Daftar Laporan Warga Semarang"
+      subtitle="Pantau sebaran masalah lapangan, beri dukungan warga, dan lacak status penanganannya."
+    >
         {/* Clean Institutional Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
           <div className="space-y-1.5 max-w-2xl">
@@ -292,7 +288,10 @@ export default function IssuesPage() {
                         <StatusBadge status={rep.status} />
                         <ActionabilityBadge actionability={rep.actionability} />
                       </div>
-                      <UrgencyBadge urgency={rep.urgency} />
+                      <UrgencyBadge
+                        urgency={rep.urgency}
+                        resolved={rep.status === "resolved" || rep.status === "rejected"}
+                      />
                     </div>
 
                     <div className="flex items-start gap-4">
@@ -358,9 +357,6 @@ export default function IssuesPage() {
             })}
           </div>
         )}
-      </main>
-
-      <Footer />
-    </div>
+    </WorkspaceOrPublicShell>
   );
 }

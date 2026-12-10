@@ -48,7 +48,10 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(targetEmail, targetPass);
-      router.push("/dashboard");
+      const rawNext =
+        typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("next") : null;
+      const safeNext = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+      router.push(safeNext);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal masuk ke ruang kerja.");
     } finally {

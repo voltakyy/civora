@@ -14,8 +14,7 @@ import {
   ThumbsUp,
   User as UserIcon,
 } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { Footer } from "@/components/civora/Footer";
+import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import { CivicMap } from "@/components/civora/CivicMap";
 import { ReportTimeline } from "@/components/civora/ReportTimeline";
 import { BeforeAfterCard } from "@/components/civora/BeforeAfterCard";
@@ -81,7 +80,7 @@ export function IssueDetailClient() {
 
   const handleSupport = async () => {
     if (!user || !data) {
-      router.push("/login");
+      router.push(`/login?next=${encodeURIComponent(`/issues/${params?.id || ""}`)}`);
       return;
     }
     const res = await apiFetch<{ supported: boolean; support_count: number }>(
@@ -124,13 +123,15 @@ export function IssueDetailClient() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
-      <PublicNavbar />
-
-      <main
-        id="main-content"
-        className="flex-1 civic-page-mount max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7"
-      >
+    <WorkspaceOrPublicShell
+      title={data?.report.title || "Detail Laporan Warga"}
+      subtitle={
+        data
+          ? `${data.report.tracking_code} · ${data.report.address_text}`
+          : "Rekam akuntabilitas dan tindak lanjut laporan Kota Semarang."
+      }
+    >
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/issues"
@@ -432,8 +433,7 @@ export function IssueDetailClient() {
             </aside>
           </div>
         )}
-      </main>
-
+      </div>
       <Modal
         open={Boolean(lightboxImg)}
         onClose={() => setLightboxImg(null)}
@@ -448,8 +448,6 @@ export function IssueDetailClient() {
           />
         )}
       </Modal>
-
-      <Footer />
-    </div>
+    </WorkspaceOrPublicShell>
   );
 }

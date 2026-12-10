@@ -1,14 +1,24 @@
 import React from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowRight,
+  ArrowUpRight,
+  Building2,
   CheckCircle2,
   Clock,
+  Eye,
   FileCheck2,
+  Flame,
+  GitMerge,
   Info,
+  MinusCircle,
   Send,
   ShieldAlert,
+  Users,
+  Wrench,
+  XCircle,
 } from "lucide-react";
 import { ACTIONABILITY_LABELS, STATUS_LABELS, URGENCY_LABELS } from "@/lib/format";
 import { Actionability, ReportStatus } from "@/lib/types";
@@ -180,46 +190,46 @@ export function StudioSectionHead({
 export function StatusBadge({ status }: { status: ReportStatus }) {
   const styles: Record<ReportStatus, { bg: string; text: string; icon: React.ReactNode }> = {
     submitted: {
-      bg: "bg-[#FAF8F3] border-[#DCE4DB]",
-      text: "text-[#43544B]",
-      icon: <Send className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#F8FAFC] border-[#CBD5E1]",
+      text: "text-[#475467]",
+      icon: <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     under_review: {
-      bg: "bg-[#FDF2E6] border-[#9A4F0C]/35",
-      text: "text-[#9A4F0C]",
-      icon: <Clock className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#FFF7ED] border-[#FED7AA]",
+      text: "text-[#C2410C]",
+      icon: <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     verified: {
-      bg: "bg-[#E9F5EE] border-[#1F6F54]/35",
-      text: "text-[#1F6F54]",
-      icon: <FileCheck2 className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#EEF3FA] border-[#BFDBFE]",
+      text: "text-[#163A70]",
+      icon: <FileCheck2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     forwarded_to_authority: {
-      bg: "bg-[#EAF3F5] border-[#1D5B6B]/35",
-      text: "text-[#1D5B6B]",
-      icon: <Info className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#EFF6FF] border-[#93C5FD]",
+      text: "text-[#1D4ED8]",
+      icon: <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     in_progress: {
-      bg: "bg-[#CDE7D8]/70 border-[#1F6F54]/40",
-      text: "text-[#1C2B24]",
-      icon: <Clock className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#FEF7EC] border-[#FDE68A]",
+      text: "text-[#9A5B13]",
+      icon: <Wrench className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     resolved: {
-      bg: "bg-[#E9F5EE] border-[#1F6F54]/45",
-      text: "text-[#1F6F54]",
-      icon: <CheckCircle2 className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#EDF7F5] border-[#B7E4DC]",
+      text: "text-[#0F6D5C]",
+      icon: <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
     rejected: {
-      bg: "bg-[#FBECEC] border-[#A93232]/40",
-      text: "text-[#A93232]",
-      icon: <ShieldAlert className="w-3 h-3" aria-hidden="true" />,
+      bg: "bg-[#FEF2F2] border-[#FECACA]",
+      text: "text-[#B42318]",
+      icon: <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
     },
   };
   const cfg = styles[status] || styles.submitted;
   return (
     <span
       className={cn(
-        "shape-badge-leaf inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
         cfg.bg,
         cfg.text
       )}
@@ -232,39 +242,78 @@ export function StatusBadge({ status }: { status: ReportStatus }) {
 
 export function ActionabilityBadge({ actionability }: { actionability: Actionability }) {
   if (actionability === "unclassified") return null;
-  const map: Record<Exclude<Actionability, "unclassified">, string> = {
-    community_solvable: "bg-[#E9F5EE] text-[#1F6F54] border-[#1F6F54]/25",
-    hybrid: "bg-[#F5F2EA] text-[#1C2B24] border-[#1C2B24]/20",
-    authority_only: "bg-[#EAF3F5] text-[#1D5B6B] border-[#1D5B6B]/25",
+  const map: Record<
+    Exclude<Actionability, "unclassified">,
+    { cls: string; icon: React.ReactNode }
+  > = {
+    community_solvable: {
+      cls: "bg-[#EDF7F5] text-[#0F6D5C] border-[#B7E4DC]",
+      icon: <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
+    hybrid: {
+      cls: "bg-[#EEF3FA] text-[#163A70] border-[#BFDBFE]",
+      icon: <GitMerge className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
+    authority_only: {
+      cls: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]",
+      icon: <Building2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
   };
+  const cfg = map[actionability];
   return (
     <span
       className={cn(
-        "shape-badge-leaf inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
-        map[actionability]
+        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap",
+        cfg.cls
       )}
     >
+      {cfg.icon}
       {ACTIONABILITY_LABELS[actionability]}
     </span>
   );
 }
 
-export function UrgencyBadge({ urgency }: { urgency: string }) {
-  const map: Record<string, string> = {
-    low: "bg-[#FAF8F3] text-[#55685E] border-[#DCE4DB]",
-    medium: "bg-[#FAF8F3] text-[#1C2B24] border-[#DCE4DB]",
-    high: "bg-[#FDF2E6] text-[#9A4F0C] border-[#9A4F0C]/35",
-    critical: "bg-[#FBECEC] text-[#A93232] border-[#A93232]/40 font-semibold",
+export function UrgencyBadge({ urgency, resolved = false }: { urgency: string; resolved?: boolean }) {
+  if (resolved) {
+    return (
+      <span
+        title="Laporan sudah selesai ditangani"
+        className="rounded-full inline-flex items-center gap-1 border bg-[#F8FAFC] text-[#667085] border-[#E2E8F0] px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
+      >
+        <CheckCircle2 className="w-3.5 h-3.5 text-[#0F6D5C] shrink-0" aria-hidden="true" />
+        Arsip Tuntas
+      </span>
+    );
+  }
+  const map: Record<string, { cls: string; icon: React.ReactNode }> = {
+    low: {
+      cls: "bg-[#F8FAFC] text-[#475467] border-[#E2E8F0]",
+      icon: <MinusCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
+    medium: {
+      cls: "bg-[#EEF3FA] text-[#163A70] border-[#BFDBFE]",
+      icon: <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
+    high: {
+      cls: "bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA] font-semibold",
+      icon: <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
+    critical: {
+      cls: "bg-[#FEF2F2] text-[#B42318] border-[#FECACA] font-bold",
+      icon: <Flame className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+    },
   };
+  const cfg = map[urgency] || map.medium;
   return (
     <span
+      title={`Tingkat urgensi: ${URGENCY_LABELS[urgency] || urgency}`}
       className={cn(
-        "shape-badge-leaf inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium whitespace-nowrap",
-        map[urgency] || map.medium
+        "rounded-full inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        cfg.cls
       )}
     >
-      {urgency === "critical" && <AlertTriangle className="w-3 h-3" aria-hidden="true" />}
-      Urgensi: {URGENCY_LABELS[urgency] || urgency}
+      {cfg.icon}
+      {URGENCY_LABELS[urgency] || urgency}
     </span>
   );
 }
@@ -274,7 +323,7 @@ export function SimulationBadge({ isSimulated }: { isSimulated?: boolean }) {
   return (
     <span
       title="Data percontohan untuk demonstrasi ekosistem CIVORA (bukan integrasi live instansi pemerintah)"
-      className="shape-badge-leaf inline-flex items-center gap-1 bg-[#CDE7D8] border border-[#1F6F54]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B24] whitespace-nowrap"
+      className="rounded-full inline-flex items-center gap-1 bg-[#EEF3FA] border border-[#BFDBFE] px-2.5 py-0.5 text-[11px] font-semibold text-[#163A70] whitespace-nowrap"
     >
       Simulasi Pilot
     </span>
@@ -285,7 +334,7 @@ export function SimulationBanner({ compact = false }: { compact?: boolean }) {
   return (
     <div
       className={cn(
-        "shape-badge-leaf border border-[#1F6F54]/20 bg-[#E9F5EE]/85 text-[#1C2B24] flex items-center gap-2.5",
+        "rounded-[12px] border border-[#BFDBFE] bg-[#EEF3FA] text-[#0F172A] flex items-center gap-2.5",
         compact ? "px-3.5 py-2 text-xs" : "px-4 py-2.5 text-xs sm:text-sm"
       )}
     >

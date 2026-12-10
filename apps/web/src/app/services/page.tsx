@@ -19,8 +19,7 @@ import {
   ShieldCheck,
   Trees,
 } from "lucide-react";
-import { PublicNavbar } from "@/components/civora/PublicNavbar";
-import { Footer } from "@/components/civora/Footer";
+import { WorkspaceOrPublicShell } from "@/components/civora/WorkspaceOrPublicShell";
 import { CivicMap, MapMarkerPoint } from "@/components/civora/CivicMap";
 import { Button, EmptyState, buttonClasses, cn } from "@/components/ui/primitives";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -231,10 +230,14 @@ export default function ServicesPage() {
   const selectedVisual = selectedService ? getServiceVisual(selectedService) : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F3F5F9]">
-      <PublicNavbar />
-
-      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <WorkspaceOrPublicShell
+      title={selectedService ? selectedService.name : "Direktori Informasi Layanan Publik"}
+      subtitle={
+        selectedService
+          ? selectedService.agency_name
+          : "Syarat berkas, prosedur, lokasi loket Semarang, dan pengajuan layanan warga."
+      }
+    >
         {selectedService && selectedVisual ? (
           /* Full Service Detail Page View (replacing modal popup) */
           <div className="space-y-5">
@@ -652,9 +655,6 @@ export default function ServicesPage() {
             )}
           </div>
         )}
-      </main>
-
-      <Footer />
-    </div>
+    </WorkspaceOrPublicShell>
   );
 }
